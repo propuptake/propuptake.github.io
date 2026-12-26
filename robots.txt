@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://propuptake.com/sitemap.xml
