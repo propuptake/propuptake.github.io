@@ -214,7 +214,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  <nav class="main">
   <a href="#areas" data-i="navArea">एरिया</a><a href="#budget" data-i="navBudget">Budget</a>
   <a href="#projects" data-i="navProjects">Projects</a><a href="#developers" data-i="navDev">Developers</a>
-  <a href="#why" data-i="navWhy">हमसे क्यों?</a>
+  <a href="#budget" onclick="setBand('b4');return false" data-i="navLuxury">Luxury घर</a><a href="#why" data-i="navWhy">हमसे क्यों?</a>
  </nav>
  <button class="langbtn" id="langBtn" onclick="toggleLang()">English</button>
  <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">Free Shortlist</button>
@@ -369,26 +369,26 @@ const BANDS=[
  {id:'b3',min:80,max:100,hi:'₹80 लाख – ₹1 करोड़',en:'₹80 lakh – ₹1 crore'},
  {id:'b4',min:100,max:1e9,hi:'₹1 करोड़ से ऊपर',en:'Above ₹1 crore'}];
 const I={
-hi:{navArea:'एरिया',navBudget:'Budget',navProjects:'Projects',navDev:'Developers',navWhy:'हमसे क्यों?',navCta:'Free Shortlist',
+hi:{navArea:'कहाँ घर चाहिए?',navBudget:'कितने budget में?',navProjects:'सारे घर देखो',navDev:'पसंदीदा builder',navLuxury:'Luxury घरों का संग्रह',navWhy:'हमसे क्यों?',navCta:'मेरी tailor-made shortlist',
 eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
 heroH1:'सही घर, <span class="hl">सही एरिया</span>, सही दाम —<br>बिना भाग-दौड़ के।',
 heroSub:'बताइए आपका budget और पसंदीदा एरिया — हम RERA वाले projects में से आपके लिए सबसे सही 3–5 विकल्पों की shortlist बनाकर भेजेंगे। बिल्कुल free, कोई ज़बरदस्ती नहीं।',
 searchPh:'Project, developer या जगह लिखो…',searchBtn:'खोजो',stProjects:'RERA projects',stAreas:'एरिया',stFree:'shortlist बिल्कुल free',
-formTitle:'मुझे shortlist भेजो',formTitle2:'मुझे shortlist भेजो',
-formSub:'30 second लगेगा। हमारी team आपके budget और एरिया के हिसाब से सबसे सही projects चुनकर call/WhatsApp पर भेजेगी।',
+formTitle:'सिर्फ़ आपके लिए चुनी हुई shortlist',formTitle2:'सिर्फ़ आपके लिए चुनी हुई shortlist',
+formSub:'30 second लगेगा। आपके budget, पसंदीदा एरिया और पसंद के हिसाब से tailor-made विकल्प चुनकर call/WhatsApp पर भेजेंगे — सबके लिए एक जैसी list नहीं।',
 fName:'आपका नाम',fPhone:'Mobile number (WhatsApp वाला)',fBudget:'Budget',fArea:'पसंदीदा एरिया',
-formBtn:'मेरी shortlist भेजो →',formFine:'आपका number सिर्फ़ shortlist भेजने के लिए है। Spam बिल्कुल नहीं।',
-areaTitle:'एरिया चुनिए, घर अपने आप सामने आएगा',areaSub:'जिस एरिया में घर चाहिए, उस पर click कीजिए — वहाँ के सारे projects कीमत के साथ दिखेंगे।',
-typeTitle:'क्या चाहिए आपको?',typeSub:'Flat, plot, दुकान या office — photo पर click कीजिए, वही projects सामने आएँगे।',budgetTitle:'Budget के हिसाब से देखिए',budgetSub:'कीमतें indicative हैं, final कीमत हम call पर confirm करके बताएँगे।',
-featTitle:'आज के खास projects',featSub:'Photo और layout वाले, सबसे ज़्यादा पूछे जाने वाले projects।',seeAll:'सारे projects देखो →',
-projTitle:'सारे projects',projSub:'Search, एरिया, budget, BHK, developer — जैसे चाहो वैसे छाँटो। पसंद आए तो shortlist या site visit के लिए एक click।',
+formBtn:'मेरी tailor-made shortlist भेजो →',formFine:'आपका number सिर्फ़ shortlist भेजने के लिए है, spam नहीं। सही विकल्प चुनने के लिए आपने website पर जो घर/एरिया देखे, उनकी पसंद हमारी team को जाएगी।',
+areaTitle:'कहाँ घर चाहिए?',areaSub:'जिस जगह घर चाहिए, उस photo पर click कीजिए — वहाँ के सारे घर कीमत के साथ सामने आ जाएँगे।',
+typeTitle:'क्या चाहिए आपको?',typeSub:'Flat, plot, दुकान या office — photo पर click कीजिए, वही projects सामने आएँगे।',budgetTitle:'कितने budget में घर चाहिए?',budgetSub:'कीमतें indicative हैं, final कीमत हम call पर confirm करके बताएँगे।',
+featTitle:'आज के खास घर',featSub:'Photo और layout वाले, सबसे ज़्यादा पूछे जाने वाले projects।',seeAll:'सारे projects देखो →',
+projTitle:'आपके लिए सारे घर',projSub:'जगह, budget, कितने कमरे (BHK) या पसंदीदा builder — जैसे चाहो वैसे छाँटो। पसंद आए तो shortlist या site visit के लिए एक click।',
 clearBtn:'साफ़ करो',moreBtn:'और projects दिखाओ',
-devTitle:'Developer के हिसाब से',devSub:'Lodha, Godrej, Oberoi जैसे बड़े developers के projects एक जगह।',
+devTitle:'पसंदीदा builder के घर',devSub:'Lodha, Godrej, Oberoi — जिस builder पर भरोसा है, उसके सारे घर एक जगह।',
 whyTitle:'Prop Uptake से क्यों लें?',
 bottomTitle:'घर ढूँढने में हफ़्ते मत लगाइए।',bottomSub:'आज ही अपनी free shortlist मँगाइए — सही एरिया, सही budget, सही घर। हमारी team site visit तक साथ रहेगी।',
 footText:'Prop Uptake — Mumbai, Thane, Navi Mumbai और आस-पास के एरिया में घर, plot, दुकान और office के लिए आपकी साथी।',
 footNote:'कीमतें indicative हैं और समय के साथ बदल सकती हैं; booking से पहले final कीमत, carpet area और possession हम confirm करके देंगे। हर project का MahaRERA number जहाँ उपलब्ध है, वहाँ दिखाया गया है — आप खुद भी जाँच सकते हैं।',
-compareBtn:'Compare करो',yogiFab:'योगी से पूछो',yogiFabSub:'Property assistant · Hindi में बात करो',yogiName:'योगी',yogiSub:'आपकी property assistant · online है',popHi:'नमस्ते! मैं योगी हूँ, आपकी property assistant। Budget और एरिया बताइए, मैं सही projects दिखाती हूँ।',popOpt1:'ठाणे में 2 BHK',popOpt2:'₹1 करोड़ के नीचे',popOpt3:'Shortlist भेजो',
+compareBtn:'Compare करो',yogiFab:'योगी से पूछो',yogiFabSub:'Property assistant · Hindi में बात करो',yogiName:'योगी',yogiSub:'आपकी property assistant · online है',popHi:'नमस्ते! मैं योगी हूँ, आपकी property assistant। Budget और एरिया बताइए, मैं सही projects दिखाती हूँ।',popOpt1:'ठाणे में 2 BHK',popOpt2:'₹1 करोड़ के नीचे',popOpt3:'मेरी tailor-made shortlist',
 chatPh:'लिखो… जैसे: ठाणे में 2 BHK, 1 करोड़ तक',
 allArea:'सारे एरिया',allBudget:'कोई भी budget',anyArea:'कोई भी एरिया',projects:'projects',from:'से शुरू',
 indicative:'indicative कीमत',carpet:'Carpet',poss:'Possession',bhkL:'BHK',
@@ -418,26 +418,26 @@ chatFound:'ये रहे आपके हिसाब के सबसे स
 chatNone:'इस हिसाब से अभी कोई project नहीं मिला। Budget थोड़ा बढ़ाकर या दूसरा एरिया बताकर देखो — मैं फिर ढूँढती हूँ।',
 chatLead:'पसंद आया कोई? नाम और mobile number दे दो, मैं site visit के लिए team को बोल देती हूँ — वो call करके समय fix कर लेगी।',
 chatLeadBtn:'Site visit के लिए भेजो',chatThanks:'हो गया! Team जल्द ही आपको call करेगी। और कुछ पूछना है तो मैं यहीं हूँ।'},
-en:{navArea:'Areas',navBudget:'Budget',navProjects:'Projects',navDev:'Developers',navWhy:'Why us?',navCta:'Free Shortlist',
+en:{navArea:'Where do you want a home?',navBudget:'What budget?',navProjects:'See all homes',navDev:'Favourite builder',navLuxury:'Luxury collection',navWhy:'Why us?',navCta:'My tailor-made shortlist',
 eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
 heroH1:'The right home, <span class="hl">right area</span>, right price —<br>without the running around.',
 heroSub:'Tell us your budget and preferred area — we will send a shortlist of the 3–5 best RERA projects for you. Completely free, no pressure.',
 searchPh:'Type a project, developer or place…',searchBtn:'Search',stProjects:'RERA projects',stAreas:'areas',stFree:'shortlist is free',
-formTitle:'Send me my shortlist',formTitle2:'Send me my shortlist',
-formSub:'Takes 30 seconds. Our team will pick the best projects for your budget and area and send them on call/WhatsApp.',
+formTitle:'A shortlist picked only for you',formTitle2:'A shortlist picked only for you',
+formSub:'Takes 30 seconds. We hand-pick tailor-made options for your budget, preferred area and taste — not the same list for everyone.',
 fName:'Your name',fPhone:'Mobile number (WhatsApp)',fBudget:'Budget',fArea:'Preferred area',
-formBtn:'Send my shortlist →',formFine:'Your number is only for sending the shortlist. No spam, ever.',
-areaTitle:'Pick an area, homes appear',areaSub:'Click the area where you want your home — every project there shows up with prices.',
-typeTitle:'What are you looking for?',typeSub:'Flat, plot, shop or office — tap a photo and matching projects appear.',budgetTitle:'Browse by budget',budgetSub:'Prices are indicative; we confirm the final price on call.',
-featTitle:'Featured projects',featSub:'Most-asked projects, with photos and layouts.',seeAll:'See all projects →',
-projTitle:'All projects',projSub:'Filter by search, area, budget, BHK or developer. Like one? One click for shortlist or site visit.',
+formBtn:'Send my tailor-made shortlist →',formFine:'Your number is only for your shortlist, no spam. To pick the right homes, what you viewed on this site goes to our team with your request.',
+areaTitle:'Where do you want a home?',areaSub:'Tap the place you like — every home there appears with prices.',
+typeTitle:'What are you looking for?',typeSub:'Flat, plot, shop or office — tap a photo and matching projects appear.',budgetTitle:'What budget works for you?',budgetSub:'Prices are indicative; we confirm the final price on call.',
+featTitle:'Homes we love today',featSub:'Most-asked projects, with photos and layouts.',seeAll:'See all projects →',
+projTitle:'All homes for you',projSub:'Filter by place, budget, rooms (BHK) or favourite builder. Like one? One click for shortlist or site visit.',
 clearBtn:'Clear',moreBtn:'Show more projects',
-devTitle:'Browse by developer',devSub:'Projects from Lodha, Godrej, Oberoi and other leading developers, in one place.',
+devTitle:'Homes by your favourite builder',devSub:'Lodha, Godrej, Oberoi — every home by the builder you trust, in one place.',
 whyTitle:'Why Prop Uptake?',
 bottomTitle:'Do not spend weeks house-hunting.',bottomSub:'Ask for your free shortlist today — right area, right budget, right home. Our team stays with you till the site visit.',
 footText:'Prop Uptake — your partner for homes, plots, shops and offices across Mumbai, Thane, Navi Mumbai and nearby areas.',
 footNote:'Prices are indicative and can change; before booking we confirm the final price, carpet area and possession in writing. MahaRERA numbers are shown where available so you can verify yourself.',
-compareBtn:'Compare',yogiFab:'Ask Yogi',yogiFabSub:'Property assistant · chat in Hindi',yogiName:'Yogi',yogiSub:'Your property assistant · online',popHi:'Namaste! I am Yogi, your property assistant. Tell me your budget and area, I will show the right projects.',popOpt1:'2 BHK in Thane',popOpt2:'Under ₹1 crore',popOpt3:'Send my shortlist',
+compareBtn:'Compare',yogiFab:'Ask Yogi',yogiFabSub:'Property assistant · chat in Hindi',yogiName:'Yogi',yogiSub:'Your property assistant · online',popHi:'Namaste! I am Yogi, your property assistant. Tell me your budget and area, I will show the right projects.',popOpt1:'2 BHK in Thane',popOpt2:'Under ₹1 crore',popOpt3:'My tailor-made shortlist',
 chatPh:'Type… e.g. 2 BHK in Thane under 1 crore',
 allArea:'All areas',allBudget:'Any budget',anyArea:'Any area',projects:'projects',from:' onwards',
 indicative:'indicative price',carpet:'Carpet',poss:'Possession',bhkL:'BHK',
@@ -591,12 +591,12 @@ function applyFilters(keep){
 function showMore(){shown+=24;applyFilters(true);}
 function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev'].forEach(id=>$(id).value='');applyFilters();}
 function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function setArea(id){clearFilters();$('fArea').value=id;applyFilters();scrollToId('projects');const a=AREAS.find(x=>x.id===id);contextPop('area-'+id,lang==='hi'?a.hi+' के projects देख रहे हैं? मैं वहाँ के 3 सबसे सही options आपके budget में दिखाऊँ?':'Looking at '+a.en+' projects? Shall I show the 3 best options in your budget?',lang==='hi'?[a.hi+' में 2 BHK','₹1 करोड़ के नीचे','Site visit fix करो']:[ '2 BHK in '+a.en,'Under ₹1 crore','Fix a site visit']);}
-function setBand(id){clearFilters();$('fBudget').value=id;applyFilters();scrollToId('projects');}
-function setBhk(n){clearFilters();$('fBhk').value=n;applyFilters();scrollToId('projects');contextPop('bhk-'+n,lang==='hi'?n+' BHK देख रहे हैं? एरिया और budget बताइए, मैं सबसे सही '+n+' BHK options दिखाती हूँ।':'Looking for '+n+' BHK? Tell me the area and budget, I will show the best '+n+' BHK options.',lang==='hi'?['ठाणे में '+n+' BHK','₹1 करोड़ के नीचे','Shortlist भेजो']:[''+n+' BHK in Thane','Under ₹1 crore','Send my shortlist']);}
-function setType(x){clearFilters();$('fType').value=x;applyFilters();scrollToId('projects');contextPop('type-'+x,lang==='hi'?t(x)+' पसंद आया? इसी budget में और '+t(x)+' दिखाऊँ, या site visit fix करूँ?':'Liked a '+t(x)+'? Shall I show more in this budget, or fix a site visit?',lang==='hi'?['और दिखाओ','Site visit fix करो','Shortlist भेजो']:['Show more','Fix a site visit','Send my shortlist']);}
-function setDev(d){clearFilters();$('fDev').value=d;applyFilters();scrollToId('projects');}
-function heroSearch(e){e.preventDefault();clearFilters();
+function setArea(id){hist('Area: '+(AREAS.find(x=>x.id===id)||{}).en);clearFilters();$('fArea').value=id;applyFilters();scrollToId('projects');const a=AREAS.find(x=>x.id===id);contextPop('area-'+id,lang==='hi'?a.hi+' के projects देख रहे हैं? मैं वहाँ के 3 सबसे सही options आपके budget में दिखाऊँ?':'Looking at '+a.en+' projects? Shall I show the 3 best options in your budget?',lang==='hi'?[a.hi+' में 2 BHK','₹1 करोड़ के नीचे','Site visit fix करो']:[ '2 BHK in '+a.en,'Under ₹1 crore','Fix a site visit']);}
+function setBand(id){hist('Budget: '+(BANDS.find(b=>b.id===id)||{}).en);clearFilters();$('fBudget').value=id;applyFilters();scrollToId('projects');}
+function setBhk(n){hist(n+' BHK dekha');clearFilters();$('fBhk').value=n;applyFilters();scrollToId('projects');contextPop('bhk-'+n,lang==='hi'?n+' BHK देख रहे हैं? एरिया और budget बताइए, मैं सबसे सही '+n+' BHK options दिखाती हूँ।':'Looking for '+n+' BHK? Tell me the area and budget, I will show the best '+n+' BHK options.',lang==='hi'?['ठाणे में '+n+' BHK','₹1 करोड़ के नीचे','Shortlist भेजो']:[''+n+' BHK in Thane','Under ₹1 crore','Send my shortlist']);}
+function setType(x){hist('Type: '+x);clearFilters();$('fType').value=x;applyFilters();scrollToId('projects');contextPop('type-'+x,lang==='hi'?t(x)+' पसंद आया? इसी budget में और '+t(x)+' दिखाऊँ, या site visit fix करूँ?':'Liked a '+t(x)+'? Shall I show more in this budget, or fix a site visit?',lang==='hi'?['और दिखाओ','Site visit fix करो','Shortlist भेजो']:['Show more','Fix a site visit','Send my shortlist']);}
+function setDev(d){hist('Builder: '+d);clearFilters();$('fDev').value=d;applyFilters();scrollToId('projects');}
+function heroSearch(e){e.preventDefault();hist('Search: '+($('hsText').value||'').slice(0,40));clearFilters();
  $('fText').value=$('hsText').value;$('fArea').value=$('hsArea').value;
  $('fBhk').value=$('hsBhk').value;$('fBudget').value=$('hsBudget').value;
  applyFilters();scrollToId('projects');}
@@ -604,7 +604,7 @@ function toggleLang(){lang=lang==='hi'?'en':'hi';localStorage.setItem('pu_lang',
 function openModal(html){$('modalBox').innerHTML=`<button class="mclose" onclick="closeModal()">✕</button>`+html;
  $('modalBg').classList.add('open');document.body.style.overflow='hidden';}
 function closeModal(){$('modalBg').classList.remove('open');document.body.style.overflow='';}
-function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;
+function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;histProject('Project khola: '+p.name);
  contextPop('proj-'+p.id,lang==='hi'?p.name+' के बारे में क्या जानना है — कीमत, layout, या site visit?':'What would you like to know about '+p.name+' — price, layout, or a site visit?',lang==='hi'?['कीमत बताओ','Layout भेजो','Site visit fix करो']:['Tell me the price','Send the layout','Fix a site visit'],p.id);
  const cfg=cleanTxt(p.configurations).split('\n').filter(l=>!/sold out/i.test(l)).join('\n');
  const layouts=(p.layouts||[]).map(l=>`<figure><img src="${esc(l.image_url)}" alt="${esc(l.label||l.bhk)}" loading="lazy"><figcaption>${esc(l.label||l.bhk)}${l.carpet?' · '+esc(l.carpet):''}</figcaption></figure>`).join('');
@@ -656,13 +656,13 @@ async function submitLead(e,src,projectId){e.preventDefault();
  btn.disabled=true;const old=btn.textContent;btn.textContent=t('sending');
  try{const res=await postLead({p_name:f.name.value.trim(),p_phone:phone,
    p_budget:f.budget?f.budget.value:'',p_area:f.area?f.area.value:'',
-   p_bhk:'',p_project_id:projectId||null,p_message:'',p_via:src});
+   p_bhk:'',p_project_id:projectId||null,p_message:historySummary(),p_via:src});
   msg.className='form-msg '+(res.ok?'ok':'err');
   msg.textContent=res.ok?(res.duplicate?t('leadDup'):t('leadOk')):t('leadErr');
   if(res.ok)f.reset();
  }catch(_){msg.className='form-msg err';msg.textContent=t('leadErr');}
  btn.disabled=false;btn.textContent=old;}
-function toggleCompare(id,ev){if(ev)ev.stopPropagation();
+function toggleCompare(id,ev){if(ev)ev.stopPropagation();const cp=ALL.find(x=>x.id===id);if(cp)hist('Compare: '+cp.name);
  if(compareIds.includes(id))compareIds=compareIds.filter(x=>x!==id);
  else{if(compareIds.length>=3){alert(lang==='hi'?'एक बार में 3 projects ही compare होंगे।':'You can compare up to 3 projects.');return;}
   compareIds.push(id);}
@@ -682,6 +682,16 @@ function openCompare(){const ps=compareIds.map(id=>ALL.find(p=>p.id===id)).filte
  ${rows.map(r=>`<tr><th>${esc(r[0])}</th>${ps.map(p=>`<td>${esc(r[1](p))}</td>`).join('')}</tr>`).join('')}
  <tr><th></th>${ps.map(p=>`<td><button class="cta-btn" onclick="openLead(${p.id})">${t('ctaShort')}</button></td>`).join('')}</tr>
  </table></div><div class="note">${t('confirmNote')}</div></div>`);}
+/* Browsing history: lead ke saath team ko jata hai, form ke neeche bataya gaya hai */
+const HIST=[];let histLast=Date.now(),histOpen=null;
+function hist(label){const now=Date.now();
+ if(histOpen){histOpen.sec=Math.round((now-histOpen.t)/1000);histOpen=null;}
+ HIST.push({label,t:now,sec:0});if(HIST.length>40)HIST.shift();}
+function histProject(name){hist(name);histOpen=HIST[HIST.length-1];}
+function historySummary(){const now=Date.now();
+ const parts=HIST.map(h=>{const sec=h.sec||Math.round((now-h.t)/1000);
+  return h.label+(sec>=3?' ('+sec+'s)':'');});
+ return ('Website par dekha: '+parts.join(' > ')).slice(0,470);}
 /* Yogi chatbot */
 let chatState={},chatStarted=false,popTimer=null,popProject=null;
 function toggleChat(open){$('chat').classList.toggle('open',open);if(open)$('yogiPop').classList.remove('show');
@@ -705,8 +715,8 @@ function chatReset(){chatStarted=false;$('chatBody').innerHTML='';chatState={};r
 function addMsg(html,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;
  $('chatBody').appendChild(d);$('chatBody').scrollTop=1e9;return d;}
 function botSay(text){addMsg(esc(text),'bot');}
-function quickAsk(q){toggleChat(true);addMsg(esc(q),'me');yogiReply(q);}
-function chatSend(e){e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;
+function quickAsk(q){hist('Yogi se poochha: '+q.slice(0,60));toggleChat(true);addMsg(esc(q),'me');yogiReply(q);}
+function chatSend(e){e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;hist('Yogi se poochha: '+v.slice(0,60));
  $('chatInput').value='';addMsg(esc(v),'me');yogiReply(v);}
 const AREA_WORDS=[['thane',['thane','ठाणे','ठाणे में']],['navi',['navi mumbai','नवी मुंबई','kharghar','खारघर','ulwe','उलवे','airoli','ऐरोली','vashi','वाशी','taloja','तलोजा','ghansoli']],
 ['western',['western','andheri','अंधेरी','malad','मलाड','borivali','बोरीवली','kandivali','कांदिवली','goregaon','गोरेगांव','bandra','बांद्रा','juhu','जुहू','mira road','मीरा रोड','vasai','वसई','virar','विरार','santacruz','vile parle']],
@@ -756,7 +766,7 @@ async function chatLead(e){e.preventDefault();const f=e.target;
  try{const areaName=chatState.area?AREAS.find(a=>a.id===chatState.area)[lang]:'';
   const res=await postLead({p_name:f.name.value.trim(),p_phone:phone,
    p_budget:chatState.budget?('₹'+chatState.budget+' lakh tak'):'',p_area:areaName,
-   p_bhk:chatState.bhk?chatState.bhk+' BHK':'',p_project_id:popProject,p_message:'',p_via:'yogi-chat'});
+   p_bhk:chatState.bhk?chatState.bhk+' BHK':'',p_project_id:popProject,p_message:historySummary(),p_via:'yogi-chat'});
   botSay(res.ok?(res.duplicate?t('leadDup'):t('chatThanks')):t('leadErr'));
   if(res.ok)f.remove();
  }catch(_){botSay(t('leadErr'));}}
