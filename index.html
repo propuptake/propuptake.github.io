@@ -733,6 +733,9 @@ const BANDS=[
  {id:'b2',min:50,max:80,hi:'₹50 – 80 लाख',en:'₹50 – 80 lakh'},
  {id:'b3',min:80,max:100,hi:'₹80 लाख – ₹1 करोड़',en:'₹80 lakh – ₹1 crore'},
  {id:'b4',min:100,max:1e9,hi:'₹1 करोड़ से ऊपर',en:'Above ₹1 crore'}];
+const LUCENTO_BANDS=[
+ {hi:'₹80 लाख – ₹1 करोड़',en:'₹80 lakh – ₹1 crore'},
+ {hi:'₹1 करोड़ और ऊपर',en:'₹1 crore and above'}];
 const I={
 hi:{navArea:'कहाँ घर चाहिए?',navBudget:'कितने budget में?',navProjects:'सारे घर देखो',navDev:'पसंदीदा builder',navLuxury:'Luxury घरों का संग्रह',navWhy:'हमसे क्यों?',navCta:'📞 मुझे call करो',
 eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
@@ -893,12 +896,12 @@ function card(p){
 /* Call me back form: budget/area tap options (optional) */
 function renderTapOptions(){
  document.querySelectorAll('[data-tap]').forEach(row=>{
-  const field=row.dataset.tap,form=row.closest('form'),hidden=form?form.querySelector('input[name="'+field+'"]'):null;
+  const field=row.dataset.tap,form=row.closest('form'),hidden=form?form.querySelector('input[name="'+(field==='budget-lucento'?'budget':field)+'"]'):null;
   const cur=hidden?hidden.value:'';
-  const opts=field==='budget'?BANDS.map(b=>b[lang]):AREAS.map(a=>a[lang]);
+  const opts=field==='budget-lucento'?LUCENTO_BANDS.map(b=>b[lang]):field==='budget'?BANDS.map(b=>b[lang]):AREAS.map(a=>a[lang]);
   row.innerHTML=opts.map(o=>`<button type="button" class="${o===cur?'on':''}" onclick="pickTap(this)">${esc(o)}</button>`).join('');});}
 function pickTap(btn){const row=btn.parentElement,form=btn.closest('form'),field=row.dataset.tap;
- const hidden=form.querySelector('input[name="'+field+'"]');
+ const hidden=form.querySelector('input[name="'+(field==='budget-lucento'?'budget':field)+'"]');
  const was=btn.classList.contains('on');
  row.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
  hidden.value=was?'':btn.textContent.trim();
@@ -1098,7 +1101,7 @@ function openLead(projectId){
   <label>${t('fName')}</label><input name="name" required maxlength="80">
   <label>${t('fPhone')}</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX">
   <span class="tap-label">${t('fBudget')} <small>${t('fOptional')}</small></span>
-  <div class="tap-row" data-tap="budget"></div><input type="hidden" name="budget" value="">
+  <div class="tap-row" data-tap="${p&&/lucento/i.test(p.name)?'budget-lucento':'budget'}"></div><input type="hidden" name="budget" value="">
   <span class="tap-label">${t('fArea')} <small>${t('fOptional2')}</small></span>
   <div class="tap-row" data-tap="area"></div><input type="hidden" name="area" value="">
   <button class="cta-btn" type="submit">${t('visitBtn')}</button>
@@ -1462,7 +1465,7 @@ function renderLucento(){const p=lucentoP();const box=$('lucentoFeat');if(!box)r
      <input name="name" required maxlength="80" placeholder="${t('fName')}">
      <input name="phone" required inputmode="tel" maxlength="13" placeholder="${t('fPhone')}">
      <span class="tap-label">${t('fBudget')} <small>${t('fOptional')}</small></span>
-     <div class="tap-row" data-tap="budget"></div><input type="hidden" name="budget" value="">
+     <div class="tap-row" data-tap="budget-lucento"></div><input type="hidden" name="budget" value="">
      <button class="cta-btn" type="submit">${hi?'📞 Lucento के लिए मुझे call करो':'📞 Call me back for Lucento'}</button>
      <div class="form-msg" id="msg-lucento"></div>
      <div class="fine">${t('formFine')}</div>
