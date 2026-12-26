@@ -1478,6 +1478,7 @@ function renderLucento(){const p=lucentoP();const box=$('lucentoFeat');if(!box)r
     <li>MahaRERA: ${esc(p.rera_number||'PR1330002602977')} · ${hi?'RERA completion':'RERA completion'}: ${esc(possShort(p))}</li>
    </ul>
    <button class="chip" onclick="openDetail(${p.id})">${hi?'पूरी जानकारी देखो':'See full details'} →</button>
+   <a class="chip" href="lucento.html" style="display:inline-block;text-decoration:none">${hi?'Lucento page share करो':'Lucento page — share karo'} ↗</a>
    <div class="lf-form">
     <b>${hi?'📞 Lucento के लिए मुझे call करो':'📞 Call me back for Lucento'}</b>
     <form onsubmit="submitLead(event,'lucento',${p.id})">
