@@ -448,14 +448,48 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 #callback{scroll-margin-top:152px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.sticky-call{width:calc(100vw - 222px);min-width:152px}}
 @media(max-width:640px){.callback-strip .cta-btn{min-width:min(280px,100%);width:100%}}
+/* Upar search button + khulne wali badi search bar (2026-12-27) */
+.searchbtn{margin-left:auto;background:var(--accent,#0a7372);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15.5px;box-shadow:0 6px 16px rgba(10,115,114,.3);white-space:nowrap;flex:none}
+.searchbtn:hover{background:var(--navy)}
+.topsearch{display:none;padding:2px 0 14px}
+.topsearch.open{display:block}
+.topsearch form{display:flex;gap:8px;background:#fff;border:2px solid var(--accent,#0a7372);border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(11,42,74,.16)}
+.topsearch .searchwrap{flex:1}
+.topsearch input{flex:1;border:0;outline:0;font-size:16.5px;padding:10px 12px;min-width:0;color:var(--ink);background:#fff}
+.topsearch .go{flex:none}
+.topquick{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center}
+.topquick span{font-size:13px;color:var(--mut);font-weight:700}
+.topquick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;color:var(--navy)}
+.topquick button:hover{border-color:var(--accent,#0a7372);color:var(--accent,#0a7372)}
+.search-note{display:none;margin:14px 0 4px;background:linear-gradient(100deg,#0b2a4a,#0a7372);color:#fff;border-radius:16px;padding:16px 18px;align-items:center;gap:14px;flex-wrap:wrap}
+.search-note.show{display:flex}
+.search-note b{font-size:17px}
+.search-note p{font-size:14px;opacity:.92;margin-top:3px;line-height:1.5}
+.search-note button{margin-left:auto;background:#ffd98a;color:#0b2a4a;border:0;border-radius:999px;padding:11px 20px;font-weight:800;white-space:nowrap}
+@media(max-width:560px){.searchbtn{padding:9px 15px;font-size:14.5px}.hbar{gap:8px}}
 </style>
 </head>
 <body><noscript><div style="padding:20px;font-family:sans-serif"><h2>Flats in Palava, Kalyan, Dombivli and Thane — Prop Uptake</h2><p>Prop Uptake helps you find 1, 2 and 3 BHK flats, plots, shops and offices in Palava, Kalyan, Dombivli, Thane, Navi Mumbai and Mumbai. Featured new launch: Lodha Lucento, Palava — 2 and 3 BHK deck residences, indicative ₹85 lakh to ₹1.25 crore, MahaRERA PR1330002602977. Please enable JavaScript to search 390+ RERA projects, compare homes and ask for a call back.</p></div></noscript>
 <header><div class="wrap hbar">
  <a href="#top" aria-label="Prop Uptake"><img class="logo" src="logo.png" alt="Prop Uptake"></a>
 
+ <button class="searchbtn" id="topSearchBtn" onclick="toggleTopSearch()" data-i="navSearch" aria-label="Search">🔍 Search</button>
  <button class="langbtn" id="langBtn" onclick="toggleLang()">हिंदी</button>
  <button class="cta-btn" onclick="goCallForm()" data-i="navCta">📞 Call me back</button>
+</div>
+<div class="wrap topsearch" id="topSearch">
+ <form onsubmit="topSearchSubmit(event)">
+  <div class="searchwrap"><input id="tsText" data-ph="searchPh" placeholder="" autocomplete="off" oninput="suggestSearch(this.value,'tsSuggest')" onfocus="suggestSearch(this.value,'tsSuggest')"><div class="suggest" id="tsSuggest"></div></div>
+  <button class="cta-btn go" type="submit" data-i="searchBtn">Search</button>
+ </form>
+ <div class="topquick"><span data-i="topQuick">Popular:</span>
+  <button type="button" onclick="runTopSearch('Palava')">Palava</button>
+  <button type="button" onclick="runTopSearch('Dombivli')">Dombivli</button>
+  <button type="button" onclick="runTopSearch('Kalyan')">Kalyan</button>
+  <button type="button" onclick="runTopSearch('Thane')">Thane</button>
+  <button type="button" onclick="runTopSearch('Lucento')">Lucento</button>
+  <button type="button" onclick="runTopSearch('Paradise')">Paradise</button>
+ </div>
 </div>
 <div class="wrap"><nav class="navrow" aria-label="Sections">
  <a class="hot" href="#private" data-i="navPrivate">Private Collection</a>
@@ -608,7 +642,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
  <section class="blk" id="projects">
   <div class="sec-head"><div><h2 data-i="projTitle">All homes for you</h2><p data-i="projSub"></p></div></div>
   <div class="filters">
-   <input id="fText" data-ph="searchPh" oninput="applyFilters()">
+   <input id="fText" data-ph="searchPh" oninput="searchBoost='';searchNoteKey='';applyFilters()">
    <select id="fArea" onchange="applyFilters()"></select>
    <select id="fBudget" onchange="applyFilters()"></select>
    <select id="fBhk" onchange="applyFilters()"><option value="">BHK</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
@@ -619,6 +653,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
    <button class="clear" onclick="clearFilters()" data-i="clearBtn">Clear</button>
   </div>
   <div class="active-note" id="activeNote"></div>
+  <div class="search-note" id="searchNote"></div>
   <div class="res-count" id="resCount"></div>
   <div class="grid" id="projGrid"></div>
   <button class="cta-btn loadmore" id="loadMore" onclick="showMore()" data-i="moreBtn">Show more projects</button>
@@ -769,7 +804,7 @@ hi:{navArea:'कहाँ घर चाहिए?',navBudget:'कितने bu
 eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
 heroH1:'सही घर, <span class="hl">सही एरिया</span>, सही दाम —<br>बिना भाग-दौड़ के।',
 heroSub:'बताइए आपका budget और पसंदीदा एरिया — हम call करके आपके लिए सबसे सही 3–5 घर बताएँगे। बिल्कुल free, कोई ज़बरदस्ती नहीं।',
-searchPh:'Project, developer या जगह लिखो…',searchBtn:'खोजो',stProjects:'RERA projects',stAreas:'एरिया',stFree:'मदद बिल्कुल free, कोई ज़बरदस्ती नहीं',
+searchPh:'Project, developer या जगह लिखो…',searchBtn:'खोजो',navSearch:'🔍 खोजो',topQuick:'लोग खोजते हैं:',palavaNoteT:'Palava के घर सबसे पहले दिख रहे हैं',palavaNoteS:'नीचे Palava के projects हैं। Palava city, cluster और segment की पूरी जानकारी के लिए Area Guide पढ़िए।',palavaNoteBtn:'Palava Area Guide पढ़ो →',placeNoteT:x=>x+' के घर सबसे पहले दिख रहे हैं',placeNoteS:'नीचे वही projects सबसे ऊपर हैं, उसके बाद आस-पास के घर। पसंद आए तो Call me back दबाइए।',stProjects:'RERA projects',stAreas:'एरिया',stFree:'मदद बिल्कुल free, कोई ज़बरदस्ती नहीं',
 formTitle:'📞 मुझे call करो',formTitle2:'📞 मुझे call करो',
 formSub:'नाम और mobile number दे दो, बस। हम call करके आपके budget और एरिया के हिसाब से सबसे सही घर बताएँगे।',
 fName:'आपका नाम',fPhone:'Mobile number (WhatsApp वाला)',fBudget:'आपका budget',fArea:'कहाँ घर चाहिए?',fOptional:'(एक चुनो, चाहो तो)',fOptional2:'(एक चुनो, चाहो तो)',
@@ -818,7 +853,7 @@ en:{navArea:'Where do you want a home?',navBudget:'What budget?',navProjects:'Se
 eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
 heroH1:'The right home, <span class="hl">right area</span>, right price —<br>without the running around.',
 heroSub:'Tell us your budget and preferred area — we will call you and tell you the 3–5 best homes for you. Completely free, no pressure.',
-searchPh:'Type a project, developer or place…',searchBtn:'Search',stProjects:'RERA projects',stAreas:'areas',stFree:'help is free, no pressure',
+searchPh:'Type a project, developer or place…',searchBtn:'Search',navSearch:'🔍 Search',topQuick:'Popular:',palavaNoteT:'Palava homes are showing first',palavaNoteS:'Palava projects are below. For the full story of Palava city, its clusters and segments, read the Area Guide.',palavaNoteBtn:'Read Palava Area Guide →',placeNoteT:x=>x+' homes are showing first',placeNoteS:'Those projects are on top below, then homes nearby. Like one? Tap Call me back.',stProjects:'RERA projects',stAreas:'areas',stFree:'help is free, no pressure',
 formTitle:'📞 Call me back',formTitle2:'📞 Call me back',
 formSub:'Just your name and mobile number. We will call you and tell you the best homes for your budget and area.',
 fName:'Your name',fPhone:'Mobile number (WhatsApp)',fBudget:'Your budget',fArea:'Where do you want a home?',fOptional:'(tap one, optional)',fOptional2:'(tap one, optional)',
@@ -1047,7 +1082,9 @@ function setBhk(n){hist(n+' BHK dekha');clearFilters();$('fBhk').value=n;applyFi
 function setType(x){hist('Type: '+x);clearFilters();$('fType').value=x;applyFilters();scrollToId('projects');contextPop('type-'+x,lang==='hi'?t(x)+' पसंद आया? इसी budget में और '+t(x)+' दिखाऊँ, या site visit fix करूँ?':'Liked a '+t(x)+'? Shall I show more in this budget, or fix a site visit?',lang==='hi'?['और दिखाओ','Site visit fix करो','📞 मुझे call करो']:['Show more','Fix a site visit','📞 Call me back']);}
 function setDev(d){hist('Builder: '+d);clearFilters();$('fDev').value=d;applyFilters();scrollToId('projects');}
 function heroSearch(e){e.preventDefault();hist('Search: '+($('hsText').value||'').slice(0,40));clearFilters();
- $('fText').value=$('hsText').value;$('fArea').value=$('hsArea').value;
+ $('suggestBox').className='suggest';
+ if($('hsArea').value){$('fText').value=$('hsText').value;$('fArea').value=$('hsArea').value;}
+ else smartSearch($('hsText').value);
  $('fBhk').value=$('hsBhk').value;$('fBudget').value=$('hsBudget').value;
  applyFilters();scrollToId('projects');}
 function toggleLang(){lang=lang==='hi'?'en':'hi';localStorage.setItem('pu_lang',lang);renderStatic();chatReset();}
@@ -1276,7 +1313,7 @@ async function load(){
   const r=await fetch(SB_URL+'/rest/v1/public_website_projects?select=*&order=id.asc&limit=1000',
    {headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   if(!r.ok)throw new Error(r.status);
-  ALL=(await r.json()).filter(p=>p.id!==5&&p.id!==374&&p.id!==138); /* CASA Phase 2 generic; Paradise Mall delivered/fresh inventory confirm nahi; Paradise The Oasis Paradise Group official project nahi — public website par nahi dikhana, CRM me note ke saath hai */
+  ALL=(await r.json()).filter(p=>p.id!==5&&p.id!==374&&p.id!==138); /* CASA Phase 2 generic; Paradise Mall delivered/fresh inventory confirm nahi; Paradise The Oasis Paradise Group official project nahi — public website par nahi dikhana, andar note ke saath hai */
   $('stProjects').textContent=ALL.length+'+';
  }catch(_){$('featGrid').innerHTML=`<div class="empty">${t('loadFail')}</div>`;}
  renderStatic();}
@@ -1529,7 +1566,7 @@ function renderAreas(){
   const prices=ps.map(p=>+p.price_min_lakh).filter(x=>x>0);
   const from=prices.length?fmtLakh(Math.min(...prices))+t('fromPrice'):'';
   return `<button class="area-card" style="background:${a.g}" onclick="${a.id==='palava'?'goPalava()':"setArea('"+a.id+"')"}"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${ps.length} ${t('projects')}${from?' · '+from:''} →</span></button>`;}).join('');}
-function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev','fColl'].forEach(id=>$(id).value='');budgetCap=null;carpetMin=null;multiType=null;applyFilters();}
+function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev','fColl'].forEach(id=>$(id).value='');budgetCap=null;carpetMin=null;multiType=null;searchBoost='';searchNoteKey='';applyFilters();}
 function applyFilters(keep){
  const q=($('fText').value||'').toLowerCase().trim(),area=$('fArea').value,band=$('fBudget').value,
  bhk=$('fBhk').value,type=$('fType').value,dev=$('fDev').value,sort=$('fSort').value,coll=$('fColl').value;
@@ -1548,8 +1585,9 @@ function applyFilters(keep){
   return true;});
  if(sort==='low')FILTERED.sort((a,b)=>(a.price_min_lakh??1e9)-(b.price_min_lakh??1e9));
  else if(sort==='high')FILTERED.sort((a,b)=>(b.price_min_lakh??0)-(a.price_min_lakh??0));
- else FILTERED.sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9)));
+ else FILTERED.sort((a,b)=>(boostRank(a)-boostRank(b))||((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9)));
  if(!keep)shown=24;
+ renderSearchNote();
  const note=$('activeNote');
  if(budgetCap!=null||carpetMin!=null){note.className='active-note show';
   note.innerHTML='<span>'+esc(budgetCap!=null?t('activeCap')(Math.round(budgetCap)):t('activeCarpet')(carpetMin))+'</span><button onclick="clearFilters()">'+t('clearThis')+' ✕</button>';}
@@ -1603,8 +1641,8 @@ function startSlides(){
 function resetSlideTimer(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(slideIdx+1),6000);}
 /* Search sujhav */
 let SUGG=[];
-function suggestSearch(v){
- const box=$('suggestBox');const q=(v||'').toLowerCase().trim();
+function suggestSearch(v,boxId){
+ const box=$(boxId||'suggestBox');const q=(v||'').toLowerCase().trim();
  if(q.length<2||!ALL.length){box.className='suggest';box.innerHTML='';return;}
  SUGG=[];
  AREAS.forEach(a=>{if(a.en.toLowerCase().includes(q)||a.hi.includes(v.trim()))SUGG.push({kind:'area',label:a[lang],id:a.id});});
@@ -1617,11 +1655,41 @@ function suggestSearch(v){
  box.innerHTML=SUGG.map((x,i)=>`<button type="button" onclick="pickSuggest(${i})"><span class="tag">${x.kind==='proj'?t('sugProject'):x.kind==='dev'?t('sugBuilder'):t('sugArea')}</span><span>${esc(x.label)}</span><small>${esc(x.sub||(x.n?x.n+' '+t('projects'):''))}</small></button>`).join('');
  box.className='suggest show';}
 function pickSuggest(i){const x=SUGG[i];if(!x)return;
- $('suggestBox').className='suggest';hist('Search sujhav: '+x.label);
+ $('suggestBox').className='suggest';$('tsSuggest').className='suggest';closeTopSearch();hist('Search sujhav: '+x.label);
  if(x.kind==='proj')openDetail(x.id);
  else if(x.kind==='dev')setDev(x.label);
  else setArea(x.id);}
-document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('suggestBox').className='suggest';});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap')){$('suggestBox').className='suggest';$('tsSuggest').className='suggest';}});
+/* Upar wala Search button: jagah ka naam likho to wahi ghar sabse pehle, Palava par guide bhi */
+let searchBoost='',searchNoteKey='';
+function boostRank(p){if(!searchBoost)return 0;
+ const hay=(p.name+' '+p.location+' '+p.city).toLowerCase(),city=(p.city||'').toLowerCase();
+ if(searchBoost==='palava'){if(/lucento/i.test(p.name))return -1;
+  return (p.zone==='Township PALAVA'||hay.includes('palava'))?0:1;}
+ if(searchBoost==='dombivli'){if(city==='dombivli')return 0;
+  if(p.zone==='Dombivli & Kalyan'&&hay.includes('dombivli'))return 1;
+  return p.zone==='Township PALAVA'?2:3;}
+ if(searchBoost==='kalyan'){if(city==='kalyan')return 0;
+  if(p.zone==='Dombivli & Kalyan'&&/kalyan|titwala/.test(hay))return 1;
+  return 2;}
+ return hay.includes(searchBoost)?0:1;}
+function renderSearchNote(){const el=$('searchNote');if(!el)return;
+ if(!searchNoteKey){el.className='search-note';el.innerHTML='';return;}
+ if(searchNoteKey==='palava'){el.className='search-note show';
+  el.innerHTML=`<div><b>${t('palavaNoteT')}</b><p>${t('palavaNoteS')}</p></div><button onclick="goPalava()">${t('palavaNoteBtn')}</button>`;return;}
+ const label={dombivli:'Dombivli',kalyan:'Kalyan',thane:'Thane',panvel:'Panvel',karjat:'Karjat'}[searchNoteKey]||searchNoteKey;
+ el.className='search-note show';
+ el.innerHTML=`<div><b>${t('placeNoteT')(label)}</b><p>${t('placeNoteS')}</p></div>`;}
+const PLACE_SEARCH=[[/palava|पलावा/,'palava','palava'],[/dombivli|डोंबिवली/,'palava','dombivli'],[/kalyan|कल्याण/,'palava','kalyan'],[/thane|ठाणे/,'thane','thane'],[/navi\s*mumbai|नवी मुंबई/,'navi',''],[/panvel|पनवेल/,'panvel','panvel'],[/karjat|कर्जत/,'karjat','karjat']];
+function smartSearch(q){const s=(q||'').toLowerCase().trim();
+ for(const [re,area,boost] of PLACE_SEARCH){if(re.test(s)){$('fArea').value=area;searchBoost=boost;searchNoteKey=boost;return true;}}
+ $('fText').value=q;return false;}
+function toggleTopSearch(){const el=$('topSearch');const open=el.classList.toggle('open');
+ if(open)setTimeout(()=>$('tsText').focus({preventScroll:true}),60);}
+function closeTopSearch(){$('topSearch').classList.remove('open');}
+function runTopSearch(q){hist('Upar search: '+String(q||'').slice(0,40));clearFilters();smartSearch(q);applyFilters();closeTopSearch();scrollToId('projects');}
+function topSearchSubmit(e){e.preventDefault();const q=$('tsText').value.trim();if(!q)return;runTopSearch(q);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTopSearch();});
 /* EMI Calculator: sirf number aur nateeja */
 const calcHistDone={};
 function fmtRs(v){return '₹'+Math.round(v).toLocaleString('en-IN');}
