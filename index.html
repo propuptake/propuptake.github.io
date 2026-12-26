@@ -144,6 +144,17 @@ footer img{height:40px;background:#fff;border-radius:10px;padding:5px 10px}
 .mbody p,.mbody li{color:#3d5566;line-height:1.65;font-size:15px}
 .mbody ul{padding-left:20px}
 .cfg{background:#f2f7f6;border-radius:12px;padding:13px 16px;white-space:pre-line;line-height:1.75;font-size:14.5px}
+.cfg-t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+.cfg-t th{background:#0e9594;color:#fff;text-align:left;padding:9px 10px;font-size:12.5px;letter-spacing:.02em}
+.cfg-t td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;color:#243b4a;line-height:1.45}
+.cfg-t tr:nth-child(even) td{background:#f6faf9}
+.cfg-t td b{color:var(--navy)}
+.cfg-t .tw{display:block;font-size:11.5px;color:#7a8b96;margin-top:2px}
+.cfg-t .pr{font-weight:800;color:#0b6e5d;white-space:nowrap}
+.conn-l{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.conn-l li{background:#f2f7f6;border-radius:10px;padding:9px 12px;font-size:14px;color:#3d5566;line-height:1.5}
+.conn-l li.hl{background:#e6f4f1;border:1px solid #0e9594;color:var(--navy);font-weight:700}
+@media(max-width:560px){.cfg-t{font-size:12px}.cfg-t th,.cfg-t td{padding:7px 6px}.cfg-t .pr{white-space:normal}}
 .layouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .layouts figure{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .layouts img{width:100%;height:160px;object-fit:contain;background:#fff}
@@ -712,7 +723,7 @@ leadErr:'कुछ गड़बड़ हुई। नाम और 10 अंक
 sending:'भेज रहे हैं…',sortRel:'सबसे सही पहले',sortLow:'कीमत: कम से ज़्यादा',sortHigh:'कीमत: ज़्यादा से कम',
 typeAll:'सभी प्रकार',flat:'Flat',plot:'Plot',shop:'दुकान',office:'Office',other:'अन्य',allDev:'सारे developers',
 priceAsk:'कीमत पूछो',confirmNote:'कीमत indicative है — final कीमत, charges और payment plan हम call पर confirm करके लिखकर देंगे। कोई छुपा खर्च नहीं बताया जाएगा।',
-about:'Project के बारे में',configs:'Configuration और कीमत',amen:'सुविधाएँ',conn:'आना-जाना / Connectivity',land:'आस-पास की जगहें',
+about:'Project के बारे में',configs:'Configuration और कीमत',cfgC:'Configuration',cfgA:'Carpet एरिया',cfgP:'कीमत',cfgS:'Status',amen:'सुविधाएँ',conn:'आना-जाना / Connectivity',land:'आस-पास की जगहें',
 layoutsT:'Floor plan / Layout',layoutAsk:'इस project का layout माँगने पर WhatsApp पर भेज देंगे।',
 rera:'MahaRERA No.',visitBtn:'📞 मुझे call करो',
 why:[['✓','RERA वाले projects','हर project का MahaRERA number दिखाते हैं, ताकि आप खुद जाँच सकें। जो जानकारी पक्की नहीं, वो पक्की कहकर नहीं बेचते।'],
@@ -761,7 +772,7 @@ leadErr:'Something went wrong. Check your name and 10-digit mobile number and tr
 sending:'Sending…',sortRel:'Best match first',sortLow:'Price: low to high',sortHigh:'Price: high to low',
 typeAll:'All types',flat:'Flat',plot:'Plot',shop:'Shop',office:'Office',other:'Other',allDev:'All developers',
 priceAsk:'Ask price',confirmNote:'Price is indicative — we confirm the final price, charges and payment plan in writing on call. No hidden costs.',
-about:'About the project',configs:'Configurations & prices',amen:'Amenities',conn:'Connectivity',land:'Nearby places',
+about:'About the project',configs:'Configurations & prices',cfgC:'Configuration',cfgA:'Carpet area',cfgP:'Price',cfgS:'Status',amen:'Amenities',conn:'Connectivity',land:'Nearby places',
 layoutsT:'Floor plan / Layout',layoutAsk:'Ask us and we will send this project layout on WhatsApp.',
 rera:'MahaRERA No.',visitBtn:'📞 Call me back',
 why:[['✓','RERA projects','We show every project MahaRERA number so you can verify it yourself. What is not confirmed, we never sell as confirmed.'],
@@ -959,9 +970,53 @@ function toggleLang(){lang=lang==='hi'?'en':'hi';localStorage.setItem('pu_lang',
 function openModal(html){$('modalBox').innerHTML=`<button class="mclose" onclick="closeModal()">✕</button>`+html;
  $('modalBg').classList.add('open');document.body.style.overflow='hidden';}
 function closeModal(){$('modalBg').classList.remove('open');document.body.style.overflow='';}
+
+function cfgRows(raw){
+ const rows=[];
+ String(raw||'').split('\n').forEach(line=>{
+  line=line.trim(); if(!line||/sold out/i.test(line))return;
+  const parts=line.split('·').map(x=>x.trim()).filter(x=>x&&x!=='—'&&x!=='-');
+  if(parts.length<3){rows.push({plain:line});return;}
+  const [conf,area,price]=parts; let status='',date='',tower='';
+  parts.slice(3).forEach(x=>{
+   const dm=x.match(/^(\d{4})-(\d{2})-(\d{2})/);
+   if(dm){date=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+dm[2]-1]+' '+dm[1];}
+   else if(/^(RTMI|UC|OC|CC)$/i.test(x)){}
+   else if(/ready|under construction|nearing|new launch|pre-launch|launched/i.test(x)&&!status)status=x;
+   else tower=tower?tower+' · '+x:x;
+  });
+  tower=tower.replace(/\s*Jodi Options$/i,'').trim();
+  let pr=price.replace(/^from\s+/i,'').replace(/\bRs\.?\s*/gi,'₹').trim();
+  if(/^[\d]/.test(pr))pr='₹'+pr;
+  pr=pr.replace(/(\d)\s*L$/,'$1 Lakh').replace(/(\d)\s*Lacs?$/i,'$1 Lakh').replace(/(\d)Cr$/,'$1 Cr').replace(/\bCR\b/,'Cr');
+  const from=/^from\s/i.test(price);
+  rows.push({conf,area:area.replace(/sq\.?\s*ft\.?/i,'sq.ft.'),price:(from?'From ':'')+pr,status:statusHi(status),date,tower});
+ });
+ return rows;}
+function cfgHtml(raw){
+ const rows=cfgRows(raw); if(!rows.length)return'';
+ const plain=rows.filter(r=>r.plain), tab=rows.filter(r=>!r.plain);
+ let h='';
+ if(tab.length)h=`<table class="cfg-t"><tr><th>${t('cfgC')}</th><th>${t('cfgA')}</th><th>${t('cfgP')}</th><th>${t('cfgS')}</th></tr>`+
+  tab.map(r=>`<tr><td><b>${esc(r.conf)}</b>${r.tower?`<span class="tw">${esc(r.tower)}</span>`:''}</td><td>${esc(r.area)}</td><td class="pr">${esc(r.price)}</td><td>${esc(r.status||'—')}${r.date?`<span class="tw">${esc(r.date)}</span>`:''}</td></tr>`).join('')+'</table>';
+ if(plain.length)h+=`<div class="cfg" style="margin-top:10px">${plain.map(r=>'• '+esc(cleanTxt(r.plain))).join('\n')}</div>`;
+ return h;}
+
+function connHtml(p){
+ const raw=cleanTxt(p.connectivity); if(!raw)return'';
+ const segs=raw.split(/[·;]/).map(x=>x.trim()).filter(Boolean);
+ if(segs.length<2)return`<ul class="conn-l"><li class="hl">${esc(raw)}</li></ul>`;
+ const isRoad=x=>/expressway|highway|freeway|road|marg|bridge|sea.?link|coastal|\bNH[-\s]?\d|\bSH[-\s]?\d|link road|bypass/i.test(x);
+ const isRail=x=>/railway|metro|monorail|station|train/i.test(x);
+ const roadFirst=(+p.price_min_lakh||0)>=70;
+ const rank=x=>{const r=isRoad(x),t=isRail(x); if(roadFirst)return r&&!t?0:(t?2:1); return t&&!r?0:(r?2:1);};
+ const sorted=segs.map((x,i)=>[rank(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ return '<ul class="conn-l">'+sorted.map(([rk,,x])=>{
+  const icon=isRoad(x)&&!isRail(x)?'🛣️ ':isRail(x)?'🚆 ':'📍 ';
+  return `<li class="${rk===0?'hl':''}">${icon}${esc(x)}</li>`;}).join('')+'</ul>';}
 function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;histProject('Project khola: '+p.name);
  contextPop('proj-'+p.id,lang==='hi'?p.name+' के बारे में क्या जानना है — कीमत, layout, या site visit?':'What would you like to know about '+p.name+' — price, layout, or a site visit?',lang==='hi'?['कीमत बताओ','Layout भेजो','Site visit fix करो']:['Tell me the price','Send the layout','Fix a site visit'],p.id);
- const cfg=cleanTxt(p.configurations).split('\n').filter(l=>!/sold out/i.test(l)).join('\n');
+ const cfg=cfgHtml(p.configurations);
  const layouts=(p.layouts||[]).map(l=>`<figure><img src="${esc(l.image_url)}" alt="${esc(l.label||l.bhk)}" loading="lazy"><figcaption>${esc(l.label||l.bhk)}${l.carpet?' · '+esc(l.carpet):''}</figcaption></figure>`).join('');
  openModal(`<div class="mbody">
   <div class="mhero">${p.poster_url?`<img src="${esc(p.poster_url)}" alt="${esc(p.name)}">`:''}</div>
@@ -972,9 +1027,9 @@ function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;histProject(
   <div><b>${esc(carpetShort(p))}</b><span>${t('carpet')}</span></div>
   <div><b>${esc(possShort(p))}</b><span>${t('poss')}</span></div></div>
   ${p.rera_number?`<p style="margin-top:12px"><b>${t('rera')}:</b> ${esc(p.rera_number)}</p>`:''}
-  ${cfg?`<h4>${t('configs')}</h4><div class="cfg">${esc(cfg)}</div>`:''}
+  ${cfg?`<h4>${t('configs')}</h4>${cfg}`:''}
   ${cleanTxt(p.amenities)?`<h4>${t('amen')}</h4><p>${esc(cleanTxt(p.amenities))}</p>`:''}
-  ${cleanTxt(p.connectivity)?`<h4>${t('conn')}</h4><p>${esc(cleanTxt(p.connectivity))}</p>`:''}
+  ${cleanTxt(p.connectivity)?`<h4>${t('conn')}</h4>${connHtml(p)}`:''}
   ${cleanTxt(p.landmarks)?`<h4>${t('land')}</h4><p>${esc(cleanTxt(p.landmarks))}</p>`:''}
   <h4>${t('layoutsT')}</h4>${layouts?`<div class="layouts">${layouts}</div>`:`<p>${t('layoutAsk')}</p>`}
   <div class="note">${t('confirmNote')}</div>
