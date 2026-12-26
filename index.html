@@ -275,7 +275,7 @@ nav.navrow a.hot{background:var(--navy);color:#ffd98a;border-color:var(--navy)}
 .trust span{color:var(--mut);font-size:14px;line-height:1.5;display:block;margin-top:4px}
 .lucento-feat{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:linear-gradient(120deg,#0b2a4a,#123f63 55%,#0a7372);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 18px 40px rgba(8,34,56,.25)}
 .lucento-feat .lf-img{min-height:300px;background-size:cover;background-position:center;position:relative}
-.lucento-feat .lf-tag{position:absolute;top:16px;left:16px;background:#c9a24b;color:#0b2a4a;font-weight:800;padding:7px 14px;border-radius:999px;font-size:13px}
+.lucento-feat .lf-tag{position:absolute;top:16px;left:16px;background:#0e7c86;color:#0b2a4a;font-weight:800;padding:7px 14px;border-radius:999px;font-size:13px}
 .lucento-feat .lf-body{padding:26px}
 .lucento-feat h3{font-size:clamp(24px,3vw,34px);margin:4px 0 8px}
 .lucento-feat .lf-price{font-size:22px;font-weight:800;color:#ffd98a}
@@ -979,7 +979,7 @@ function renderDevs(){
  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 
  const devColors=['#0b2a4a','#8a6d2f','#0a7372','#6d2a4a','#3155a4','#1d7a4f','#8c4a12','#5b2a86'];
- const DEVLOGOS={'Lodha':'lodha','Godrej Properties':'godrej','Rustomjee':'rustomjee','Kalpataru':'kalpataru','Oberoi':'oberoi','Sunteck':'sunteck','Dosti':'dosti','L&T':'lnt','The Wadhwa':'wadhwa','Runwal':'runwal','Shapoorji Pallonji Real Estate':'shapoorji','Paradise':'paradise','Chandak':'chandak','Raymond':'raymond','Hiranandani Communities':'hiranandani','House of Hiranandani':'hiranandani','Adani':'adani','Marathon':'marathon','Regency':'regency','Arkade Developers':'arkade','Arkade':'arkade','K Raheja Corp':'kraheja','Ashar':'ashar','Arihant Superstructures':'arihant','Birla Estates':'birla','Mahindra Lifespaces':'mahindra','Prestige':'prestige','Piramal':'piramal','Sugee':'sugee','The House of Abhinandan Lodha':'hoabl','Puravankara':'puravankara','Puranik Builders':'puranik'};
+ const DEVLOGOS={'Godrej Properties':'godrej','Rustomjee':'rustomjee','Kalpataru':'kalpataru','Oberoi':'oberoi','Sunteck':'sunteck','Dosti':'dosti','L&T':'lnt','The Wadhwa':'wadhwa','Runwal':'runwal','Shapoorji Pallonji Real Estate':'shapoorji','Paradise':'paradise','Chandak':'chandak','Raymond':'raymond','Hiranandani Communities':'hiranandani','House of Hiranandani':'hiranandani','Adani':'adani','Marathon':'marathon','Regency':'regency','Arkade Developers':'arkade','Arkade':'arkade','K Raheja Corp':'kraheja','Ashar':'ashar','Arihant Superstructures':'arihant','Birla Estates':'birla','Mahindra Lifespaces':'mahindra','Prestige':'prestige','Piramal':'piramal','Sugee':'sugee','The House of Abhinandan Lodha':'hoabl','Puravankara':'puravankara','Puranik Builders':'puranik'};
  const pill=([d,n],dup)=>{const h=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);
   const sz=d.length<=9?'s':d.length<=16?'m':d.length<=24?'l':'xl';
   const style=(h%3===0?'serif ':'')+(d.length<=12?'caps':'');
@@ -1294,7 +1294,7 @@ footCollections:'Collections',footAreas:'एरिया',footHelp:'मदद �
 footAsk:'सवाल है? नीचे दाईं ओर योगी बैठी है — Hindi में बात करो, वो सही projects दिखाएगी।',
 footRera:'MahaRERA पर जाँचो ↗',
 footPhotoNote:'एरिया, प्रकार और Private Collection वाली photos माहौल दिखाने के लिए हैं, किसी खास project की photo नहीं हैं; कुछ photos हमारी team की दी हुई हैं। किसी project की असली photo जहाँ उपलब्ध है, वहाँ वही लगी है। Layout माँगने पर WhatsApp पर भेज देंगे।',
-footLogoNote:'सारे developer के नाम, logo और project photo उनके मालिकों के हैं; यहाँ सिर्फ़ उनके projects की पहचान के लिए दिखाए गए हैं। अगर किसी developer को किसी जानकारी, logo या photo पर आपत्ति हो तो हमें Call me back से बताइए — हम उसे तुरंत हटा देंगे।',
+footLogoNote:'सारे developer के नाम, logo और project photo उनके मालिकों के हैं; यहाँ सिर्फ़ उनके projects की पहचान के लिए दिखाए गए हैं। अगर किसी developer को किसी जानकारी, logo या photo पर आपत्ति हो तो हमें Call me back से बताइए — हम उसे तुरंत हटा देंगे। Lodha projects के बारे में यह communication Prop Uptake की तरफ़ से है और इसकी पूरी ज़िम्मेदारी Prop Uptake की है; यह Lodha Developers Pvt. Ltd. / Macrotech Developers Limited या उनकी सहायक कंपनियों की तरफ़ से नहीं भेजा गया है।',
 cbTitle:'समझ नहीं आ रहा? बस हमसे बात कर लो।',cbSub:'नाम और mobile number दे दो — हम call करके आपके budget और एरिया के हिसाब से सबसे सही घर बताएँगे। कोई ज़बरदस्ती नहीं।',
 trustProjects:'RERA projects हमारे पास',trustAreas:'एरिया में घर',trustRera:'projects का MahaRERA number दिखाया गया',trustLang:'Hindi और English दोनों में बात',trustFree:'मदद बिल्कुल free, कोई ज़बरदस्ती नहीं',
 activeCap:v=>'Budget ₹'+v+' लाख तक के घर दिख रहे हैं',activeCarpet:v=>'Carpet '+v+' sq.ft. या ज़्यादा वाले घर दिख रहे हैं',clearThis:'ये हटाओ',
@@ -1353,7 +1353,7 @@ footCollections:'Collections',footAreas:'Areas',footHelp:'Help & tools',
 footAsk:'Have a question? Yogi is at the bottom right — chat in Hindi or English, she will show the right projects.',
 footRera:'Verify on MahaRERA ↗',
 footPhotoNote:'Area, property-type and Private Collection photos show the mood of a place, not a specific project; some photos are shared by our team. Where a project own photo is available, that is what you see. Ask us and we send layouts on WhatsApp.',
-footLogoNote:'All developer names, logos and project photos belong to their respective owners and are shown here only to identify their projects. If any developer objects to any detail, logo or photo, please tell us through Call me back — we will remove it immediately.',
+footLogoNote:'All developer names, logos and project photos belong to their respective owners and are shown here only to identify their projects. If any developer objects to any detail, logo or photo, please tell us through Call me back — we will remove it immediately. Communication about Lodha projects on this website is from Prop Uptake, and Prop Uptake bears entire responsibility for the same. It is NOT sent by Lodha Developers Pvt. Ltd. / Macrotech Developers Limited or its affiliates.',
 cbTitle:'Confused? Just talk to us.',cbSub:'Give your name and mobile number — we will call and tell you the best homes for your budget and area. No pressure.',
 trustProjects:'RERA projects with us',trustAreas:'areas covered',trustRera:'projects with MahaRERA number shown',trustLang:'talk in Hindi or English',trustFree:'help is free, no pressure',
 activeCap:v=>'Showing homes up to ₹'+v+' lakh',activeCarpet:v=>'Showing homes with carpet '+v+' sq.ft. or more',clearThis:'Remove this',
@@ -1536,7 +1536,7 @@ function applyFilters(keep){
  $('loadMore').style.display=FILTERED.length>shown?'block':'none';}
 /* Hero slides: slide badle to page ka accent rang bhi naram tareeke se badalta hai */
 const SLIDES=[
- {img:'https://www.lodhagroup.com/sites/default/files/2026-12/Lucento_palava_banner_mobileUSP1_390X347.webp',accent:'#c9a24b',tint:'rgba(201,162,75,.45)',act:'lucento'},
+ {img:'https://www.lodhagroup.com/sites/default/files/2026-12/Lucento_palava_banner_mobileUSP1_390X347.webp',accent:'#0e7c86',tint:'rgba(14,124,134,.45)',act:'lucento'},
  {img:'assets/hero.webp',accent:'#0a7372',tint:'rgba(10,115,114,.45)',act:'callback'},
  {img:'assets/private-skyline.webp',accent:'#8e2a4a',tint:'rgba(142,42,74,.45)',act:'private'},
  {img:'assets/area-thane.webp',accent:'#1d7a4f',tint:'rgba(29,122,79,.45)',act:'ready'},
