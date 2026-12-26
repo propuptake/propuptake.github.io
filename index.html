@@ -273,6 +273,8 @@ nav.navrow a.hot{background:var(--navy);color:#ffd98a;border-color:var(--navy)}
 .trust .tb{background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;padding:18px;transition:border-color .6s}
 .trust b{font-size:26px;color:var(--navy);display:block}
 .trust span{color:var(--mut);font-size:14px;line-height:1.5;display:block;margin-top:4px}
+.cp-logo{width:260px;max-width:78vw;height:auto;display:block;margin:-26px 0 -6px -32px}
+.cp-logo-light{width:260px;max-width:78vw;height:auto;display:block;margin:-14px 0 2px -32px}
 .lucento-feat{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:linear-gradient(120deg,#0b2a4a,#123f63 55%,#0a7372);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 18px 40px rgba(8,34,56,.25)}
 .lucento-feat .lf-img{min-height:300px;background-size:cover;background-position:center;position:relative}
 .lucento-feat .lf-tag{position:absolute;top:16px;left:16px;background:#0e7c86;color:#0b2a4a;font-weight:800;padding:7px 14px;border-radius:999px;font-size:13px}
@@ -470,6 +472,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
  <div id="slideBgs"></div><div class="hero-shade"></div>
  <div class="wrap hero-grid">
  <div>
+  <img class="cp-logo" id="cpLogoHero" src="assets/lodha-preferred-partner-white.png" alt="Lodha Preferred Partner" width="260" height="87">
   <div class="eyebrow" id="slideEyebrow">Mumbai · Thane · Navi Mumbai · Palava · Panvel</div>
   <h1 id="heroH1">The right home, <span class="hl">right area</span>, right price —<br>without the running around.</h1>
   <p class="sub" id="heroSub"></p>
@@ -631,6 +634,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
  <section class="blk" id="palava">
   <div class="sec-head"><div><h2 data-i="palavaTitle">Palava Area Guide</h2><p data-i="palavaSub"></p></div>
   <button class="chip" onclick="setArea('palava')" data-i="palavaAround">Homes in and around Palava →</button></div>
+  <img class="cp-logo-light" src="assets/lodha-preferred-partner.png" alt="Lodha Preferred Partner" width="260" height="87" loading="lazy">
   <div id="palavaBody"><div class="loading">Loading…</div></div>
   <h3 data-i="palavaProjectsTitle" style="margin:26px 0 14px"></h3>
   <div class="grid" id="palavaGrid"><div class="loading">Loading…</div></div>
@@ -1468,6 +1472,7 @@ function renderLucento(){const p=lucentoP();const box=$('lucentoFeat');if(!box)r
  box.innerHTML=`<div class="lucento-feat">
   <div class="lf-img" style="background-image:url('${esc(p.poster_url||'assets/area-palava.webp')}')"><span class="lf-tag">★ ${hi?'खास New Launch':'Featured New Launch'}</span></div>
   <div class="lf-body">
+   <img class="cp-logo" src="assets/lodha-preferred-partner-white.png" alt="Lodha Preferred Partner" width="260" height="87" loading="lazy">
    <div style="letter-spacing:.12em;font-size:12.5px;color:#ffd98a;font-weight:800">LODHA · PALAVA</div>
    <h3>Lucento, Palava</h3>
    <div class="lf-price">${esc(priceText(p))} <small style="font-size:13px;color:#d7e6ee">${t('indicative')}</small></div>
@@ -1549,6 +1554,7 @@ function slideCount(i){if(!ALL.length)return'';
  if(i===4)return ALL.filter(p=>areaOf(p)==='palava').length;return'';}
 function updateSlideText(){
  const tx=t('slides')[slideIdx];if(!tx)return;
+ $('cpLogoHero').style.display=(slideIdx===0||slideIdx===4)?'block':'none';
  $('slideEyebrow').textContent=tx[0];
  $('heroH1').innerHTML=tx[1];
  $('heroSub').textContent=tx[2].replace('{n}',slideCount(slideIdx));
