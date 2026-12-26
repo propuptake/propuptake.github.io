@@ -400,6 +400,15 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 .darkband .pname{font-size:19px}
 .darkband .pfoot .cta-btn{background:linear-gradient(120deg,#8a6d1f,#c9a24b);color:#fff;font-size:15.5px;padding:13px 8px}
 @media(max-width:640px){.darkband{padding:32px 16px 14px;background:linear-gradient(100deg,rgba(13,10,31,.92) 0%,rgba(29,16,56,.86) 55%,rgba(58,28,77,.72) 100%),url('assets/private-skyline-sm.webp') 68% center/cover no-repeat}.darkband .pimg{height:200px}}
+
+.palava-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch;margin-bottom:20px}
+.palava-hero img{width:100%;height:100%;min-height:260px;object-fit:cover;border-radius:18px}
+.palava-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;margin:16px 0}
+.palava-fact{background:#f2f8f7;border:1px solid #cfe6e1;border-radius:14px;padding:16px}
+.palava-fact b{color:var(--teal-d);display:block;margin-bottom:6px}
+.palava-fact p{margin:0;line-height:1.55}
+.palava-note{font-size:13px;color:#5b6b72;line-height:1.6}
+@media(max-width:760px){.palava-hero{grid-template-columns:1fr}.palava-hero img{min-height:200px}}
 </style>
 </head>
 <body>
@@ -419,7 +428,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
  <a href="#emi-calculator" data-i="navCalc">EMI Calculator</a>
  <a href="#projects" data-i="navProjects">See all homes</a>
  <a href="#nri" data-i="navNri">NRI</a>
- <a href="#areaguide" data-i="navGuide">Area Guide</a>
+ <a href="#palava" data-i="navGuide">Area Guide</a>
  <a href="#infra" data-i="navInfra">Infrastructure</a>
  <a href="#blogs" data-i="navBlogs">Blogs</a>
  <a href="#why" data-i="navWhy">Why us?</a>
@@ -586,6 +595,27 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
   <div class="why" id="whyGrid"></div>
  </section>
 
+ 
+ <section class="blk" id="palava">
+  <div class="sec-head"><div><h2 data-i="palavaTitle">Palava Area Guide</h2><p data-i="palavaSub"></p></div>
+  <button class="chip" onclick="setArea('palava')" data-i="palavaAround">Homes in and around Palava →</button></div>
+  <div id="palavaBody"><div class="loading">Loading…</div></div>
+  <h3 data-i="palavaProjectsTitle" style="margin:26px 0 14px"></h3>
+  <div class="grid" id="palavaGrid"><div class="loading">Loading…</div></div>
+  <div class="lead-card" style="margin-top:24px;max-width:560px">
+   <h2 data-i="palavaFormTitle">📞 Call me back for Palava</h2>
+   <form onsubmit="submitLead(event,'palava')">
+    <label data-i="fName">Your name</label><input name="name" required maxlength="80" autocomplete="name">
+    <label data-i="fPhone">Mobile number (WhatsApp)</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX" autocomplete="tel">
+    <input type="hidden" name="area" value="Palava">
+    <span class="tap-label"><span data-i="fBudget">Your budget</span> <small data-i="fOptional">(tap one, optional)</small></span>
+    <div class="tap-row" data-tap="budget"></div><input type="hidden" name="budget" value="">
+    <button class="cta-btn" type="submit" data-i="palavaFormBtn">📞 Call me back</button>
+    <div class="form-msg" id="msg-palava"></div>
+   </form>
+  </div>
+ </section>
+
  <section class="blk" id="guides">
   <div class="sec-head"><div><h2 data-i="guidesTitle">Guides we are preparing for you</h2><p data-i="guidesSub"></p></div></div>
   <div class="guide-grid" id="guideGrid"></div>
@@ -638,7 +668,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
    <a href="#emi-calculator" data-i="navCalc">EMI Calculator</a>
    <a href="#how" data-i="howTitle">How it works</a>
    <a href="#faq" data-i="faqTitle2">Common questions</a>
-   <a href="#guides" data-i="navGuide">Area Guide</a>
+   <a href="#palava" data-i="navGuide">Area Guide</a>
    <a href="#callback" data-i="navCta">📞 Call me back</a>
    <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener" data-i="footRera">Verify on MahaRERA ↗</a>
   </div>
@@ -886,10 +916,10 @@ function renderStatic(){
  $('stepsGrid').innerHTML=t('steps5').map(s=>`<div class="step"><b class="num">${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
  $('bhkChips').innerHTML=[1,2,3,4,5].map(n=>`<button class="chip" onclick="setBhk(${n})">${n} BHK</button>`).join('')
   +`<button class="chip" onclick="setType('plot')">${t('plot')}</button><button class="chip" onclick="setType('shop')">${t('shop')}</button><button class="chip" onclick="setType('office')">${t('office')}</button>`;
- renderAreas();renderTypes();renderBands();renderDevs();renderCollections();renderTrust();renderFaq();renderGuides();renderPopular();renderFootAreas();renderTapOptions();calcAll();applyFilters(true);renderFeatured();updateTray();}
+ renderAreas();renderPalava();renderTypes();renderBands();renderDevs();renderCollections();renderTrust();renderFaq();renderGuides();renderPopular();renderFootAreas();renderTapOptions();calcAll();applyFilters(true);renderFeatured();updateTray();}
 function renderAreas(){
  $('areaGrid').innerHTML=AREAS.map(a=>{const n=ALL.filter(p=>areaOf(p)===a.id).length;
-  return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${n} ${t('projects')} →</span></button>`;}).join('');}
+  return `<button class="area-card" style="background:${a.g}" onclick="${a.id==='palava'?'goPalava()':"setArea('"+a.id+"')"}"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${n} ${t('projects')} →</span></button>`;}).join('');}
 function renderTypes(){
  $('typeGrid').innerHTML=['flat','plot','shop','office'].map(x=>{const n=ALL.filter(p=>p.property_type===x).length;
   return `<button class="type-card" onclick="setType('${x}')"><img src="assets/type-${x}.webp" alt="${t(x)}" loading="lazy"><b>${t(x)}</b><span>${n} ${t('projects')} →</span></button>`;}).join('');}
@@ -1248,7 +1278,7 @@ faq:[
  ['EMI का हिसाब कैसे लगाऊँ?','ऊपर EMI Calculator है — slider घुमाकर जानो कितना घर ले सकते हो। फिर उसी budget के घर भी वहीं से देख सकते हो, या "मुझे call करो" दबा दो, हम call पर सब समझा देंगे।'],
  ['Plot, दुकान या office भी मिलता है क्या?','हाँ, flat के साथ plot, दुकान और office भी हैं। ऊपर "क्या चाहिए आपको?" में photo पर click करो, वही projects सामने आएँगे।']],
 guides:[
- ['areaguide','Area Guide','कौन-सा एरिया आपके budget, office की दूरी और परिवार के हिसाब से सही है — station, metro, school और दाम के अंदाज़े के साथ। Palava, कल्याण, डोंबिवली और ठाणे से शुरुआत होगी।'],
+ ['areaguide','Area Guide','कौन-सा एरिया आपके budget, office की दूरी और परिवार के हिसाब से सही है — station, metro, school और दाम के अंदाज़े के साथ। Palava की guide तैयार है — ऊपर पढ़ो; कल्याण, डोंबिवली और ठाणे की guides आगे आएँगी।'],
  ['infra','Infrastructure','किस एरिया में metro, सड़क या station कब खुला, क्या बन रहा है और क्या सिर्फ़ योजना है — तारीख़ के साथ, सरकारी जानकारी जाँचकर।'],
  ['nri','NRI Corner','विदेश से घर खरीदने के नियम, payment, tax और कागज़ात — सरल भाषा में, सही जानकारी जाँचकर। तब तक video call पर project देखना हो तो योगी से बोलो।'],
  ['blogs','Blogs','घर खरीदने की समझदारी — RERA कैसे जाँचें, सही कीमत कैसे समझें और एरिया की बातें। हर हफ़्ते नई जानकारी।']],
@@ -1307,12 +1337,69 @@ faq:[
  ['How do I work out my EMI?','Use the EMI Calculator above — move the slider to know how much home you can buy. Then see homes in that budget right there, or tap "Call me back" and we will explain everything on call.'],
  ['Do you also have plots, shops and offices?','Yes, along with flats we have plots, shops and offices. Tap a photo under "What are you looking for?" and matching projects appear.']],
 guides:[
- ['areaguide','Area Guide','Which area fits your budget, office distance and family — station, metro, schools and price sense. Starting with Palava, Kalyan, Dombivli and Thane.'],
+ ['areaguide','Area Guide','Which area fits your budget, office distance and family — station, metro, schools and price sense. The Palava guide is ready above; Kalyan, Dombivli and Thane guides follow.'],
  ['infra','Infrastructure','Which metro, road or station has opened, what is being built and what is only planned — with dates, checked from official information.'],
  ['nri','NRI Corner','Rules, payment, tax and paperwork for buying from abroad — in simple words, with checked information. Till then, ask Yogi for a video-call project tour.'],
  ['blogs','Blogs','Home-buying wisdom — how to check RERA, how to judge the right price, and area stories. New reading every week.']],
 popLabels:['2 BHK in Thane','Homes under ₹50 lakh in Palava','Ready homes in Navi Mumbai','3 BHK in Western Suburbs','Plots in Karjat-Lonavala','Private Collection grand homes','New launches','Homes under ₹1 crore','Shops and offices','Luxury homes in South Mumbai']
 });
+
+
+Object.assign(I.hi,{
+palavaTitle:'Palava Area Guide — पूरा शहर, एक ही जगह',
+palavaSub:'ठाणे, नवी मुंबई और कल्याण के बीच बसा Lodha का बड़ा planned township। घर के साथ school, hospital, mall, clubhouse और हरियाली — सब पास-पास।',
+palavaAround:'Palava और आस-पास के सारे घर →',
+palavaProjectsTitle:'Palava के projects — Lucento समेत',
+palavaFormTitle:'📞 Palava के लिए मुझे call करो',
+palavaFormBtn:'📞 मुझे call करो',
+palavaLive:'Palava guide तैयार है — नीचे पढ़ो',
+palavaRead:'Palava guide पढ़ो →',
+palavaBody:`
+ <div class="palava-hero"><img src="assets/area-palava.webp" alt="Palava township" loading="lazy">
+ <div><p style="line-height:1.7;margin-top:0">Palava सिर्फ़ buildings का समूह नहीं, एक पूरा बसा-बसाया शहर है — Lodha के मुताबिक़ करीब <b>4,500–5,000 acre</b> में फैला, जहाँ <b>2 लाख से ज़्यादा लोग</b> पहले से रह रहे हैं। रोज़ की ज़रूरतें पैदल दूरी पर मिलें, यही इसकी सोच है: school और ज़रूरी दुकानें करीब 5 minute, park और खेल-कूद 10 minute, mall और बाज़ार 15 minute के दायरे में।</p>
+ <p style="line-height:1.7">यहाँ 1 BHK से लेकर बड़े 4–5 BHK, duplex, penthouse और villa plot तक — हर budget और परिवार के हिसाब से घर हैं। कई projects ready हैं, कुछ बन रहे हैं और Lucento जैसा नया launch भी आया है।</p></div></div>
+ <div class="palava-facts">
+  <div class="palava-fact"><b>🛣️ सड़क से पहुँच (सबसे पहले)</b><p>Kalyan–Shil Road township के साथ-साथ चलती है और Central Avenue से करीब 5 minute में जुड़ जाती है। Eastern Freeway से दक्षिण मुंबई करीब 1 घंटे की drive है। Taloja की ओर 4-lane MIDC road नवी मुंबई और आने वाले airport की ओर ले जाती है। Kalyan–Shil Road 4 से 6 lane चौड़ी हो रही है।</p></div>
+  <div class="palava-fact"><b>🚇 आने वाली metro और freeway</b><p>Kalyan–Dombivli–Taloja metro (Orange Line extension) के कम से कम 3 station Palava में प्रस्तावित हैं। Airoli–Katai Naka freeway से Airoli का सफ़र करीब 20 minute घटेगा, और Mulund–Airoli–Palava freeway भी आ रहा है। नवी मुंबई airport यहाँ से करीब 30–40 minute की drive पर होगा।</p></div>
+  <div class="palava-fact"><b>🚆 Railway station</b><p>Dombivli station करीब 10–15 minute की drive पर है, Nilje station करीब 15 minute पर — वहाँ से Diva (Central), Panvel (Harbour) और Vasai (Western) तीनों line जुड़ती हैं। Township के अंदर और बाहर के लिए हर करीब 15 minute में bus भी चलती है।</p></div>
+  <div class="palava-fact"><b>🎓 School और hospital</b><p>5 school चल रहे हैं — Lodha World School (CBSE, ICSE और SSC), The Shriram Universal School और Pawar Public School। Kalyan–Shil Road पर 500-bed Jupiter Hospital बन रहा है; Apollo Belapur, Jupiter Thane और Fortis Vashi करीब 30–45 minute की दूरी पर हैं।</p></div>
+  <div class="palava-fact"><b>🛍️ Mall, clubhouse और खेल</b><p>Xperia Mall township के अंदर ही है — shopping, cinema और खाना-पीना पैदल या bus से। कई clubhouse, Olympic Sports Centre, 50-metre pool, badminton, squash और tennis court, 9-hole golf course और football ground भी है।</p></div>
+  <div class="palava-fact"><b>🌳 हरियाली और रोज़ की life</b><p>करीब 31,000 पेड़, Lakeside Park और Waterfront Park, मंदिर, retail high-street और 24×7 पानी-बिजली की व्यवस्था। Palava Carnival जैसे त्योहारों से मोहल्ले वाली जान भी बनी रहती है।</p></div>
+ </div>
+ <p class="palava-note">ये जानकारी Lodha की official Palava जानकारी पर आधारित है और हमारे शब्दों में लिखी है। आने वाले metro/freeway/airport की तारीख़ें बदल सकती हैं — booking से पहले हम ताज़ा स्थिति confirm करके बताएँगे। नीचे हर project की कीमत indicative है; tower और configuration के हिसाब से बदलती है, final कीमत हम लिखकर confirm करेंगे।</p>`});
+Object.assign(I.en,{
+palavaTitle:'Palava Area Guide — a whole city in one place',
+palavaSub:'Lodha\u2019s large planned township between Thane, Navi Mumbai and Kalyan. Homes with schools, hospital, mall, clubhouses and greenery — all close by.',
+palavaAround:'All homes in and around Palava →',
+palavaProjectsTitle:'Palava projects — including Lucento',
+palavaFormTitle:'📞 Call me back for Palava',
+palavaFormBtn:'📞 Call me back',
+palavaLive:'Palava guide is ready — read it below',
+palavaRead:'Read the Palava guide →',
+palavaBody:`
+ <div class="palava-hero"><img src="assets/area-palava.webp" alt="Palava township" loading="lazy">
+ <div><p style="line-height:1.7;margin-top:0">Palava is not just a group of buildings, it is a complete, lived-in city — spread over about <b>4,500–5,000 acres</b> as per Lodha, with <b>over 2 lakh residents</b> already living there. Daily needs are planned within walking distance: schools and essentials in about 5 minutes, parks and sports in 10, mall and markets within 15.</p>
+ <p style="line-height:1.7">Homes here run from 1 BHK to large 4–5 BHK, duplexes, penthouses and villa plots — for every budget and family size. Many projects are ready, some are under construction, and a new launch, Lucento, has just arrived.</p></div></div>
+ <div class="palava-facts">
+  <div class="palava-fact"><b>🛣️ Road connectivity (first)</b><p>Kalyan–Shil Road runs alongside the township and connects through Central Avenue in about 5 minutes. South Mumbai is about a 1-hour drive via the Eastern Freeway. The 4-lane MIDC road towards Taloja leads to Navi Mumbai and the upcoming airport. Kalyan–Shil Road is being widened from 4 to 6 lanes.</p></div>
+  <div class="palava-fact"><b>🚇 Upcoming metro and freeways</b><p>The Kalyan–Dombivli–Taloja metro (Orange Line extension) is planned with at least 3 stations in Palava. The Airoli–Katai Naka freeway should cut the Airoli commute by about 20 minutes, and the Mulund–Airoli–Palava freeway is also coming. Navi Mumbai airport will be about a 30–40 minute drive.</p></div>
+  <div class="palava-fact"><b>🚆 Railway stations</b><p>Dombivli station is about a 10–15 minute drive, Nilje station about 15 minutes — connecting to Diva (Central), Panvel (Harbour) and Vasai (Western) lines. Buses run about every 15 minutes within and beyond the township.</p></div>
+  <div class="palava-fact"><b>🎓 Schools and hospital</b><p>5 schools are running — Lodha World School (CBSE, ICSE and SSC), The Shriram Universal School and Pawar Public School. A 500-bed Jupiter Hospital is coming up on Kalyan–Shil Road; Apollo Belapur, Jupiter Thane and Fortis Vashi are about 30–45 minutes away.</p></div>
+  <div class="palava-fact"><b>🛍️ Mall, clubhouses and sports</b><p>Xperia Mall is inside the township — shopping, cinema and dining by walk or bus. There are multiple clubhouses, an Olympic Sports Centre, a 50-metre pool, badminton, squash and tennis courts, a 9-hole golf course and a football ground.</p></div>
+  <div class="palava-fact"><b>🌳 Greenery and daily life</b><p>About 31,000 trees, Lakeside Park and Waterfront Park, temples, a retail high-street and 24×7 water and power infrastructure. Festivals like the Palava Carnival keep the neighbourhood feeling alive.</p></div>
+ </div>
+ <p class="palava-note">This information is based on Lodha\u2019s official Palava pages, written in our own words. Dates for upcoming metro, freeways and airport can change — we will confirm the latest status before booking. Project prices below are indicative and change by tower and configuration; we confirm the final price in writing.</p>`});
+
+const PALAVA_IDS=[402,403,406,409,408,407,405,410,404,6,7,4,3,8,9,10,1,2];
+function renderPalava(){
+ const body=$('palavaBody'),grid=$('palavaGrid');if(!body||!grid)return;
+ body.innerHTML=t('palavaBody');
+ if(!ALL.length){grid.innerHTML='<div class="loading">Loading…</div>';return;}
+ const byId={};ALL.forEach(p=>byId[p.id]=p);
+ const list=PALAVA_IDS.map(id=>byId[id]).filter(Boolean);
+ grid.innerHTML=list.map(card).join('');}
+function goPalava(){hist('Palava Area Guide khola');scrollToId('palava');
+ contextPop('palava-guide',lang==='hi'?'Palava के projects देख रहे हैं? मैं आपके budget के 3 सबसे सही options दिखाऊँ या site visit fix करूँ?':'Looking at Palava projects? Shall I show the 3 best options in your budget or fix a site visit?',lang==='hi'?['Palava में 2 BHK','₹1 करोड़ के नीचे','Site visit fix करो']:['2 BHK in Palava','Under ₹1 crore','Fix a site visit']);}
 
 let budgetCap=null,carpetMin=null,multiType=null;
 function isPrivate(p){return (+p.price_min_lakh>=300)||/villa|duplex|penthouse/i.test((p.name||'')+' '+(p.configurations||'')+' '+(p.bhk||''));}
@@ -1372,7 +1459,7 @@ function renderAreas(){
  $('areaGrid').innerHTML=AREAS.map(a=>{const ps=ALL.filter(p=>areaOf(p)===a.id);
   const prices=ps.map(p=>+p.price_min_lakh).filter(x=>x>0);
   const from=prices.length?fmtLakh(Math.min(...prices))+t('fromPrice'):'';
-  return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${ps.length} ${t('projects')}${from?' · '+from:''} →</span></button>`;}).join('');}
+  return `<button class="area-card" style="background:${a.g}" onclick="${a.id==='palava'?'goPalava()':"setArea('"+a.id+"')"}"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${ps.length} ${t('projects')}${from?' · '+from:''} →</span></button>`;}).join('');}
 function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev','fColl'].forEach(id=>$(id).value='');budgetCap=null;carpetMin=null;multiType=null;applyFilters();}
 function applyFilters(keep){
  const q=($('fText').value||'').toLowerCase().trim(),area=$('fArea').value,band=$('fBudget').value,
@@ -1433,7 +1520,7 @@ function slideAction(){const a=SLIDES[slideIdx].act;hist('Slide: '+a);
  else if(a==='callback')goCallForm();
  else if(a==='private')scrollToId('private');
  else if(a==='ready')scrollToId('ready');
- else if(a==='palava')setArea('palava');
+ else if(a==='palava')goPalava();
  else if(a==='calc')scrollToId('emi-calculator');}
 function startSlides(){
  $('slideBgs').innerHTML=SLIDES.map(sl=>`<div class="slide-bg" style="background-image:url('${sl.img}')"></div>`).join('');
@@ -1493,7 +1580,9 @@ function callForBudget(){const c=calcAll();hist('EMI calculator se call: budget 
  renderTapOptions();goCallForm();}
 /* Guides, FAQ, popular, footer */
 function renderGuides(){
- $('guideGrid').innerHTML=t('guides').map(g=>`<div class="guide" id="${g[0]}"><span class="soon">${t('soonTag')}</span><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p><button onclick="guideAsk('${g[0]}','${esc(g[1])}')">${t('askYogiBtn')}</button></div>`).join('');}
+ $('guideGrid').innerHTML=t('guides').map(g=>g[0]==='areaguide'
+  ?`<div class="guide" id="${g[0]}"><span class="soon">${t('palavaLive')}</span><h3>${esc(g[1])} — Palava</h3><p>${esc(g[2])}</p><button onclick="goPalava()">${t('palavaRead')}</button></div>`
+  :`<div class="guide" id="${g[0]}"><span class="soon">${t('soonTag')}</span><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p><button onclick="guideAsk('${g[0]}','${esc(g[1])}')">${t('askYogiBtn')}</button></div>`).join('');}
 function guideAsk(id,label){hist('Guide: '+label);toggleChat(true);addMsg(esc(label),'me');
  botSay(lang==='hi'?'ये guide हम सही जानकारी जाँचकर तैयार कर रहे हैं, जल्द आएगी। तब तक बताइए — किस एरिया में, कितने BHK का घर चाहिए और budget कितना है? मैं सही projects दिखाती हूँ।':'We are preparing this guide with checked information; it is coming soon. Till then, tell me — which area, how many BHK, and what budget? I will show the right projects.');}
 function renderFaq(){
