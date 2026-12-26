@@ -6,6 +6,7 @@
 <title>Prop Uptake — Mumbai, Thane, Navi Mumbai me sahi ghar, sahi daam</title>
 <meta name="description" content="Prop Uptake: MMR ke RERA projects me se aapke budget, area aur BHK ke hisaab se free shortlist. Thane, Navi Mumbai, Mumbai, Palava, Panvel ke flats, plots aur shops.">
 <link rel="icon" href="icon-192.png">
+<link rel="preload" as="image" href="assets/hero.webp">
 <style>
 :root{--navy:#0b2a4a;--teal:#0e9594;--teal-d:#0a7372;--gold:#c9a24b;--bg:#f6f8f7;--card:#fff;--ink:#16303f;--mut:#5c7280;--line:#e2eae8;--rose:#e05260;--shadow:0 10px 30px rgba(11,42,74,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +24,7 @@ nav.main a:hover{color:var(--teal-d)}
 .langbtn{border:1.5px solid var(--teal);color:var(--teal-d);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700}
 .cta-btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:700;box-shadow:0 6px 16px rgba(14,149,148,.35)}
 .cta-btn:hover{background:var(--teal-d)}
-.hero{background:linear-gradient(135deg,#082238 0%,#0b3a5c 55%,#0a7372 130%);color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(100deg,rgba(8,34,56,.94) 0%,rgba(11,58,92,.82) 46%,rgba(10,115,114,.45) 100%),url('assets/hero.webp') center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:auto -10% -55% auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.35),transparent 65%)}
 .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:34px;padding:52px 0 58px;position:relative}
 .eyebrow{color:#ffd98a;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
@@ -55,14 +56,27 @@ section.blk{padding:52px 0 8px}
 .sec-head h2{font-size:clamp(24px,3.4vw,34px);color:var(--navy)}
 .sec-head p{color:var(--mut);margin-top:6px;max-width:620px;line-height:1.55}
 .area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
-.area-card{border-radius:18px;padding:22px;color:#fff;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;border:0;text-align:left;width:100%}
-.area-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.35),transparent 45%)}
+.area-card{border-radius:18px;padding:22px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;border:0;text-align:left;width:100%}
+.area-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,34,56,.05) 35%,rgba(8,34,56,.88) 100%)}
+.area-card h3,.area-card span{z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+
 .area-card h3{font-size:21px;position:relative}
 .area-card span{opacity:.92;font-size:14px;position:relative;margin-top:4px}
 .area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .area-card{transition:.18s}
 .band-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
-.band{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;text-align:left;width:100%}
+.band{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:0 0 20px;text-align:left;width:100%;overflow:hidden}
+.band img{width:100%;height:104px;object-fit:cover;display:block}
+.band b,.band span{padding-left:20px;padding-right:20px}
+.band b{margin-top:16px}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.type-card{position:relative;border:0;border-radius:18px;overflow:hidden;min-height:178px;padding:20px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;width:100%}
+.type-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.type-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,34,56,.02) 40%,rgba(8,34,56,.88))}
+.type-card b,.type-card span{position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.type-card b{font-size:22px}.type-card span{font-size:14px;margin-top:3px}
+.type-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.type-card{transition:.18s}
 .band:hover{border-color:var(--teal);box-shadow:var(--shadow)}
 .band b{font-size:21px;color:var(--navy);display:block}
 .band span{color:var(--mut);font-size:14px}
@@ -99,7 +113,11 @@ section.blk{padding:52px 0 8px}
 .cmp-btn.on{background:var(--teal);color:#fff}
 .loadmore{display:block;margin:26px auto 6px}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.why .w{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.why .w{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 0 22px;overflow:hidden}
+.why .w img{width:100%;height:150px;object-fit:cover;display:block}
+.why .w h3,.why .w p{padding-left:22px;padding-right:22px}
+.why .w h3{margin-top:16px}
+.why .ic{margin:16px 22px 0}
 .why .ic{width:46px;height:46px;border-radius:14px;background:#e8f7f6;color:var(--teal-d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px}
 .why h3{color:var(--navy);margin-bottom:7px}
 .why p{color:var(--mut);line-height:1.6;font-size:14.5px}
@@ -108,7 +126,7 @@ section.blk{padding:52px 0 8px}
 .step b.num{font-size:34px;color:#ffd98a;display:block}
 .step h3{margin:8px 0}
 .step p{color:#d7e6ee;line-height:1.6;font-size:14.5px}
-.bottom-cta{background:linear-gradient(135deg,#082238,#0a7372);border-radius:24px;color:#fff;padding:38px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin:52px 0}
+.bottom-cta{background:linear-gradient(100deg,rgba(8,34,56,.94),rgba(10,115,114,.72)),url('assets/why-4.webp') center/cover;border-radius:24px;color:#fff;padding:38px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin:52px 0}
 .bottom-cta h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25}
 .bottom-cta p{color:#d7e6ee;margin-top:10px;line-height:1.6}
 footer{background:#082238;color:#bcd4e0;padding:38px 0 90px;margin-top:20px;font-size:14px;line-height:1.7}
@@ -228,6 +246,11 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
   <div class="area-grid" id="areaGrid"></div>
  </section>
 
+ <section class="blk" id="types">
+  <div class="sec-head"><div><h2 data-i="typeTitle">क्या चाहिए आपको?</h2><p data-i="typeSub"></p></div></div>
+  <div class="type-grid" id="typeGrid"></div>
+ </section>
+
  <section class="blk" id="budget">
   <div class="sec-head"><div><h2 data-i="budgetTitle">Budget के हिसाब से देखिए</h2><p data-i="budgetSub"></p></div></div>
   <div class="band-grid" id="bandGrid"></div>
@@ -334,7 +357,7 @@ formSub:'30 second लगेगा। हमारी team आपके budget �
 fName:'आपका नाम',fPhone:'Mobile number (WhatsApp वाला)',fBudget:'Budget',fArea:'पसंदीदा एरिया',
 formBtn:'मेरी shortlist भेजो →',formFine:'आपका number सिर्फ़ shortlist भेजने के लिए है। Spam बिल्कुल नहीं।',
 areaTitle:'एरिया चुनिए, घर अपने आप सामने आएगा',areaSub:'जिस एरिया में घर चाहिए, उस पर click कीजिए — वहाँ के सारे projects कीमत के साथ दिखेंगे।',
-budgetTitle:'Budget के हिसाब से देखिए',budgetSub:'कीमतें indicative हैं, final कीमत हम call पर confirm करके बताएँगे।',
+typeTitle:'क्या चाहिए आपको?',typeSub:'Flat, plot, दुकान या office — photo पर click कीजिए, वही projects सामने आएँगे।',budgetTitle:'Budget के हिसाब से देखिए',budgetSub:'कीमतें indicative हैं, final कीमत हम call पर confirm करके बताएँगे।',
 featTitle:'आज के खास projects',featSub:'Photo और layout वाले, सबसे ज़्यादा पूछे जाने वाले projects।',seeAll:'सारे projects देखो →',
 projTitle:'सारे projects',projSub:'Search, एरिया, budget, BHK, developer — जैसे चाहो वैसे छाँटो। पसंद आए तो shortlist या site visit के लिए एक click।',
 clearBtn:'साफ़ करो',moreBtn:'और projects दिखाओ',
@@ -383,7 +406,7 @@ formSub:'Takes 30 seconds. Our team will pick the best projects for your budget 
 fName:'Your name',fPhone:'Mobile number (WhatsApp)',fBudget:'Budget',fArea:'Preferred area',
 formBtn:'Send my shortlist →',formFine:'Your number is only for sending the shortlist. No spam, ever.',
 areaTitle:'Pick an area, homes appear',areaSub:'Click the area where you want your home — every project there shows up with prices.',
-budgetTitle:'Browse by budget',budgetSub:'Prices are indicative; we confirm the final price on call.',
+typeTitle:'What are you looking for?',typeSub:'Flat, plot, shop or office — tap a photo and matching projects appear.',budgetTitle:'Browse by budget',budgetSub:'Prices are indicative; we confirm the final price on call.',
 featTitle:'Featured projects',featSub:'Most-asked projects, with photos and layouts.',seeAll:'See all projects →',
 projTitle:'All projects',projSub:'Filter by search, area, budget, BHK or developer. Like one? One click for shortlist or site visit.',
 clearBtn:'Clear',moreBtn:'Show more projects',
@@ -495,19 +518,23 @@ function renderStatic(){
  $('fType').innerHTML=`<option value="">${t('typeAll')}</option>`+['flat','plot','shop','office'].map(x=>`<option value="${x}">${t(x)}</option>`).join('');
  $('fSort').innerHTML=`<option value="rel">${t('sortRel')}</option><option value="low">${t('sortLow')}</option><option value="high">${t('sortHigh')}</option>`;
  $('quickRow').innerHTML=t('quick').map(q=>`<button onclick="quickAsk('${esc(q)}')">${esc(q)}</button>`).join('');
- $('whyGrid').innerHTML=t('why').map(w=>`<div class="w"><div class="ic">${w[0]}</div><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></div>`).join('');
+ $('whyGrid').innerHTML=t('why').map((w,i)=>`<div class="w"><img src="assets/why-${i+1}.webp" alt="" loading="lazy"><div class="ic">${w[0]}</div><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></div>`).join('');
  $('stepsGrid').innerHTML=t('steps').map(s=>`<div class="step"><b class="num">${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
  $('bhkChips').innerHTML=[1,2,3,4,5].map(n=>`<button class="chip" onclick="setBhk(${n})">${n} BHK</button>`).join('')
   +`<button class="chip" onclick="setType('plot')">${t('plot')}</button><button class="chip" onclick="setType('shop')">${t('shop')}</button><button class="chip" onclick="setType('office')">${t('office')}</button>`;
- renderAreas();renderBands();renderDevs();applyFilters(true);renderFeatured();updateTray();}
+ renderAreas();renderTypes();renderBands();renderDevs();applyFilters(true);renderFeatured();updateTray();}
 function renderAreas(){
  $('areaGrid').innerHTML=AREAS.map(a=>{const n=ALL.filter(p=>areaOf(p)===a.id).length;
-  return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><h3>${a[lang]}</h3><span>${n} ${t('projects')} →</span></button>`;}).join('');}
+  return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${n} ${t('projects')} →</span></button>`;}).join('');}
+function renderTypes(){
+ $('typeGrid').innerHTML=['flat','plot','shop','office'].map(x=>{const n=ALL.filter(p=>p.property_type===x).length;
+  return `<button class="type-card" onclick="setType('${x}')"><img src="assets/type-${x}.webp" alt="${t(x)}" loading="lazy"><b>${t(x)}</b><span>${n} ${t('projects')} →</span></button>`;}).join('');}
 function bandMatch(p,b){if(p.price_min_lakh==null)return false;
  return +p.price_min_lakh<=b.max&&(p.price_max_lakh==null||+p.price_max_lakh>=b.min);}
 function renderBands(){
  $('bandGrid').innerHTML=BANDS.map(b=>{const n=ALL.filter(p=>bandMatch(p,b)).length;
-  return `<button class="band" onclick="setBand('${b.id}')"><b>${b[lang]}</b><span>${n} ${t('projects')}</span><span class="go">${lang==='hi'?'देखो':'View'} →</span></button>`;}).join('');}
+  const imgs={b1:'assets/area-palava.webp',b2:'assets/area-thane.webp',b3:'assets/type-flat.webp',b4:'assets/area-south.webp'};
+  return `<button class="band" onclick="setBand('${b.id}')"><img src="${imgs[b.id]}" alt="" loading="lazy"><b>${b[lang]}</b><span>${n} ${t('projects')}</span><span class="go">${lang==='hi'?'देखो':'View'} →</span></button>`;}).join('');}
 function renderDevs(){
  const counts={};ALL.forEach(p=>{const d=devNorm(p.developer);if(d)counts[d]=(counts[d]||0)+1;});
  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,18);
