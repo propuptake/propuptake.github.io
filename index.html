@@ -412,7 +412,8 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 
 /* Call me back button: pura ek baar me dikhe, aadha upar-neeche na kate (2026-12-27) */
 .cta-btn,.sticky-call{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;white-space:nowrap;vertical-align:middle;transform:none}
-.cta-btn:active,.cta-btn:focus,.sticky-call:active,.sticky-call:focus{transform:none}
+.cta-btn:hover,.cta-btn:active,.cta-btn:focus,.sticky-call:hover,.sticky-call:active,.sticky-call:focus{transform:none!important}
+.cta-btn,.sticky-call{transition:background-color .25s ease}
 .hbar .cta-btn{min-width:196px;padding:13px 30px;font-size:16.5px;flex:none}
 .hero-grid{grid-template-columns:1.06fr .94fr}
 .lead-card{width:100%}
@@ -681,7 +682,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
    <a href="#how" data-i="howTitle">How it works</a>
    <a href="#faq" data-i="faqTitle2">Common questions</a>
    <a href="#palava" data-i="navGuide">Area Guide</a>
-   <a href="#callback" data-i="navCta">📞 Call me back</a>
+   <a href="#callback" onclick="goCallForm();return false" data-i="navCta">📞 Call me back</a>
    <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener" data-i="footRera">Verify on MahaRERA ↗</a>
   </div>
  </div>
@@ -903,8 +904,18 @@ function pickTap(btn){const row=btn.parentElement,form=btn.closest('form'),field
  hidden.value=was?'':btn.textContent.trim();
  if(!was)btn.classList.add('on');}
 function goCallForm(){hist('Call me back button');
- const card=$('callback');if(card){const hd=document.querySelector('header');const off=(hd&&getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0)+14;const y=card.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
- setTimeout(()=>{const inp=document.querySelector('#callback input[name=name]');if(inp)inp.focus({preventScroll:true});},700);}
+ const card=$('callback');if(!card)return;
+ const hd=document.querySelector('header');const hdH=(hd&&getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0);
+ const rect=card.getBoundingClientRect();const inp=card.querySelector('input[name=name]');
+ const inpRect=inp?inp.getBoundingClientRect():rect;
+ /* Form pehle se screen par dikh raha ho to page bilkul na hile (upar wala button) */
+ const alreadyVisible=rect.top>=hdH-4&&inpRect.top>=hdH&&inpRect.bottom<=window.innerHeight;
+ const focusName=()=>{if(inp)inp.focus({preventScroll:true});};
+ if(alreadyVisible){focusName();return;}
+ const y=Math.max(0,rect.top+window.scrollY-hdH-14);
+ if(Math.abs(y-window.scrollY)<8){focusName();return;}
+ window.scrollTo({top:y,behavior:'smooth'});
+ setTimeout(focusName,650);}
 function renderStatic(){
  document.documentElement.lang=lang==='hi'?'hi':'en';
  $('langBtn').textContent=lang==='hi'?'English':'हिंदी';
