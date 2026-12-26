@@ -289,6 +289,19 @@ footer a:hover{color:#ffd98a}
 }
 @media(max-width:560px){.foot-grid{grid-template-columns:1fr}.calc-panel{padding:18px}}
 section[id],.darkband,.guide{scroll-margin-top:145px}
+/* Developer marquee strip */
+.devstrip{margin-top:34px;background:linear-gradient(120deg,#0b2a4a,#0a4a5c);border-radius:20px;padding:20px 0 16px;color:#fff;overflow:hidden}
+.devstrip h2{font-size:clamp(19px,2.6vw,25px);padding:0 22px}
+.devstrip p{color:#bcd4e0;font-size:14px;padding:5px 22px 14px;line-height:1.5}
+.devmarquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.devtrack{display:flex;gap:10px;width:max-content;padding:2px 5px;animation:devscroll 90s linear infinite}
+.devmarquee:hover .devtrack,.devmarquee:focus-within .devtrack,.devmarquee:active .devtrack{animation-play-state:paused}
+@keyframes devscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.devpill{flex:0 0 auto;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:10px 17px;font-weight:700;font-size:15px;white-space:nowrap;transition:.15s}
+.devpill:hover,.devpill:focus-visible{background:#fff;color:var(--navy);border-color:#fff;outline:none}
+.devpill small{background:rgba(255,217,138,.22);color:#ffd98a;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800}
+.devpill:hover small,.devpill:focus-visible small{background:#e8f7f6;color:var(--teal-d)}
+@media(prefers-reduced-motion:reduce){.devtrack{animation:none;flex-wrap:wrap;width:auto}}
 .steps{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
 
 </style>
@@ -356,6 +369,12 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 
 <main class="wrap">
  <div class="trust" id="trustStrip"></div>
+
+ <section class="devstrip" id="devstrip" aria-label="Developers">
+  <h2 data-i="devStripTitle">Builders you trust, all in one place</h2>
+  <p data-i="devStripSub"></p>
+  <div class="devmarquee"><div class="devtrack" id="devTrack"><div style="padding:8px 22px;color:#bcd4e0">Loading…</div></div></div>
+ </section>
 
  <section class="blk" id="how">
   <div class="sec-head"><div><h2 data-i="howTitle">How it works</h2><p data-i="howSub"></p></div></div>
@@ -827,8 +846,12 @@ function renderBands(){
   return `<button class="band" onclick="setBand('${b.id}')"><img src="${imgs[b.id]}" alt="" loading="lazy"><b>${b[lang]}</b><span>${n} ${t('projects')}</span><span class="go">${lang==='hi'?'देखो':'View'} →</span></button>`;}).join('');}
 function renderDevs(){
  const counts={};ALL.forEach(p=>{const d=devNorm(p.developer);if(d)counts[d]=(counts[d]||0)+1;});
- const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,18);
- $('devChips').innerHTML=top.map(([d,n])=>`<button class="chip" onclick="setDev('${esc(d)}')">${esc(d)} <small>${n}</small></button>`).join('');
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const top=sorted.slice(0,18);
+ $('devChips').innerHTML=top.map(([d,n])=>`<button class="chip" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)">${esc(d)} <small>${n}</small></button>`).join('');
+ const pill=([d,n],dup)=>`<button class="devpill" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)"${dup?' tabindex="-1" aria-hidden="true"':''}>${esc(d)} <small>${n} ${t('projects')}</small></button>`;
+ $('devTrack').innerHTML=sorted.length?sorted.map(x=>pill(x)).join('')+sorted.map(x=>pill(x,true)).join(''):'';
+ $('devTrack').style.animationDuration=Math.max(60,sorted.length*2.2)+'s';
  const v=$('fDev').value;
  $('fDev').innerHTML=`<option value="">${t('allDev')}</option>`+Object.keys(counts).sort().map(d=>`<option>${esc(d)}</option>`).join('');
  $('fDev').value=v;}
@@ -1051,6 +1074,7 @@ async function load(){
 /* ===== Phase 1 additions: slides, collections, calculators, guides, FAQ ===== */
 Object.assign(I.hi,{
 navPrivate:'Private Collection',navNew:'New Launches',navReady:'Ready to Move',navAreas:'एरिया',navBudget2:'Budget के हिसाब से',navDev2:'Builder के हिसाब से',navCalc:'Calculators',navNri:'NRI',navGuide:'Area Guide',navInfra:'Infrastructure',navBlogs:'Blogs',
+devStripTitle:'जिस builder पर भरोसा, उसके सारे घर यहाँ',devStripSub:'नाम चलते रहेंगे — जिस builder के घर देखने हैं, उसके नाम पर click कीजिए, उसके सारे projects सामने आ जाएँगे।',
 howTitle:'कैसे काम करता है',howSub:'कोई भाग-दौड़ नहीं, कोई ज़बरदस्ती नहीं — बस पाँच आसान कदम।',
 privateTitle:'Private Collection — बड़े और खास घर',privateSub:'Villa, duplex, penthouse और बड़े luxury घर — जिनके लिए घर सिर्फ़ घर नहीं, पहचान है। कीमतें indicative हैं, final कीमत confirm करके देंगे।',
 seeAllPrivate:'पूरा collection देखो →',
@@ -1119,6 +1143,7 @@ popLabels:['ठाणे में 2 BHK','₹50 लाख के नीचे P
 });
 Object.assign(I.en,{
 navPrivate:'Private Collection',navNew:'New Launches',navReady:'Ready to Move',navAreas:'Areas',navBudget2:'By Budget',navDev2:'By Builder',navCalc:'Calculators',navNri:'NRI',navGuide:'Area Guide',navInfra:'Infrastructure',navBlogs:'Blogs',
+devStripTitle:'Builders you trust, all in one place',devStripSub:'The names keep moving — tap any builder and all their projects open right here.',
 howTitle:'How it works',howSub:'No running around, no pressure — just five easy steps.',
 privateTitle:'Private Collection — grand homes',privateSub:'Villas, duplexes, penthouses and large luxury homes — for those whose home is also their identity. Prices are indicative; we confirm the final price.',
 seeAllPrivate:'See the full collection →',
