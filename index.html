@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prop Uptake — Mumbai, Thane, Navi Mumbai me sahi ghar, sahi daam</title>
-<meta name="description" content="Prop Uptake: MMR ke RERA projects me se aapke budget, area aur BHK ke hisaab se free shortlist. Thane, Navi Mumbai, Mumbai, Palava, Panvel ke flats, plots aur shops.">
+<title>Prop Uptake — The right home in Mumbai, Thane and Navi Mumbai</title>
+<meta name="description" content="Prop Uptake: a free tailor-made shortlist of RERA projects in the MMR, picked for your budget, preferred area and BHK. Flats, plots, shops and offices in Thane, Navi Mumbai, Mumbai, Palava and Panvel.">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" as="image" href="assets/hero.webp">
 <style>
@@ -212,12 +212,12 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 <header><div class="wrap hbar">
  <a href="#top" aria-label="Prop Uptake"><img class="logo" src="logo.png" alt="Prop Uptake"></a>
  <nav class="main">
-  <a href="#areas" data-i="navArea">कहाँ घर चाहिए?</a><a href="#budget" data-i="navBudget">कितने budget में?</a>
-  <a href="#projects" data-i="navProjects">सारे घर देखो</a><a href="#developers" data-i="navDev">पसंदीदा builder</a>
-  <a href="#budget" onclick="setBand('b4');return false" data-i="navLuxury">Luxury घर</a><a href="#why" data-i="navWhy">हमसे क्यों?</a>
+  <a href="#areas" data-i="navArea">Where do you want a home?</a><a href="#budget" data-i="navBudget">What budget?</a>
+  <a href="#projects" data-i="navProjects">See all homes</a><a href="#developers" data-i="navDev">Favourite builder</a>
+  <a href="#budget" onclick="setBand('b4');return false" data-i="navLuxury">Luxury collection</a><a href="#why" data-i="navWhy">Why us?</a>
  </nav>
- <button class="langbtn" id="langBtn" onclick="toggleLang()">English</button>
- <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">मेरी tailor-made shortlist</button>
+ <button class="langbtn" id="langBtn" onclick="toggleLang()">हिंदी</button>
+ <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">My tailor-made shortlist</button>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap hero-grid">
@@ -230,24 +230,24 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
    <select id="hsArea"></select>
    <select id="hsBhk"><option value="">BHK</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
    <select id="hsBudget"></select>
-   <button class="cta-btn" type="submit" data-i="searchBtn">खोजो</button>
+   <button class="cta-btn" type="submit" data-i="searchBtn">Search</button>
   </form>
   <div class="quick" id="quickRow"></div>
   <div class="stats">
    <div><b id="stProjects">—</b><span data-i="stProjects">RERA projects</span></div>
-   <div><b id="stAreas">9</b><span data-i="stAreas">एरिया</span></div>
-   <div><b>₹0</b><span data-i="stFree">shortlist बिल्कुल free</span></div>
+   <div><b id="stAreas">9</b><span data-i="stAreas">areas</span></div>
+   <div><b>₹0</b><span data-i="stFree">shortlist is free</span></div>
   </div>
  </div>
  <div class="lead-card" id="shortlist">
-  <h2 data-i="formTitle">सिर्फ़ आपके लिए चुनी हुई shortlist</h2>
+  <h2 data-i="formTitle">A shortlist picked only for you</h2>
   <p data-i="formSub"></p>
   <form onsubmit="submitLead(event,'hero')">
-   <label data-i="fName">आपका नाम</label><input name="name" required maxlength="80" autocomplete="name">
-   <label data-i="fPhone">Mobile number (WhatsApp वाला)</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX" autocomplete="tel">
+   <label data-i="fName">Your name</label><input name="name" required maxlength="80" autocomplete="name">
+   <label data-i="fPhone">Mobile number (WhatsApp)</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX" autocomplete="tel">
    <label data-i="fBudget">Budget</label><select name="budget" class="budgetSel"></select>
-   <label data-i="fArea">पसंदीदा एरिया</label><select name="area" class="areaSel"></select>
-   <button class="cta-btn" type="submit" data-i="formBtn">मेरी shortlist भेजो →</button>
+   <label data-i="fArea">Preferred area</label><select name="area" class="areaSel"></select>
+   <button class="cta-btn" type="submit" data-i="formBtn">Send my tailor-made shortlist →</button>
    <div class="form-msg" id="msg-hero"></div>
    <div class="fine" data-i="formFine"></div>
   </form>
@@ -256,30 +256,30 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 
 <main class="wrap">
  <section class="blk" id="areas">
-  <div class="sec-head"><div><h2 data-i="areaTitle">कहाँ घर चाहिए?</h2><p data-i="areaSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="areaTitle">Where do you want a home?</h2><p data-i="areaSub"></p></div></div>
   <div class="area-grid" id="areaGrid"></div>
  </section>
 
  <section class="blk" id="types">
-  <div class="sec-head"><div><h2 data-i="typeTitle">क्या चाहिए आपको?</h2><p data-i="typeSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="typeTitle">What are you looking for?</h2><p data-i="typeSub"></p></div></div>
   <div class="type-grid" id="typeGrid"></div>
  </section>
 
  <section class="blk" id="budget">
-  <div class="sec-head"><div><h2 data-i="budgetTitle">कितने budget में घर चाहिए?</h2><p data-i="budgetSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="budgetTitle">What budget works for you?</h2><p data-i="budgetSub"></p></div></div>
   <div class="band-grid" id="bandGrid"></div>
   <div style="height:22px"></div>
   <div class="chips" id="bhkChips"></div>
  </section>
 
  <section class="blk" id="featured">
-  <div class="sec-head"><div><h2 data-i="featTitle">आज के खास घर</h2><p data-i="featSub"></p></div>
-  <button class="chip" onclick="scrollToId('projects')" data-i="seeAll">सारे projects देखो →</button></div>
-  <div class="grid" id="featGrid"><div class="loading">लोड हो रहा है…</div></div>
+  <div class="sec-head"><div><h2 data-i="featTitle">Homes we love today</h2><p data-i="featSub"></p></div>
+  <button class="chip" onclick="scrollToId('projects')" data-i="seeAll">See all projects →</button></div>
+  <div class="grid" id="featGrid"><div class="loading">Loading…</div></div>
  </section>
 
  <section class="blk" id="projects">
-  <div class="sec-head"><div><h2 data-i="projTitle">आपके लिए सारे घर</h2><p data-i="projSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="projTitle">All homes for you</h2><p data-i="projSub"></p></div></div>
   <div class="filters">
    <input id="fText" data-ph="searchPh" oninput="applyFilters()">
    <select id="fArea" onchange="applyFilters()"></select>
@@ -288,20 +288,20 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
    <select id="fType" onchange="applyFilters()"></select>
    <select id="fDev" onchange="applyFilters()"></select>
    <select id="fSort" onchange="applyFilters()"></select>
-   <button class="clear" onclick="clearFilters()" data-i="clearBtn">साफ़ करो</button>
+   <button class="clear" onclick="clearFilters()" data-i="clearBtn">Clear</button>
   </div>
   <div class="res-count" id="resCount"></div>
   <div class="grid" id="projGrid"></div>
-  <button class="cta-btn loadmore" id="loadMore" onclick="showMore()" data-i="moreBtn">और projects दिखाओ</button>
+  <button class="cta-btn loadmore" id="loadMore" onclick="showMore()" data-i="moreBtn">Show more projects</button>
  </section>
 
  <section class="blk" id="developers">
-  <div class="sec-head"><div><h2 data-i="devTitle">पसंदीदा builder के घर</h2><p data-i="devSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="devTitle">Homes by your favourite builder</h2><p data-i="devSub"></p></div></div>
   <div class="chips" id="devChips"></div>
  </section>
 
  <section class="blk" id="why">
-  <div class="sec-head"><div><h2 data-i="whyTitle">Prop Uptake से क्यों लें?</h2></div></div>
+  <div class="sec-head"><div><h2 data-i="whyTitle">Why Prop Uptake?</h2></div></div>
   <div class="why" id="whyGrid"></div>
   <div style="height:26px"></div>
   <div class="steps" id="stepsGrid"></div>
@@ -310,13 +310,13 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  <div class="bottom-cta">
   <div><h2 data-i="bottomTitle"></h2><p data-i="bottomSub"></p></div>
   <div class="lead-card" style="box-shadow:none">
-   <h2 data-i="formTitle2">सिर्फ़ आपके लिए चुनी हुई shortlist</h2>
+   <h2 data-i="formTitle2">A shortlist picked only for you</h2>
    <form onsubmit="submitLead(event,'bottom')">
-    <label data-i="fName">आपका नाम</label><input name="name" required maxlength="80">
+    <label data-i="fName">Your name</label><input name="name" required maxlength="80">
     <label data-i="fPhone">Mobile number</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX">
     <label data-i="fBudget">Budget</label><select name="budget" class="budgetSel"></select>
-    <label data-i="fArea">पसंदीदा एरिया</label><select name="area" class="areaSel"></select>
-    <button class="cta-btn" type="submit" data-i="formBtn">मेरी shortlist भेजो →</button>
+    <label data-i="fArea">Preferred area</label><select name="area" class="areaSel"></select>
+    <button class="cta-btn" type="submit" data-i="formBtn">Send my tailor-made shortlist →</button>
     <div class="form-msg" id="msg-bottom"></div>
    </form>
   </div>
@@ -329,19 +329,19 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  <p data-i="footNote"></p>
 </div></footer>
 
-<div class="tray" id="tray"><span id="trayText"></span><button onclick="openCompare()" data-i="compareBtn">Compare करो</button><button class="x" onclick="clearCompare()">✕</button></div>
+<div class="tray" id="tray"><span id="trayText"></span><button onclick="openCompare()" data-i="compareBtn">Compare</button><button class="x" onclick="clearCompare()">✕</button></div>
 <div class="yogi-pop" id="yogiPop" role="dialog" aria-label="Yogi">
  <button class="x" onclick="dismissPop()" aria-label="Close">✕</button>
- <div class="ph"><img src="assets/yogi.webp" alt="Yogi"><div><b data-i="yogiName">योगी</b><div style="font-size:12.5px;color:var(--teal-d);font-weight:700" data-i="yogiSub">आपकी property assistant · online</div></div></div>
+ <div class="ph"><img src="assets/yogi.webp" alt="Yogi"><div><b data-i="yogiName">Yogi</b><div style="font-size:12.5px;color:var(--teal-d);font-weight:700" data-i="yogiSub">Your property assistant · online</div></div></div>
  <p id="yogiPopText"></p><div class="opts" id="yogiPopOpts"></div>
 </div>
 <button class="yogi-fab" onclick="toggleChat(true)" aria-label="Chat with Yogi, your property assistant">
  <img src="assets/yogi.webp" alt="Yogi"><span class="dot"></span>
- <span><span data-i="yogiFab">योगी से पूछो</span><small data-i="yogiFabSub">Property assistant · Hindi में बात करो</small></span>
+ <span><span data-i="yogiFab">Ask Yogi</span><small data-i="yogiFabSub">Property assistant · chat in Hindi</small></span>
 </button>
 
 <div class="chat" id="chat">
- <div class="chat-head"><img class="av" src="assets/yogi.webp" alt="Yogi"><div><b data-i="yogiName">योगी</b><span data-i="yogiSub">आपकी property साथी · अभी online</span></div>
+ <div class="chat-head"><img class="av" src="assets/yogi.webp" alt="Yogi"><div><b data-i="yogiName">Yogi</b><span data-i="yogiSub">Your property assistant · online</span></div>
  <button onclick="toggleChat(false)">✕</button></div>
  <div class="chat-body" id="chatBody"></div>
  <div class="chat-quick" id="chatQuick"></div>
@@ -467,7 +467,7 @@ chatFound:'Here are the best projects for you. Click any to see full details:',
 chatNone:'No project matches this yet. Try a slightly higher budget or another area — I will search again.',
 chatLead:'Liked one? Share your name and mobile number and I will ask our team to call and fix your site visit.',
 chatLeadBtn:'Send for site visit',chatThanks:'Done! Our team will call you soon. I am right here if you want to ask more.'}};
-let lang=localStorage.getItem('pu_lang')||'hi';
+let lang=['hi','en'].includes(localStorage.getItem('pu_lang'))?localStorage.getItem('pu_lang'):'en';
 let ALL=[],FILTERED=[],shown=24,compareIds=[];
 const $=id=>document.getElementById(id);
 const t=k=>I[lang][k]||k;
