@@ -243,6 +243,17 @@ nav.navrow a.hot{background:var(--navy);color:#ffd98a;border-color:var(--navy)}
 .trust .tb{background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;padding:18px;transition:border-color .6s}
 .trust b{font-size:26px;color:var(--navy);display:block}
 .trust span{color:var(--mut);font-size:14px;line-height:1.5;display:block;margin-top:4px}
+.lucento-feat{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:linear-gradient(120deg,#0b2a4a,#123f63 55%,#0a7372);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 18px 40px rgba(8,34,56,.25)}
+.lucento-feat .lf-img{min-height:300px;background-size:cover;background-position:center;position:relative}
+.lucento-feat .lf-tag{position:absolute;top:16px;left:16px;background:#c9a24b;color:#0b2a4a;font-weight:800;padding:7px 14px;border-radius:999px;font-size:13px}
+.lucento-feat .lf-body{padding:26px}
+.lucento-feat h3{font-size:clamp(24px,3vw,34px);margin:4px 0 8px}
+.lucento-feat .lf-price{font-size:22px;font-weight:800;color:#ffd98a}
+.lucento-feat ul{margin:12px 0;padding-left:18px;line-height:1.65;color:#d7e6ee}
+.lucento-feat .lf-form{background:#fff;color:#123;border-radius:14px;padding:16px;margin-top:14px}
+.lucento-feat .lf-form input,.lucento-feat .lf-form select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px;margin-top:8px;font-size:15px}
+.lucento-feat .lf-form .cta-btn{width:100%;margin-top:12px;padding:13px}
+@media(max-width:820px){.lucento-feat{grid-template-columns:1fr}.lucento-feat .lf-img{min-height:210px}}
 .rowscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(300px,86vw),340px);gap:18px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .rowscroll .pcard{scroll-snap-align:start}
 .darkband{background:linear-gradient(150deg,#17102b,#2b1547 55%,#4a2358);border-radius:26px;padding:34px 26px 18px;margin-top:52px;color:#fff}
@@ -400,6 +411,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
  <section class="blk" id="newlaunches">
   <div class="sec-head"><div><h2 data-i="newTitle">New Launches</h2><p data-i="newSub"></p></div>
   <button class="chip" onclick="setCollection('new')" data-i="seeAllNew">See all new launches →</button></div>
+  <div id="lucentoFeat"></div>
   <div class="rowscroll" id="newRow"><div class="loading">Loading…</div></div>
  </section>
 
@@ -957,7 +969,7 @@ async function submitLead(e,src,projectId){e.preventDefault();
  btn.disabled=true;const old=btn.textContent;btn.textContent=t('sending');
  try{const res=await postLead({p_name:f.name.value.trim(),p_phone:phone,
    p_budget:f.budget?f.budget.value:'',p_area:f.area?f.area.value:'',
-   p_bhk:'',p_project_id:projectId||null,p_message:historySummary(),p_via:src});
+   p_bhk:'',p_project_id:projectId||null,p_message:((projectId&&ALL.find(x=>x.id===projectId))?('Lead for project: '+ALL.find(x=>x.id===projectId).name+'. '):'')+historySummary(),p_via:src});
   msg.className='form-msg '+(res.ok?'ok':'err');
   msg.textContent=res.ok?(res.duplicate?t('leadDup'):t('leadOk')):t('leadErr');
   if(res.ok)f.reset();
@@ -1042,6 +1054,10 @@ function parseAsk(q){const s=q.toLowerCase();const out={};
  if(/ready|तैयार|जल्दी मिले/.test(s))out.ready=true;
  return out;}
 function yogiReply(q){
+ if(/lucento|लुसेंटो|लुसेन्टो/i.test(q)){const p=lucentoP();popProject=p?p.id:null;
+  botSay(lang==='hi'?'Lucento, Palava — Lodha का नया launch है। Deck वाले 2–3 BHK, carpet 750–1,028 sq.ft., indicative ₹1.05–1.35 करोड़, 75% खुली जगह और grand clubhouse। School 1 minute, metro और Jupiter Hospital 2 minute। MahaRERA PR1330002602977, RERA completion Dec 2032 — possession हम confirm करके बताएँगे।':'Lucento, Palava is Lodha\'s new launch — 2–3 BHK deck residences, carpet 750–1,028 sq.ft., indicative ₹1.05–1.35 crore, 75% open spaces and a grand clubhouse. School 1 min, metro and Jupiter Hospital 2 min. MahaRERA PR1330002602977, RERA completion Dec 2032 — we will confirm possession for you.');
+  if(p)addMsg(`<button class="rec" onclick="openDetail(${p.id})"><b>${esc(p.name)}</b><br>${esc(locShort(p).slice(0,44))} · ${esc(bhkShort(p))}<br><span>${esc(priceText(p))}</span></button>`,'bot');
+  setTimeout(()=>leadFormInChat(),500);return;}
  const a=parseAsk(q);chatState={...chatState,...a};
  if(!chatState.area&&!chatState.budget&&!chatState.bhk&&!chatState.type){botSay(t('chatAsk'));return;}
  let res=ALL.filter(p=>{
@@ -1122,6 +1138,7 @@ trustProjects:'RERA projects हमारे पास',trustAreas:'एरिय
 activeCap:v=>'Budget ₹'+v+' लाख तक के घर दिख रहे हैं',activeCarpet:v=>'Carpet '+v+' sq.ft. या ज़्यादा वाले घर दिख रहे हैं',clearThis:'ये हटाओ',
 sugProject:'Project',sugBuilder:'Builder',sugArea:'एरिया',
 slides:[
+ ['New Launch · Palava','Lodha <span class="hl">Lucento, Palava</span> — नया launch।','Deck वाले 2–3 BHK, 75% खुली जगह, grand clubhouse। Indicative ₹1.05 करोड़ से। MahaRERA PR1330002602977।','Lucento देखो और lead भेजो'],
  ['Mumbai · Thane · Navi Mumbai · Palava · Panvel','सही घर, <span class="hl">सही एरिया</span>, सही दाम —<br>बिना भाग-दौड़ के।','बताइए आपका budget और पसंदीदा एरिया — हम RERA वाले projects में से आपके लिए सबसे सही 3–5 विकल्पों की shortlist बनाकर भेजेंगे। बिल्कुल free, कोई ज़बरदस्ती नहीं।','मेरी tailor-made shortlist'],
  ['Private Collection','बड़े घर, <span class="hl">खास पहचान</span>।','Villa, duplex, penthouse और बड़े luxury घर — {n} खास विकल्प हमारे Private Collection में हैं।','Private Collection देखो'],
  ['Ready to Move','चाबी लो, <span class="hl">रहना शुरू करो</span>।','{n} घर तैयार हैं — possession का इंतज़ार नहीं, किराया और EMI साथ-साथ नहीं।','Ready घर देखो'],
@@ -1191,6 +1208,7 @@ trustProjects:'RERA projects with us',trustAreas:'areas covered',trustRera:'proj
 activeCap:v=>'Showing homes up to ₹'+v+' lakh',activeCarpet:v=>'Showing homes with carpet '+v+' sq.ft. or more',clearThis:'Remove this',
 sugProject:'Project',sugBuilder:'Builder',sugArea:'Area',
 slides:[
+ ['New Launch · Palava','Lodha <span class="hl">Lucento, Palava</span> — just launched.','2–3 BHK deck residences, 75% open spaces, grand clubhouse. Indicative from ₹1.05 crore. MahaRERA PR1330002602977.','See Lucento & enquire'],
  ['Mumbai · Thane · Navi Mumbai · Palava · Panvel','The right home, <span class="hl">right area</span>, right price —<br>without the running around.','Tell us your budget and preferred area — we will send a shortlist of the 3–5 best RERA projects for you. Completely free, no pressure.','My tailor-made shortlist'],
  ['Private Collection','Grand homes, <span class="hl">a class apart</span>.','Villas, duplexes, penthouses and large luxury homes — {n} special options in our Private Collection.','See the Private Collection'],
  ['Ready to Move','Take the keys, <span class="hl">start living</span>.','{n} homes are ready — no waiting for possession, no rent and EMI together.','See ready homes'],
@@ -1228,13 +1246,45 @@ function collList(c){if(c==='private')return ALL.filter(isPrivate);
 function renderCollections(){
  if(!ALL.length)return;
  const priv=collList('private').sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((b.price_min_lakh||0)-(a.price_min_lakh||0))).slice(0,8);
- const nw=collList('new').sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9))).slice(0,8);
+ const nw=collList('new').sort((a,b)=>((/lucento/i.test(b.name)?1:0)-(/lucento/i.test(a.name)?1:0))||((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9))).slice(0,8); renderLucento();
  const rd=collList('ready').sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9))).slice(0,8);
  $('privateRow').innerHTML=priv.map(card).join('');
  $('newRow').innerHTML=nw.map(card).join('');
  $('readyRow').innerHTML=rd.map(card).join('');}
 function setCollection(c){hist('Collection: '+c);clearFilters();$('fColl').value=c;applyFilters();scrollToId('projects');
  contextPop('coll-'+c,lang==='hi'?'ये collection देख रहे हैं? एरिया और budget बताइए, मैं इसमें से सबसे सही options दिखाती हूँ।':'Browsing this collection? Tell me the area and budget, I will show the best options from it.',lang==='hi'?['₹1 करोड़ के नीचे','Site visit fix करो','मेरी shortlist भेजो']:['Under ₹1 crore','Fix a site visit','Send my shortlist']);}
+function lucentoP(){return ALL.find(p=>/lucento/i.test(p.name));}
+function openLucento(){const p=lucentoP();hist('Lucento slide/section dekha');scrollToId('newlaunches');if(p)setTimeout(()=>openDetail(p.id),650);}
+function renderLucento(){const p=lucentoP();const box=$('lucentoFeat');if(!box)return;if(!p){box.innerHTML='';return;}
+ const hi=lang==='hi';
+ box.innerHTML=`<div class="lucento-feat">
+  <div class="lf-img" style="background-image:url('${esc(p.poster_url||'assets/area-palava.webp')}')"><span class="lf-tag">★ ${hi?'खास New Launch':'Featured New Launch'}</span></div>
+  <div class="lf-body">
+   <div style="letter-spacing:.12em;font-size:12.5px;color:#ffd98a;font-weight:800">LODHA · PALAVA</div>
+   <h3>Lucento, Palava</h3>
+   <div class="lf-price">${esc(priceText(p))} <small style="font-size:13px;color:#d7e6ee">${t('indicative')}</small></div>
+   <ul>
+    <li>${hi?'Deck वाले 2–3 BHK, carpet 750–1,028 sq.ft., 11 feet ceiling':'2–3 BHK deck residences, carpet 750–1,028 sq.ft., 11 ft ceilings'}</li>
+    <li>${hi?'75% खुली जगह, grand clubhouse':'75% open spaces, grand clubhouse'}</li>
+    <li>${hi?'School 1 min · Metro और Jupiter Hospital 2 min · Xperia Mall 10 min':'School 1 min · Metro & Jupiter Hospital 2 min · Xperia Mall 10 min'}</li>
+    <li>MahaRERA: ${esc(p.rera_number||'PR1330002602977')} · ${hi?'RERA completion':'RERA completion'}: ${esc(possShort(p))}</li>
+   </ul>
+   <button class="chip" onclick="openDetail(${p.id})">${hi?'पूरी जानकारी देखो':'See full details'} →</button>
+   <div class="lf-form">
+    <b>${hi?'Lucento के लिए call करवाओ':'Get a call for Lucento'}</b>
+    <form onsubmit="submitLead(event,'lucento',${p.id})">
+     <input name="name" required maxlength="80" placeholder="${t('fName')}">
+     <input name="phone" required inputmode="tel" maxlength="13" placeholder="${t('fPhone')}">
+     <select name="budget" class="budgetSel"></select>
+     <select name="area" class="areaSel"></select>
+     <button class="cta-btn" type="submit">${hi?'Lucento की जानकारी भेजो':'Send me Lucento details'} →</button>
+     <div class="form-msg" id="msg-lucento"></div>
+     <div class="fine">${t('formFine')}</div>
+    </form>
+   </div>
+  </div></div>`;
+ document.querySelectorAll('#lucentoFeat .budgetSel').forEach(sel=>sel.innerHTML=`<option value="">${t('allBudget')}</option>`+BANDS.map(b=>`<option value="${b[lang]}">${b[lang]}</option>`).join(''));
+ document.querySelectorAll('#lucentoFeat .areaSel').forEach(sel=>sel.innerHTML=`<option value="">${t('anyArea')}</option>`+AREAS.map(a=>`<option value="${a[lang]}">${a[lang]}</option>`).join(''));}
 function renderTrust(){
  const rera=ALL.filter(p=>p.rera_number).length;
  $('trustStrip').innerHTML=
@@ -1278,6 +1328,7 @@ function applyFilters(keep){
  $('loadMore').style.display=FILTERED.length>shown?'block':'none';}
 /* Hero slides: slide badle to page ka accent rang bhi naram tareeke se badalta hai */
 const SLIDES=[
+ {img:'https://www.lodhagroup.com/sites/default/files/2026-12/Lucento_palava_banner_mobileUSP1_390X347.webp',accent:'#c9a24b',tint:'rgba(201,162,75,.45)',act:'lucento'},
  {img:'assets/hero.webp',accent:'#0a7372',tint:'rgba(10,115,114,.45)',act:'shortlist'},
  {img:'assets/area-south.webp',accent:'#8e2a4a',tint:'rgba(142,42,74,.45)',act:'private'},
  {img:'assets/area-thane.webp',accent:'#1d7a4f',tint:'rgba(29,122,79,.45)',act:'ready'},
@@ -1285,9 +1336,9 @@ const SLIDES=[
  {img:'assets/area-western.webp',accent:'#6d3b8a',tint:'rgba(109,59,138,.45)',act:'calc'}];
 let slideIdx=0,slideTimer=null;
 function slideCount(i){if(!ALL.length)return'';
- if(i===1)return collList('private').length;
- if(i===2)return collList('ready').length;
- if(i===3)return ALL.filter(p=>areaOf(p)==='palava').length;return'';}
+ if(i===2)return collList('private').length;
+ if(i===3)return collList('ready').length;
+ if(i===4)return ALL.filter(p=>areaOf(p)==='palava').length;return'';}
 function updateSlideText(){
  const tx=t('slides')[slideIdx];if(!tx)return;
  $('slideEyebrow').textContent=tx[0];
@@ -1303,7 +1354,8 @@ function goSlide(i){
  document.querySelectorAll('.slide-bg').forEach((d,j)=>d.classList.toggle('on',j===slideIdx));
  updateSlideText();}
 function slideAction(){const a=SLIDES[slideIdx].act;hist('Slide: '+a);
- if(a==='shortlist')scrollToId('shortlist');
+ if(a==='lucento')openLucento();
+ else if(a==='shortlist')scrollToId('shortlist');
  else if(a==='private')scrollToId('private');
  else if(a==='ready')scrollToId('ready');
  else if(a==='palava')setArea('palava');
