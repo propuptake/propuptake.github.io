@@ -321,6 +321,22 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 .devpill.dark small{background:rgba(255,255,255,.16);color:#fff}
 @media(max-width:640px){.devpill{width:212px;height:108px;padding:12px 14px}.devname.s{font-size:30px}.devname.m{font-size:25px}.devname.l{font-size:20px}.devname.xl{font-size:17px}.devlogo{max-width:182px;max-height:56px}}
 @media(prefers-reduced-motion:reduce){.devtrack{animation:none;flex-wrap:wrap;width:auto}}
+/* By Builder section cards */
+.devgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}
+.devcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:138px;background:#fff;border:1.5px solid var(--line);border-radius:18px;color:var(--navy);padding:20px 16px 16px;text-align:center;box-shadow:0 4px 14px rgba(11,42,74,.06);transition:.18s;cursor:pointer;font:inherit}
+.devcard:hover,.devcard:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(11,42,74,.16);outline:none;background:linear-gradient(180deg,#fff,#fffaf0)}
+.devcard .devlogo{max-width:205px;max-height:64px}
+.devcard .devname{font-weight:900}
+.devcard small{background:#e8f7f6;color:var(--teal-d);border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:800}
+.devcard:hover small{background:var(--gold);color:#3a2c07}
+.devcard.dark{background:#0b2a4a;border-color:#0b2a4a}
+.devcard.dark small{background:rgba(255,255,255,.16);color:#fff}
+.devcard .devgo{font-size:13px;font-weight:800;color:var(--teal-d)}
+.devcard.dark .devgo{color:#ffd98a}
+.devmore{display:block;margin:20px auto 0;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:16px;font-weight:800;cursor:pointer}
+.devmore:hover{background:var(--teal-d)}
+@media(max-width:640px){.devgrid{grid-template-columns:repeat(2,1fr);gap:10px}.devcard{min-height:118px;padding:16px 10px 12px}.devcard .devlogo{max-width:150px;max-height:50px}.devcard .devname.s{font-size:25px}.devcard .devname.m{font-size:21px}.devcard .devname.l{font-size:17px}.devcard .devname.xl{font-size:15px}}
+
 .steps{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
 
 
@@ -550,7 +566,8 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 
  <section class="blk" id="developers">
   <div class="sec-head"><div><h2 data-i="devTitle">Homes by your favourite builder</h2><p data-i="devSub"></p></div></div>
-  <div class="chips" id="devChips"></div>
+  <div class="devgrid" id="devGrid"></div>
+  <button class="devmore" id="devMore" onclick="toggleDevs()" style="display:none"></button>
  </section>
 
  <section class="blk" id="why">
@@ -874,8 +891,7 @@ function renderBands(){
 function renderDevs(){
  const counts={};ALL.forEach(p=>{const d=devNorm(p.developer);if(d)counts[d]=(counts[d]||0)+1;});
  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
- const top=sorted.slice(0,18);
- $('devChips').innerHTML=top.map(([d,n])=>`<button class="chip" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)">${esc(d)} <small>${n}</small></button>`).join('');
+
  const devColors=['#0b2a4a','#8a6d2f','#0a7372','#6d2a4a','#3155a4','#1d7a4f','#8c4a12','#5b2a86'];
  const DEVLOGOS={'Lodha':'lodha','Godrej Properties':'godrej','Rustomjee':'rustomjee','Kalpataru':'kalpataru','Oberoi':'oberoi','Sunteck':'sunteck','Dosti':'dosti','L&T':'lnt','The Wadhwa':'wadhwa','Runwal':'runwal','Shapoorji Pallonji Real Estate':'shapoorji','Paradise':'paradise','Chandak':'chandak','Raymond':'raymond','Hiranandani Communities':'hiranandani','House of Hiranandani':'hiranandani','Adani':'adani','Marathon':'marathon','Regency':'regency','Arkade Developers':'arkade','Arkade':'arkade','K Raheja Corp':'kraheja','Ashar':'ashar','Arihant Superstructures':'arihant','Birla Estates':'birla','Mahindra Lifespaces':'mahindra','Prestige':'prestige','Piramal':'piramal','Sugee':'sugee','The House of Abhinandan Lodha':'hoabl','Puravankara':'puravankara','Puranik Builders':'puranik'};
  const pill=([d,n],dup)=>{const h=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);
@@ -884,11 +900,24 @@ function renderDevs(){
   const logo=DEVLOGOS[d];
   const inner=logo?`<img class="devlogo" src="assets/logos/${logo}.webp" alt="${esc(d)}" loading="lazy">`:`<span class="devname ${sz} ${style}" style="color:${devColors[h%devColors.length]}">${esc(d)}</span><span class="devrule"></span>`;
   return `<button class="devpill${d==='Paradise'?' dark':''}" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)"${dup?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(d)} — ${n} ${t('projects')}">${inner}<small>${n} ${t('projects')}</small></button>`;};
+ const card=([d,n])=>{const h=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);
+  const sz=d.length<=9?'s':d.length<=16?'m':d.length<=24?'l':'xl';
+  const style=(h%3===0?'serif ':'')+(d.length<=12?'caps':'');
+  const logo=DEVLOGOS[d];
+  const inner=logo?`<img class="devlogo" src="assets/logos/${logo}.webp" alt="${esc(d)}" loading="lazy">`:`<span class="devname ${sz} ${style}" style="color:${devColors[h%devColors.length]}">${esc(d)}</span><span class="devrule"></span>`;
+  return `<button class="devcard${d==='Paradise'?' dark':''}" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)" aria-label="${esc(d)} — ${n} ${t('projects')}">${inner}<small>${n} ${t('projects')}</small><span class="devgo">${t('devSeeHomes')}</span></button>`;};
+ window._devSorted=sorted;window._devCard=card;
+ const showN=window._devAll?sorted.length:24;
+ $('devGrid').innerHTML=sorted.slice(0,showN).map(card).join('');
+ const dm=$('devMore');
+ if(sorted.length>24){dm.style.display='block';dm.textContent=window._devAll?t('devShowLess'):t('devShowAll')(sorted.length);}
+ else dm.style.display='none';
  $('devTrack').innerHTML=sorted.length?sorted.map(x=>pill(x)).join('')+sorted.map(x=>pill(x,true)).join(''):'';
  $('devTrack').style.animationDuration=Math.max(60,sorted.length*3.2)+'s';
  const v=$('fDev').value;
  $('fDev').innerHTML=`<option value="">${t('allDev')}</option>`+Object.keys(counts).sort().map(d=>`<option>${esc(d)}</option>`).join('');
  $('fDev').value=v;}
+function toggleDevs(){window._devAll=!window._devAll;renderDevs();if(!window._devAll)scrollToId('developers');}
 function renderFeatured(){
  if(!ALL.length)return;
  const feat=[...ALL].filter(p=>p.poster_url&&p.price_min_lakh!=null)
@@ -1113,7 +1142,7 @@ async function load(){
 /* ===== Phase 1 additions: slides, collections, EMI calculator, guides, FAQ ===== */
 Object.assign(I.hi,{
 navPrivate:'Private Collection',navNew:'New Launches',navReady:'Ready to Move',navAreas:'एरिया',navBudget2:'Budget के हिसाब से',navDev2:'Builder के हिसाब से',navCalc:'EMI Calculator',navNri:'NRI',navGuide:'Area Guide',navInfra:'Infrastructure',navBlogs:'Blogs',
-devStripTitle:'जिस builder पर भरोसा, उसके सारे घर यहाँ',devStripSub:'नाम चलते रहेंगे — जिस builder के घर देखने हैं, उसके नाम पर click कीजिए, उसके सारे projects सामने आ जाएँगे।',
+devStripTitle:'जिस builder पर भरोसा, उसके सारे घर यहाँ',devSeeHomes:'घर देखो →',devShowAll:n=>'सारे '+n+' builders देखो',devShowLess:'कम builders दिखाओ',devStripSub:'नाम चलते रहेंगे — जिस builder के घर देखने हैं, उसके नाम पर click कीजिए, उसके सारे projects सामने आ जाएँगे।',
 howTitle:'कैसे काम करता है',howSub:'कोई भाग-दौड़ नहीं, कोई ज़बरदस्ती नहीं — बस पाँच आसान कदम।',
 privateTitle:'Private Collection — बड़े और खास घर',privateSub:'Villa, duplex, penthouse और बड़े luxury घर — जिनके लिए घर सिर्फ़ घर नहीं, पहचान है। कीमतें indicative हैं, final कीमत confirm करके देंगे।',
 seeAllPrivate:'पूरा collection देखो →',
@@ -1172,7 +1201,7 @@ popLabels:['ठाणे में 2 BHK','₹50 लाख के नीचे P
 });
 Object.assign(I.en,{
 navPrivate:'Private Collection',navNew:'New Launches',navReady:'Ready to Move',navAreas:'Areas',navBudget2:'By Budget',navDev2:'By Builder',navCalc:'EMI Calculator',navNri:'NRI',navGuide:'Area Guide',navInfra:'Infrastructure',navBlogs:'Blogs',
-devStripTitle:'Builders you trust, all in one place',devStripSub:'The names keep moving — tap any builder and all their projects open right here.',
+devStripTitle:'Builders you trust, all in one place',devSeeHomes:'See homes →',devShowAll:n=>'See all '+n+' builders',devShowLess:'Show fewer builders',devStripSub:'The names keep moving — tap any builder and all their projects open right here.',
 howTitle:'How it works',howSub:'No running around, no pressure — just five easy steps.',
 privateTitle:'Private Collection — grand homes',privateSub:'Villas, duplexes, penthouses and large luxury homes — for those whose home is also their identity. Prices are indicative; we confirm the final price.',
 seeAllPrivate:'See the full collection →',
