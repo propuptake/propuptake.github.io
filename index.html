@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Uptake — Mumbai, Thane, Navi Mumbai me sahi ghar, sahi daam</title>
+<meta name="description" content="Prop Uptake: MMR ke RERA projects me se aapke budget, area aur BHK ke hisaab se free shortlist. Thane, Navi Mumbai, Mumbai, Palava, Panvel ke flats, plots aur shops.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#0b2a4a;--teal:#0e9594;--teal-d:#0a7372;--gold:#c9a24b;--bg:#f6f8f7;--card:#fff;--ink:#16303f;--mut:#5c7280;--line:#e2eae8;--rose:#e05260;--shadow:0 10px 30px rgba(11,42,74,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;padding:10px 0}
+.hbar img.logo{height:42px;width:auto}
+nav.main{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
+nav.main a:hover{color:var(--teal-d)}
+.langbtn{border:1.5px solid var(--teal);color:var(--teal-d);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700}
+.cta-btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:700;box-shadow:0 6px 16px rgba(14,149,148,.35)}
+.cta-btn:hover{background:var(--teal-d)}
+.hero{background:linear-gradient(135deg,#082238 0%,#0b3a5c 55%,#0a7372 130%);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -10% -55% auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.35),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:34px;padding:52px 0 58px;position:relative}
+.eyebrow{color:#ffd98a;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.14;margin:12px 0 14px;font-weight:800}
+.hero h1 .hl{color:#5ee0d2}
+.hero p.sub{font-size:clamp(16px,2vw,19px);color:#d7e6ee;max-width:560px;line-height:1.55}
+.searchbar{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:16px;padding:10px;margin-top:26px;box-shadow:var(--shadow)}
+.searchbar input,.searchbar select{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;min-width:0;color:var(--ink);background:#fff}
+.searchbar input{flex:2 1 180px}.searchbar select{flex:1 1 120px}
+.searchbar button{flex:1 1 130px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stats b{font-size:26px;display:block;color:#fff}
+.stats span{color:#bcd4e0;font-size:13.5px}
+.lead-card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 24px 50px rgba(0,0,0,.28);align-self:start}
+.lead-card h2{font-size:22px;margin-bottom:6px}
+.lead-card p{color:var(--mut);font-size:14.5px;margin-bottom:16px;line-height:1.5}
+.lead-card label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
+.lead-card input,.lead-card select,.lead-card textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15.5px;background:#fbfdfd}
+.lead-card input:focus,.lead-card select:focus{outline:2px solid var(--teal);border-color:transparent}
+.lead-card .cta-btn{width:100%;margin-top:18px;padding:14px;font-size:16.5px}
+.fine{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px}
+.form-msg{margin-top:12px;padding:12px;border-radius:10px;font-size:14.5px;display:none;line-height:1.5}
+.form-msg.ok{display:block;background:#e6f7f2;color:#0a5c4d;border:1px solid #9fe3cf}
+.form-msg.err{display:block;background:#fdecec;color:#8c2430;border:1px solid #f3b7bd}
+section.blk{padding:52px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);color:var(--navy)}
+.sec-head p{color:var(--mut);margin-top:6px;max-width:620px;line-height:1.55}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.area-card{border-radius:18px;padding:22px;color:#fff;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;border:0;text-align:left;width:100%}
+.area-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.35),transparent 45%)}
+.area-card h3{font-size:21px;position:relative}
+.area-card span{opacity:.92;font-size:14px;position:relative;margin-top:4px}
+.area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.area-card{transition:.18s}
+.band-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.band{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;text-align:left;width:100%}
+.band:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.band b{font-size:21px;color:var(--navy);display:block}
+.band span{color:var(--mut);font-size:14px}
+.band .go{color:var(--teal-d);font-weight:700;margin-top:10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px}
+.chip:hover,.chip.on{border-color:var(--teal);background:#e8f7f6;color:var(--teal-d)}
+.chip small{color:var(--mut);font-weight:600}
+.filters{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;box-shadow:0 4px 18px rgba(11,42,74,.05)}
+.filters input,.filters select{border:1.5px solid var(--line);border-radius:10px;padding:11px;font-size:15px;background:#fff;flex:1 1 150px;min-width:0}
+.filters .clear{background:#fff;border:1.5px solid var(--rose);color:var(--rose);border-radius:10px;padding:11px 16px;font-weight:700}
+.res-count{margin:18px 2px 12px;color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pcard{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.18s}
+.pcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.pimg{height:178px;position:relative;background:linear-gradient(135deg,#0b3a5c,#0e9594)}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#dff3f2;gap:6px;padding:14px;text-align:center}
+.pimg .ph b{font-size:19px;color:#fff}
+.badge{position:absolute;top:12px;left:12px;background:rgba(8,34,56,.85);color:#ffd98a;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.badge.rera{left:auto;right:12px;background:rgba(255,255,255,.92);color:var(--teal-d)}
+.pbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pprice{font-size:22px;font-weight:800;color:var(--navy)}
+.pprice small{font-size:12.5px;color:var(--mut);font-weight:600}
+.pname{font-size:17.5px;font-weight:700;line-height:1.3}
+.pdev{color:var(--mut);font-size:13.5px}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.boxes div{background:#f2f7f6;border-radius:10px;padding:8px;text-align:center}
+.boxes b{display:block;font-size:13.5px;color:var(--navy)}
+.boxes span{font-size:11px;color:var(--mut)}
+.pfoot{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.pfoot .cta-btn{flex:1;padding:11px 8px;font-size:14.5px}
+.cmp-btn{border:1.5px solid var(--teal);color:var(--teal-d);background:#fff;border-radius:999px;padding:11px 14px;font-weight:700;font-size:14px}
+.cmp-btn.on{background:var(--teal);color:#fff}
+.loadmore{display:block;margin:26px auto 6px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.why .w{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.why .ic{width:46px;height:46px;border-radius:14px;background:#e8f7f6;color:var(--teal-d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px}
+.why h3{color:var(--navy);margin-bottom:7px}
+.why p{color:var(--mut);line-height:1.6;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:st}
+.step{background:linear-gradient(160deg,#0b3a5c,#0a7372);color:#fff;border-radius:18px;padding:24px}
+.step b.num{font-size:34px;color:#ffd98a;display:block}
+.step h3{margin:8px 0}
+.step p{color:#d7e6ee;line-height:1.6;font-size:14.5px}
+.bottom-cta{background:linear-gradient(135deg,#082238,#0a7372);border-radius:24px;color:#fff;padding:38px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin:52px 0}
+.bottom-cta h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25}
+.bottom-cta p{color:#d7e6ee;margin-top:10px;line-height:1.6}
+footer{background:#082238;color:#bcd4e0;padding:38px 0 90px;margin-top:20px;font-size:14px;line-height:1.7}
+footer img{height:40px;background:#fff;border-radius:10px;padding:5px 10px}
+.modal-bg{position:fixed;inset:0;background:rgba(6,26,42,.62);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#fff;width:min(880px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:0;position:relative}
+@media(min-width:760px){.modal-bg{align-items:center;padding:20px}.modal{border-radius:22px}}
+.mclose{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:46px;height:46px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:20px;z-index:5;box-shadow:var(--shadow)}
+.mbody{padding:6px 24px 28px}
+.mhero{height:250px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0b3a5c,#0e9594);margin-bottom:18px;position:relative}
+.mhero img{width:100%;height:100%;object-fit:cover}
+.mbody h2{font-size:27px;color:var(--navy);line-height:1.25}
+.mbody h4{color:var(--navy);margin:22px 0 9px;font-size:17px}
+.mbody p,.mbody li{color:#3d5566;line-height:1.65;font-size:15px}
+.mbody ul{padding-left:20px}
+.cfg{background:#f2f7f6;border-radius:12px;padding:13px 16px;white-space:pre-line;line-height:1.75;font-size:14.5px}
+.layouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.layouts figure{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.layouts img{width:100%;height:160px;object-fit:contain;background:#fff}
+.layouts figcaption{padding:8px 11px;font-size:13px;font-weight:600;background:#f8fbfa}
+.note{background:#fff8e8;border:1px solid #f0dcae;border-radius:12px;padding:12px 15px;font-size:13.5px;color:#6b5518;line-height:1.6;margin-top:18px}
+.mcta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.mcta .cta-btn{flex:1;min-width:200px;padding:14px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{background:#f2f7f6;color:var(--navy)}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:80;background:var(--navy);color:#fff;border-radius:999px;padding:10px 12px 10px 20px;display:none;align-items:center;gap:14px;box-shadow:0 16px 36px rgba(0,0,0,.3);max-width:94vw}
+.tray.show{display:flex}
+.tray button{background:var(--teal);border:0;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700}
+.tray .x{background:transparent;padding:6px;font-size:17px}
+.yogi-fab{position:fixed;right:16px;bottom:16px;z-index:90;background:linear-gradient(135deg,#0e9594,#0b3a5c);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:15.5px;box-shadow:0 14px 32px rgba(10,115,114,.45)}
+.chat{position:fixed;right:14px;bottom:78px;z-index:95;width:min(390px,94vw);height:min(560px,78vh);background:#fff;border-radius:22px;box-shadow:0 26px 60px rgba(6,26,42,.35);display:none;flex-direction:column;overflow:hidden;border:2px solid #bfe8e4}
+.chat.open{display:flex}
+.chat-head{background:linear-gradient(135deg,#0b3a5c,#0e9594);color:#fff;padding:15px 18px;display:flex;align-items:center;gap:11px}
+.chat-head .av{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--teal-d);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.chat-head b{font-size:17px;display:block}
+.chat-head span{font-size:12.5px;color:#cfe8e6}
+.chat-head button{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:17px}
+.chat-body{flex:1;overflow:auto;padding:15px;background:#f4f9f8;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:14.5px}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.me{background:var(--teal);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg .rec{display:block;width:100%;text-align:left;background:#f2f7f6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.msg .rec b{color:var(--navy)}
+.msg .rec span{color:var(--teal-d);font-weight:700}
+.chat-quick{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#fff;border-top:1px solid var(--line)}
+.chat-quick button{border:1.5px solid var(--teal);color:var(--teal-d);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.chat-in{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid var(--line)}
+.chat-in input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:12px 16px;font-size:15px;min-width:0}
+.chat-in button{background:var(--teal);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:19px;flex:none}
+.chat-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.chat-form input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:10px;margin-top:8px;font-size:14.5px}
+.chat-form .cta-btn{width:100%;margin-top:10px;padding:11px}
+.loading{text-align:center;padding:44px 0;color:var(--mut);font-size:16px}
+.empty{text-align:center;padding:40px 16px;color:var(--mut);background:#fff;border-radius:18px;border:1px dashed var(--line);line-height:1.7}
+@media(max-width:900px){
+ nav.main{display:none}
+ .hero-grid{grid-template-columns:1fr;padding:36px 0 44px}
+ .bottom-cta{grid-template-columns:1fr;padding:28px 20px}
+ .hbar img.logo{height:36px}
+ .yogi-fab{bottom:14px;right:12px;padding:13px 17px}
+ .tray{bottom:74px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+ <a href="#top" aria-label="Prop Uptake"><img class="logo" src="logo.png" alt="Prop Uptake"></a>
+ <nav class="main">
+  <a href="#areas" data-i="navArea">एरिया</a><a href="#budget" data-i="navBudget">Budget</a>
+  <a href="#projects" data-i="navProjects">Projects</a><a href="#developers" data-i="navDev">Developers</a>
+  <a href="#why" data-i="navWhy">हमसे क्यों?</a>
+ </nav>
+ <button class="langbtn" id="langBtn" onclick="toggleLang()">English</button>
+ <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">Free Shortlist</button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <div class="eyebrow" data-i="eyebrow">Mumbai · Thane · Navi Mumbai · Palava · Panvel</div>
+  <h1 id="heroH1"></h1>
+  <p class="sub" data-i="heroSub"></p>
+  <form class="searchbar" onsubmit="heroSearch(event)">
+   <input id="hsText" data-ph="searchPh" placeholder="">
+   <select id="hsArea"></select>
+   <select id="hsBhk"><option value="">BHK</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+   <select id="hsBudget"></select>
+   <button class="cta-btn" type="submit" data-i="searchBtn">खोजो</button>
+  </form>
+  <div class="quick" id="quickRow"></div>
+  <div class="stats">
+   <div><b id="stProjects">—</b><span data-i="stProjects">RERA projects</span></div>
+   <div><b id="stAreas">9</b><span data-i="stAreas">एरिया</span></div>
+   <div><b>₹0</b><span data-i="stFree">shortlist बिल्कुल free</span></div>
+  </div>
+ </div>
+ <div class="lead-card" id="shortlist">
+  <h2 data-i="formTitle">मुझे shortlist भेजो</h2>
+  <p data-i="formSub"></p>
+  <form onsubmit="submitLead(event,'hero')">
+   <label data-i="fName">आपका नाम</label><input name="name" required maxlength="80" autocomplete="name">
+   <label data-i="fPhone">Mobile number (WhatsApp वाला)</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX" autocomplete="tel">
+   <label data-i="fBudget">Budget</label><select name="budget" class="budgetSel"></select>
+   <label data-i="fArea">पसंदीदा एरिया</label><select name="area" class="areaSel"></select>
+   <button class="cta-btn" type="submit" data-i="formBtn">मेरी shortlist भेजो →</button>
+   <div class="form-msg" id="msg-hero"></div>
+   <div class="fine" data-i="formFine"></div>
+  </form>
+ </div>
+</div></div>
+
+<main class="wrap">
+ <section class="blk" id="areas">
+  <div class="sec-head"><div><h2 data-i="areaTitle">एरिया चुनिए, घर अपने आप सामने आएगा</h2><p data-i="areaSub"></p></div></div>
+  <div class="area-grid" id="areaGrid"></div>
+ </section>
+
+ <section class="blk" id="budget">
+  <div class="sec-head"><div><h2 data-i="budgetTitle">Budget के हिसाब से देखिए</h2><p data-i="budgetSub"></p></div></div>
+  <div class="band-grid" id="bandGrid"></div>
+  <div style="height:22px"></div>
+  <div class="chips" id="bhkChips"></div>
+ </section>
+
+ <section class="blk" id="featured">
+  <div class="sec-head"><div><h2 data-i="featTitle">आज के खास projects</h2><p data-i="featSub"></p></div>
+  <button class="chip" onclick="scrollToId('projects')" data-i="seeAll">सारे projects देखो →</button></div>
+  <div class="grid" id="featGrid"><div class="loading">लोड हो रहा है…</div></div>
+ </section>
+
+ <section class="blk" id="projects">
+  <div class="sec-head"><div><h2 data-i="projTitle">सारे projects</h2><p data-i="projSub"></p></div></div>
+  <div class="filters">
+   <input id="fText" data-ph="searchPh" oninput="applyFilters()">
+   <select id="fArea" onchange="applyFilters()"></select>
+   <select id="fBudget" onchange="applyFilters()"></select>
+   <select id="fBhk" onchange="applyFilters()"><option value="">BHK</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+   <select id="fType" onchange="applyFilters()"></select>
+   <select id="fDev" onchange="applyFilters()"></select>
+   <select id="fSort" onchange="applyFilters()"></select>
+   <button class="clear" onclick="clearFilters()" data-i="clearBtn">साफ़ करो</button>
+  </div>
+  <div class="res-count" id="resCount"></div>
+  <div class="grid" id="projGrid"></div>
+  <button class="cta-btn loadmore" id="loadMore" onclick="showMore()" data-i="moreBtn">और projects दिखाओ</button>
+ </section>
+
+ <section class="blk" id="developers">
+  <div class="sec-head"><div><h2 data-i="devTitle">Developer के हिसाब से</h2><p data-i="devSub"></p></div></div>
+  <div class="chips" id="devChips"></div>
+ </section>
+
+ <section class="blk" id="why">
+  <div class="sec-head"><div><h2 data-i="whyTitle">Prop Uptake से क्यों लें?</h2></div></div>
+  <div class="why" id="whyGrid"></div>
+  <div style="height:26px"></div>
+  <div class="steps" id="stepsGrid"></div>
+ </section>
+
+ <div class="bottom-cta">
+  <div><h2 data-i="bottomTitle"></h2><p data-i="bottomSub"></p></div>
+  <div class="lead-card" style="box-shadow:none">
+   <h2 data-i="formTitle2">मुझे shortlist भेजो</h2>
+   <form onsubmit="submitLead(event,'bottom')">
+    <label data-i="fName">आपका नाम</label><input name="name" required maxlength="80">
+    <label data-i="fPhone">Mobile number</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX">
+    <label data-i="fBudget">Budget</label><select name="budget" class="budgetSel"></select>
+    <label data-i="fArea">पसंदीदा एरिया</label><select name="area" class="areaSel"></select>
+    <button class="cta-btn" type="submit" data-i="formBtn">मेरी shortlist भेजो →</button>
+    <div class="form-msg" id="msg-bottom"></div>
+   </form>
+  </div>
+ </div>
+</main>
+
+<footer><div class="wrap">
+ <img src="logo.png" alt="Prop Uptake">
+ <p style="margin-top:14px" data-i="footText"></p>
+ <p data-i="footNote"></p>
+</div></footer>
+
+<div class="tray" id="tray"><span id="trayText"></span><button onclick="openCompare()" data-i="compareBtn">Compare करो</button><button class="x" onclick="clearCompare()">✕</button></div>
+<button class="yogi-fab" onclick="toggleChat(true)" data-i="yogiFab">योगी से पूछो</button>
+
+<div class="chat" id="chat">
+ <div class="chat-head"><div class="av">यो</div><div><b data-i="yogiName">योगी</b><span data-i="yogiSub">आपकी property साथी · अभी online</span></div>
+ <button onclick="toggleChat(false)">✕</button></div>
+ <div class="chat-body" id="chatBody"></div>
+ <div class="chat-quick" id="chatQuick"></div>
+ <form class="chat-in" onsubmit="chatSend(event)"><input id="chatInput" data-ph="chatPh" autocomplete="off"><button type="submit">➤</button></form>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox"></div></div>
+
+<script>
+const SB_URL="https://pqwhhazkdhfvaldbibub.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
+const AREAS=[
+ {id:'thane',hi:'ठाणे',en:'Thane',g:'linear-gradient(135deg,#0b3a5c,#1273a8)'},
+ {id:'navi',hi:'नवी मुंबई',en:'Navi Mumbai',g:'linear-gradient(135deg,#0a7372,#12a594)'},
+ {id:'western',hi:'पश्चिमी उपनगर',en:'Western Suburbs',g:'linear-gradient(135deg,#5b2a86,#9b4dca)'},
+ {id:'eastern',hi:'पूर्वी + मध्य मुंबई',en:'Eastern + Central Mumbai',g:'linear-gradient(135deg,#8c4a12,#d98a2b)'},
+ {id:'south',hi:'दक्षिण मुंबई',en:'South Mumbai',g:'linear-gradient(135deg,#6d1f3c,#b83a5e)'},
+ {id:'palava',hi:'Palava · डोंबिवली · कल्याण',en:'Palava · Dombivli · Kalyan',g:'linear-gradient(135deg,#14532d,#2e9e5b)'},
+ {id:'panvel',hi:'पनवेल',en:'Panvel',g:'linear-gradient(135deg,#1e40af,#3b82c4)'},
+ {id:'karjat',hi:'कर्जत · खोपोली · लोनावला',en:'Karjat · Khopoli · Lonavala',g:'linear-gradient(135deg,#3f6212,#84a91c)'},
+ {id:'commercial',hi:'दुकान · Office',en:'Shops · Offices',g:'linear-gradient(135deg,#374151,#6b7280)'}];
+const BANDS=[
+ {id:'b1',min:0,max:50,hi:'₹50 लाख के नीचे',en:'Under ₹50 lakh'},
+ {id:'b2',min:50,max:80,hi:'₹50 – 80 लाख',en:'₹50 – 80 lakh'},
+ {id:'b3',min:80,max:100,hi:'₹80 लाख – ₹1 करोड़',en:'₹80 lakh – ₹1 crore'},
+ {id:'b4',min:100,max:1e9,hi:'₹1 करोड़ से ऊपर',en:'Above ₹1 crore'}];
+const I={
+hi:{navArea:'एरिया',navBudget:'Budget',navProjects:'Projects',navDev:'Developers',navWhy:'हमसे क्यों?',navCta:'Free Shortlist',
+eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
+heroH1:'सही घर, <span class="hl">सही एरिया</span>, सही दाम —<br>बिना भाग-दौड़ के।',
+heroSub:'बताइए आपका budget और पसंदीदा एरिया — हम RERA वाले projects में से आपके लिए सबसे सही 3–5 विकल्पों की shortlist बनाकर भेजेंगे। बिल्कुल free, कोई ज़बरदस्ती नहीं।',
+searchPh:'Project, developer या जगह लिखो…',searchBtn:'खोजो',stProjects:'RERA projects',stAreas:'एरिया',stFree:'shortlist बिल्कुल free',
+formTitle:'मुझे shortlist भेजो',formTitle2:'मुझे shortlist भेजो',
+formSub:'30 second लगेगा। हमारी team आपके budget और एरिया के हिसाब से सबसे सही projects चुनकर call/WhatsApp पर भेजेगी।',
+fName:'आपका नाम',fPhone:'Mobile number (WhatsApp वाला)',fBudget:'Budget',fArea:'पसंदीदा एरिया',
+formBtn:'मेरी shortlist भेजो →',formFine:'आपका number सिर्फ़ shortlist भेजने के लिए है। Spam बिल्कुल नहीं।',
+areaTitle:'एरिया चुनिए, घर अपने आप सामने आएगा',areaSub:'जिस एरिया में घर चाहिए, उस पर click कीजिए — वहाँ के सारे projects कीमत के साथ दिखेंगे।',
+budgetTitle:'Budget के हिसाब से देखिए',budgetSub:'कीमतें indicative हैं, final कीमत हम call पर confirm करके बताएँगे।',
+featTitle:'आज के खास projects',featSub:'Photo और layout वाले, सबसे ज़्यादा पूछे जाने वाले projects।',seeAll:'सारे projects देखो →',
+projTitle:'सारे projects',projSub:'Search, एरिया, budget, BHK, developer — जैसे चाहो वैसे छाँटो। पसंद आए तो shortlist या site visit के लिए एक click।',
+clearBtn:'साफ़ करो',moreBtn:'और projects दिखाओ',
+devTitle:'Developer के हिसाब से',devSub:'Lodha, Godrej, Oberoi जैसे बड़े developers के projects एक जगह।',
+whyTitle:'Prop Uptake से क्यों लें?',
+bottomTitle:'घर ढूँढने में हफ़्ते मत लगाइए।',bottomSub:'आज ही अपनी free shortlist मँगाइए — सही एरिया, सही budget, सही घर। हमारी team site visit तक साथ रहेगी।',
+footText:'Prop Uptake — Mumbai, Thane, Navi Mumbai और आस-पास के एरिया में घर, plot, दुकान और office के लिए आपकी साथी।',
+footNote:'कीमतें indicative हैं और समय के साथ बदल सकती हैं; booking से पहले final कीमत, carpet area और possession हम confirm करके देंगे। हर project का MahaRERA number जहाँ उपलब्ध है, वहाँ दिखाया गया है — आप खुद भी जाँच सकते हैं।',
+compareBtn:'Compare करो',yogiFab:'योगी से पूछो',yogiName:'योगी',yogiSub:'आपकी property साथी · अभी online',
+chatPh:'लिखो… जैसे: ठाणे में 2 BHK, 1 करोड़ तक',
+allArea:'सारे एरिया',allBudget:'कोई भी budget',anyArea:'कोई भी एरिया',projects:'projects',from:'से शुरू',
+indicative:'indicative कीमत',carpet:'Carpet',poss:'Possession',bhkL:'BHK',
+ctaShort:'Shortlist / Site Visit',compare:'Compare',compared:'Compare में है ✓',
+results:n=>n+' projects मिले',noRes:'इस हिसाब से कोई project नहीं मिला।<br>Budget या एरिया थोड़ा बदलकर देखो — या योगी से पूछो, वो सही विकल्प ढूँढ देगी।',
+loadFail:'Projects load नहीं हुए। Internet check करके page refresh करो।',
+leadOk:'धन्यवाद! आपकी shortlist की request मिल गई है। हमारी team जल्द ही call/WhatsApp पर सबसे सही projects भेजेगी।',
+leadDup:'आपकी request पहले से हमारे पास है — team जल्द ही संपर्क करेगी। धन्यवाद!',
+leadErr:'कुछ गड़बड़ हुई। नाम और 10 अंकों का mobile number check करके फिर भेजो।',
+sending:'भेज रहे हैं…',sortRel:'सबसे सही पहले',sortLow:'कीमत: कम से ज़्यादा',sortHigh:'कीमत: ज़्यादा से कम',
+typeAll:'सभी प्रकार',flat:'Flat',plot:'Plot',shop:'दुकान',office:'Office',other:'अन्य',allDev:'सारे developers',
+priceAsk:'कीमत पूछो',confirmNote:'कीमत indicative है — final कीमत, charges और payment plan हम call पर confirm करके लिखकर देंगे। कोई छुपा खर्च नहीं बताया जाएगा।',
+about:'Project के बारे में',configs:'Configuration और कीमत',amen:'सुविधाएँ',conn:'आना-जाना / Connectivity',land:'आस-पास की जगहें',
+layoutsT:'Floor plan / Layout',layoutAsk:'इस project का layout माँगने पर WhatsApp पर भेज देंगे।',
+rera:'MahaRERA No.',visitBtn:'Site visit / Shortlist के लिए बोलो',
+why:[['✓','RERA वाले projects','हर project का MahaRERA number दिखाते हैं, ताकि आप खुद जाँच सकें। जो जानकारी पक्की नहीं, वो पक्की कहकर नहीं बेचते।'],
+['₹','सही कीमत, साफ़ बात','कीमत indicative लिखते हैं और final कीमत confirm करके देते हैं। Brokerage की बात शुरू में ही साफ़ रहती है, बाद में surprise नहीं।'],
+['⌂','एरिया की असली समझ','ठाणे से पनवेल, Palava से दक्षिण मुंबई — कौन-सा एरिया आपके budget और office की दूरी के हिसाब से सही है, ये हम समझाकर बताते हैं।'],
+['☎','Visit तक साथ','Shortlist के बाद site visit fix करना, वहाँ साथ रहना और booking तक हर सवाल का जवाब — एक ही team, शुरू से अंत तक।']],
+steps:[['1','बताइए क्या चाहिए','Budget, एरिया और BHK — form भरो या योगी से बात करो, बस 30 second।'],
+['2','Shortlist पाइए','हम 3–5 सबसे सही projects कीमत, layout और सही-गलत बातों के साथ भेजेंगे।'],
+['3','Visit और booking','पसंद आए तो site visit fix करेंगे और booking तक साथ रहेंगे।']],
+quick:['ठाणे में 2 BHK','₹1 करोड़ के नीचे','Palava में घर','Ready to move','Plot चाहिए'],
+chatHi:'नमस्ते! मैं योगी हूँ, आपकी property साथी। बताइए — किस एरिया में, कितने BHK का घर चाहिए और budget कितना है? जैसे लिखो: "ठाणे में 2 BHK, 1 करोड़ तक"।',
+chatAsk:'ठीक है! थोड़ा और बताइए — एरिया कौन-सा पसंद है और budget कितना रखूँ? फिर मैं सही projects दिखाती हूँ।',
+chatFound:'ये रहे आपके हिसाब के सबसे सही projects। किसी पर click करके पूरी जानकारी देखो:',
+chatNone:'इस हिसाब से अभी कोई project नहीं मिला। Budget थोड़ा बढ़ाकर या दूसरा एरिया बताकर देखो — मैं फिर ढूँढती हूँ।',
+chatLead:'पसंद आया कोई? नाम और mobile number दे दो, मैं site visit के लिए team को बोल देती हूँ — वो call करके समय fix कर लेगी।',
+chatLeadBtn:'Site visit के लिए भेजो',chatThanks:'हो गया! Team जल्द ही आपको call करेगी। और कुछ पूछना है तो मैं यहीं हूँ।'},
+en:{navArea:'Areas',navBudget:'Budget',navProjects:'Projects',navDev:'Developers',navWhy:'Why us?',navCta:'Free Shortlist',
+eyebrow:'Mumbai · Thane · Navi Mumbai · Palava · Panvel',
+heroH1:'The right home, <span class="hl">right area</span>, right price —<br>without the running around.',
+heroSub:'Tell us your budget and preferred area — we will send a shortlist of the 3–5 best RERA projects for you. Completely free, no pressure.',
+searchPh:'Type a project, developer or place…',searchBtn:'Search',stProjects:'RERA projects',stAreas:'areas',stFree:'shortlist is free',
+formTitle:'Send me my shortlist',formTitle2:'Send me my shortlist',
+formSub:'Takes 30 seconds. Our team will pick the best projects for your budget and area and send them on call/WhatsApp.',
+fName:'Your name',fPhone:'Mobile number (WhatsApp)',fBudget:'Budget',fArea:'Preferred area',
+formBtn:'Send my shortlist →',formFine:'Your number is only for sending the shortlist. No spam, ever.',
+areaTitle:'Pick an area, homes appear',areaSub:'Click the area where you want your home — every project there shows up with prices.',
+budgetTitle:'Browse by budget',budgetSub:'Prices are indicative; we confirm the final price on call.',
+featTitle:'Featured projects',featSub:'Most-asked projects, with photos and layouts.',seeAll:'See all projects →',
+projTitle:'All projects',projSub:'Filter by search, area, budget, BHK or developer. Like one? One click for shortlist or site visit.',
+clearBtn:'Clear',moreBtn:'Show more projects',
+devTitle:'Browse by developer',devSub:'Projects from Lodha, Godrej, Oberoi and other leading developers, in one place.',
+whyTitle:'Why Prop Uptake?',
+bottomTitle:'Do not spend weeks house-hunting.',bottomSub:'Ask for your free shortlist today — right area, right budget, right home. Our team stays with you till the site visit.',
+footText:'Prop Uptake — your partner for homes, plots, shops and offices across Mumbai, Thane, Navi Mumbai and nearby areas.',
+footNote:'Prices are indicative and can change; before booking we confirm the final price, carpet area and possession in writing. MahaRERA numbers are shown where available so you can verify yourself.',
+compareBtn:'Compare',yogiFab:'Ask Yogi',yogiName:'Yogi',yogiSub:'Your property companion · online now',
+chatPh:'Type… e.g. 2 BHK in Thane under 1 crore',
+allArea:'All areas',allBudget:'Any budget',anyArea:'Any area',projects:'projects',from:' onwards',
+indicative:'indicative price',carpet:'Carpet',poss:'Possession',bhkL:'BHK',
+ctaShort:'Shortlist / Site Visit',compare:'Compare',compared:'In compare ✓',
+results:n=>n+' projects found',noRes:'No project matches this. Try a different budget or area — or ask Yogi, she will find the right options.',
+loadFail:'Projects could not load. Check your internet and refresh.',
+leadOk:'Thank you! We have your shortlist request. Our team will soon call/WhatsApp you the best projects.',
+leadDup:'We already have your request — our team will contact you soon. Thank you!',
+leadErr:'Something went wrong. Check your name and 10-digit mobile number and try again.',
+sending:'Sending…',sortRel:'Best match first',sortLow:'Price: low to high',sortHigh:'Price: high to low',
+typeAll:'All types',flat:'Flat',plot:'Plot',shop:'Shop',office:'Office',other:'Other',allDev:'All developers',
+priceAsk:'Ask price',confirmNote:'Price is indicative — we confirm the final price, charges and payment plan in writing on call. No hidden costs.',
+about:'About the project',configs:'Configurations & prices',amen:'Amenities',conn:'Connectivity',land:'Nearby places',
+layoutsT:'Floor plan / Layout',layoutAsk:'Ask us and we will send this project layout on WhatsApp.',
+rera:'MahaRERA No.',visitBtn:'Ask for site visit / shortlist',
+why:[['✓','RERA projects','We show every project MahaRERA number so you can verify it yourself. What is not confirmed, we never sell as confirmed.'],
+['₹','Honest pricing','Prices are marked indicative and the final price is confirmed before booking. Brokerage is clear from the start — no surprises later.'],
+['⌂','Real area knowledge','Thane to Panvel, Palava to South Mumbai — we explain which area fits your budget and office distance.'],
+['☎','With you till visit','After the shortlist we fix your site visit, stay with you there, and answer every question till booking.']],
+steps:[['1','Tell us what you need','Budget, area and BHK — fill the form or chat with Yogi. Just 30 seconds.'],
+['2','Get your shortlist','We send 3–5 best projects with prices, layouts and honest pros and cons.'],
+['3','Visit & book','Like one? We fix the site visit and stay with you till booking.']],
+quick:['2 BHK in Thane','Under ₹1 crore','Home in Palava','Ready to move','I want a plot'],
+chatHi:'Namaste! I am Yogi, your property companion. Tell me — which area, how many BHK, and what budget? For example: "2 BHK in Thane under 1 crore".',
+chatAsk:'Got it! Tell me a little more — which area do you prefer and what budget should I keep? Then I will show the right projects.',
+chatFound:'Here are the best projects for you. Click any to see full details:',
+chatNone:'No project matches this yet. Try a slightly higher budget or another area — I will search again.',
+chatLead:'Liked one? Share your name and mobile number and I will ask our team to call and fix your site visit.',
+chatLeadBtn:'Send for site visit',chatThanks:'Done! Our team will call you soon. I am right here if you want to ask more.'}};
+let lang=localStorage.getItem('pu_lang')||'hi';
+let ALL=[],FILTERED=[],shown=24,compareIds=[];
+const $=id=>document.getElementById(id);
+const t=k=>I[lang][k]||k;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function areaOf(p){
+ if(p.city==='Thane'||p.zone==='Thane')return'thane';
+ if(p.zone==='Navi Mumbai')return'navi';
+ if(['Western Suburbs','Western','Palghar'].includes(p.zone))return'western';
+ if(['South Mumbai','Premium SOBO','Luxury SOBO'].includes(p.zone))return'south';
+ if(['Township PALAVA','Dombivli & Kalyan'].includes(p.zone))return'palava';
+ if(p.zone==='Panvel')return'panvel';
+ if(p.zone==='Karjat/Khopoli/Lonavala')return'karjat';
+ if(p.zone==='Commercial')return'commercial';
+ return'eastern';}
+function devNorm(d){return (d||'').replace(/\s*\(.*?\)\s*/g,'').replace(/ Limited$/,'').replace(/ Group$/,'').replace(/ Realty$/,'').trim();}
+function bhks(p){const s=(p.bhk||'');const out=new Set();let m;
+ const list=s.match(/([\d.,\s]+)\s*BHK/gi)||[];
+ list.forEach(x=>{x.replace(/BHK/i,'').split(/[,\s]+/).forEach(n=>{const v=parseFloat(n);if(v>=1&&v<=6)out.add(Math.round(v));});});
+ if(/studio/i.test(s))out.add(1);
+ return[...out];}
+function fmtLakh(v){if(v==null||v==='')return null;v=+v;if(v>=100){const c=v/100;return'₹'+(c%1?c.toFixed(2).replace(/0$/,''):c)+' '+(lang==='hi'?'करोड़':'crore');}
+ return'₹'+(v%1?v.toFixed(1):v)+' '+(lang==='hi'?'लाख':'lakh');}
+function priceText(p){const a=fmtLakh(p.price_min_lakh),b=fmtLakh(p.price_max_lakh);
+ if(!a)return t('priceAsk');if(b&&+p.price_max_lakh>+p.price_min_lakh)return a+' – '+b;return a+t('from');}
+function cleanTxt(s){return String(s||'').replace(/\bRs\.?\s*/gi,'₹').replace(/\s+/g,' ').trim();}
+function possShort(p){let s=cleanTxt(p.possession);if(!s)return'—';
+ if(/ready|rtmi/i.test(s))return lang==='hi'?'Ready':'Ready';
+ const m=s.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\-]*(20\d\d)/i)||s.match(/(20\d\d)/);
+ return m?(m[2]?m[1].slice(0,3)+' '+m[2]:m[1]):s.slice(0,18);}
+function carpetShort(p){const c=cleanTxt(p.carpet_sqft);if(!c)return'—';
+ const nums=c.match(/[\d,]+/g);if(!nums)return c.slice(0,14);
+ const v=nums.map(x=>+x.replace(/,/g,'')).filter(x=>x>50);
+ return v.length?Math.min(...v)+' sq.ft.':'—';}
+function bhkShort(p){const b=bhks(p);if(b.length)return b.sort().join(', ')+' BHK';
+ return cleanTxt(p.bhk).slice(0,22)||'—';}
+function locShort(p){return cleanTxt(p.location)||cleanTxt(p.city)||'';}
+function statusHi(s){if(lang!=='hi')return s;
+ return{'Ready to move':'Ready to move','Nearing possession':'जल्द possession','New launch':'New launch','Under construction':'बन रहा है'}[s]||s;}
+function card(p){
+ const img=p.poster_url?`<img src="${esc(p.poster_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`
+  :`<div class="ph"><b>${esc(p.name)}</b><span>${esc(locShort(p))}</span></div>`;
+ const inCmp=compareIds.includes(p.id);
+ return `<article class="pcard">
+  <div class="pimg" onclick="openDetail(${p.id})" style="cursor:pointer">${img}
+   <span class="badge">${esc(statusHi(p.status))}</span>
+   ${p.rera_number?`<span class="badge rera">RERA ✓</span>`:''}</div>
+  <div class="pbody">
+   <div class="pprice">${esc(priceText(p))} <small>${t('indicative')}</small></div>
+   <div class="pname" onclick="openDetail(${p.id})" style="cursor:pointer">${esc(p.name)}</div>
+   <div class="pdev">${esc(devNorm(p.developer))} · ${esc(locShort(p).slice(0,52))}</div>
+   <div class="boxes"><div><b>${esc(bhkShort(p))}</b><span>${t('bhkL')}</span></div>
+   <div><b>${esc(carpetShort(p))}</b><span>${t('carpet')}</span></div>
+   <div><b>${esc(possShort(p))}</b><span>${t('poss')}</span></div></div>
+   <div class="pfoot"><button class="cta-btn" onclick="openLead(${p.id})">${t('ctaShort')}</button>
+   <button class="cmp-btn ${inCmp?'on':''}" onclick="toggleCompare(${p.id},event)">${inCmp?t('compared'):t('compare')}</button></div>
+  </div></article>`;}
+function renderStatic(){
+ document.documentElement.lang=lang==='hi'?'hi':'en';
+ $('langBtn').textContent=lang==='hi'?'English':'हिंदी';
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(typeof v==='string')el.textContent=v;});
+ document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
+ $('heroH1').innerHTML=t('heroH1');
+ const areaOpts=`<option value="">${t('allArea')}</option>`+AREAS.map(a=>`<option value="${a.id}">${a[lang]}</option>`).join('');
+ const areaFormOpts=`<option value="">${t('anyArea')}</option>`+AREAS.map(a=>`<option value="${a[lang]}">${a[lang]}</option>`).join('');
+ const bandOpts=`<option value="">${t('allBudget')}</option>`+BANDS.map(b=>`<option value="${b.id}">${b[lang]}</option>`).join('');
+ ['hsArea','fArea'].forEach(id=>{const v=$(id).value;$(id).innerHTML=areaOpts;$(id).value=v;});
+ document.querySelectorAll('.areaSel').forEach(s=>s.innerHTML=areaFormOpts);
+ ['hsBudget','fBudget'].forEach(id=>{const v=$(id).value;$(id).innerHTML=bandOpts;$(id).value=v;});
+ document.querySelectorAll('.budgetSel').forEach(s=>s.innerHTML=`<option value="">${t('allBudget')}</option>`+BANDS.map(b=>`<option value="${b[lang]}">${b[lang]}</option>`).join(''));
+ $('fType').innerHTML=`<option value="">${t('typeAll')}</option>`+['flat','plot','shop','office'].map(x=>`<option value="${x}">${t(x)}</option>`).join('');
+ $('fSort').innerHTML=`<option value="rel">${t('sortRel')}</option><option value="low">${t('sortLow')}</option><option value="high">${t('sortHigh')}</option>`;
+ $('quickRow').innerHTML=t('quick').map(q=>`<button onclick="quickAsk('${esc(q)}')">${esc(q)}</button>`).join('');
+ $('whyGrid').innerHTML=t('why').map(w=>`<div class="w"><div class="ic">${w[0]}</div><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></div>`).join('');
+ $('stepsGrid').innerHTML=t('steps').map(s=>`<div class="step"><b class="num">${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+ $('bhkChips').innerHTML=[1,2,3,4,5].map(n=>`<button class="chip" onclick="setBhk(${n})">${n} BHK</button>`).join('')
+  +`<button class="chip" onclick="setType('plot')">${t('plot')}</button><button class="chip" onclick="setType('shop')">${t('shop')}</button><button class="chip" onclick="setType('office')">${t('office')}</button>`;
+ renderAreas();renderBands();renderDevs();applyFilters(true);renderFeatured();updateTray();}
+function renderAreas(){
+ $('areaGrid').innerHTML=AREAS.map(a=>{const n=ALL.filter(p=>areaOf(p)===a.id).length;
+  return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><h3>${a[lang]}</h3><span>${n} ${t('projects')} →</span></button>`;}).join('');}
+function bandMatch(p,b){if(p.price_min_lakh==null)return false;
+ return +p.price_min_lakh<=b.max&&(p.price_max_lakh==null||+p.price_max_lakh>=b.min);}
+function renderBands(){
+ $('bandGrid').innerHTML=BANDS.map(b=>{const n=ALL.filter(p=>bandMatch(p,b)).length;
+  return `<button class="band" onclick="setBand('${b.id}')"><b>${b[lang]}</b><span>${n} ${t('projects')}</span><span class="go">${lang==='hi'?'देखो':'View'} →</span></button>`;}).join('');}
+function renderDevs(){
+ const counts={};ALL.forEach(p=>{const d=devNorm(p.developer);if(d)counts[d]=(counts[d]||0)+1;});
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,18);
+ $('devChips').innerHTML=top.map(([d,n])=>`<button class="chip" onclick="setDev('${esc(d)}')">${esc(d)} <small>${n}</small></button>`).join('');
+ const v=$('fDev').value;
+ $('fDev').innerHTML=`<option value="">${t('allDev')}</option>`+Object.keys(counts).sort().map(d=>`<option>${esc(d)}</option>`).join('');
+ $('fDev').value=v;}
+function renderFeatured(){
+ if(!ALL.length)return;
+ const feat=[...ALL].filter(p=>p.poster_url&&p.price_min_lakh!=null)
+  .sort((a,b)=>((b.layouts?.length||0)-(a.layouts?.length||0))||(+a.price_min_lakh-+b.price_min_lakh)).slice(0,6);
+ $('featGrid').innerHTML=feat.map(card).join('');}
+function applyFilters(keep){
+ const q=($('fText').value||'').toLowerCase().trim(),area=$('fArea').value,band=$('fBudget').value,
+ bhk=$('fBhk').value,type=$('fType').value,dev=$('fDev').value,sort=$('fSort').value;
+ FILTERED=ALL.filter(p=>{
+  if(area&&areaOf(p)!==area)return false;
+  if(band&&!bandMatch(p,BANDS.find(b=>b.id===band)))return false;
+  if(bhk&&!bhks(p).includes(+bhk))return false;
+  if(type&&p.property_type!==type)return false;
+  if(dev&&devNorm(p.developer)!==dev)return false;
+  if(q){const hay=(p.name+' '+p.developer+' '+p.city+' '+p.location+' '+p.zone).toLowerCase();
+   if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;}
+  return true;});
+ if(sort==='low')FILTERED.sort((a,b)=>(a.price_min_lakh??1e9)-(b.price_min_lakh??1e9));
+ else if(sort==='high')FILTERED.sort((a,b)=>(b.price_min_lakh??0)-(a.price_min_lakh??0));
+ else FILTERED.sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9)));
+ if(!keep)shown=24;
+ $('resCount').textContent=ALL.length?t('results')(FILTERED.length):'';
+ $('projGrid').innerHTML=FILTERED.length?FILTERED.slice(0,shown).map(card).join(''):`<div class="empty">${t('noRes')}</div>`;
+ $('loadMore').style.display=FILTERED.length>shown?'block':'none';}
+function showMore(){shown+=24;applyFilters(true);}
+function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev'].forEach(id=>$(id).value='');applyFilters();}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function setArea(id){clearFilters();$('fArea').value=id;applyFilters();scrollToId('projects');}
+function setBand(id){clearFilters();$('fBudget').value=id;applyFilters();scrollToId('projects');}
+function setBhk(n){clearFilters();$('fBhk').value=n;applyFilters();scrollToId('projects');}
+function setType(x){clearFilters();$('fType').value=x;applyFilters();scrollToId('projects');}
+function setDev(d){clearFilters();$('fDev').value=d;applyFilters();scrollToId('projects');}
+function heroSearch(e){e.preventDefault();clearFilters();
+ $('fText').value=$('hsText').value;$('fArea').value=$('hsArea').value;
+ $('fBhk').value=$('hsBhk').value;$('fBudget').value=$('hsBudget').value;
+ applyFilters();scrollToId('projects');}
+function toggleLang(){lang=lang==='hi'?'en':'hi';localStorage.setItem('pu_lang',lang);renderStatic();chatReset();}
+function openModal(html){$('modalBox').innerHTML=`<button class="mclose" onclick="closeModal()">✕</button>`+html;
+ $('modalBg').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){$('modalBg').classList.remove('open');document.body.style.overflow='';}
+function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;
+ const cfg=cleanTxt(p.configurations).split('\n').filter(l=>!/sold out/i.test(l)).join('\n');
+ const layouts=(p.layouts||[]).map(l=>`<figure><img src="${esc(l.image_url)}" alt="${esc(l.label||l.bhk)}" loading="lazy"><figcaption>${esc(l.label||l.bhk)}${l.carpet?' · '+esc(l.carpet):''}</figcaption></figure>`).join('');
+ openModal(`<div class="mbody">
+  <div class="mhero">${p.poster_url?`<img src="${esc(p.poster_url)}" alt="${esc(p.name)}">`:''}</div>
+  <div class="pprice">${esc(priceText(p))} <small>${t('indicative')}</small></div>
+  <h2>${esc(p.name)}</h2>
+  <p>${esc(devNorm(p.developer))} · ${esc(locShort(p))} · ${esc(statusHi(p.status))}</p>
+  <div class="boxes" style="margin-top:14px"><div><b>${esc(bhkShort(p))}</b><span>${t('bhkL')}</span></div>
+  <div><b>${esc(carpetShort(p))}</b><span>${t('carpet')}</span></div>
+  <div><b>${esc(possShort(p))}</b><span>${t('poss')}</span></div></div>
+  ${p.rera_number?`<p style="margin-top:12px"><b>${t('rera')}:</b> ${esc(p.rera_number)}</p>`:''}
+  ${cfg?`<h4>${t('configs')}</h4><div class="cfg">${esc(cfg)}</div>`:''}
+  ${cleanTxt(p.amenities)?`<h4>${t('amen')}</h4><p>${esc(cleanTxt(p.amenities))}</p>`:''}
+  ${cleanTxt(p.connectivity)?`<h4>${t('conn')}</h4><p>${esc(cleanTxt(p.connectivity))}</p>`:''}
+  ${cleanTxt(p.landmarks)?`<h4>${t('land')}</h4><p>${esc(cleanTxt(p.landmarks))}</p>`:''}
+  <h4>${t('layoutsT')}</h4>${layouts?`<div class="layouts">${layouts}</div>`:`<p>${t('layoutAsk')}</p>`}
+  <div class="note">${t('confirmNote')}</div>
+  <div class="mcta"><button class="cta-btn" onclick="openLead(${p.id})">${t('visitBtn')}</button>
+  <button class="cmp-btn" onclick="toggleCompare(${p.id},event)">${t('compare')}</button></div>
+ </div>`);}
+function openLead(projectId){
+ const p=ALL.find(x=>x.id===projectId);
+ openModal(`<div class="mbody"><h2>${p?esc(p.name):t('formTitle')}</h2>
+ <p style="margin:8px 0 4px">${p?esc(priceText(p))+' · '+esc(locShort(p)):''}</p>
+ <div class="lead-card" style="box-shadow:none;padding:6px 0">
+ <form onsubmit="submitLead(event,'modal',${projectId||'null'})">
+  <label>${t('fName')}</label><input name="name" required maxlength="80">
+  <label>${t('fPhone')}</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX">
+  <label>${t('fBudget')}</label><select name="budget" class="budgetSel2"></select>
+  <label>${t('fArea')}</label><select name="area" class="areaSel2"></select>
+  <button class="cta-btn" type="submit">${t('visitBtn')} →</button>
+  <div class="form-msg" id="msg-modal"></div>
+  <div class="fine">${t('formFine')}</div>
+ </form></div></div>`);
+ document.querySelectorAll('.budgetSel2').forEach(s=>s.innerHTML=`<option value="">${t('allBudget')}</option>`+BANDS.map(b=>`<option value="${b[lang]}">${b[lang]}</option>`).join(''));
+ document.querySelectorAll('.areaSel2').forEach(s=>s.innerHTML=`<option value="">${t('anyArea')}</option>`+AREAS.map(a=>`<option value="${a[lang]}">${a[lang]}</option>`).join(''));}
+async function postLead(payload){
+ const r=await fetch(SB_URL+'/rest/v1/rpc/submit_website_lead',{method:'POST',
+  headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},
+  body:JSON.stringify(payload)});
+ if(!r.ok)throw new Error(r.status);
+ return r.json();}
+async function submitLead(e,src,projectId){e.preventDefault();
+ const f=e.target,msg=$('msg-'+src),btn=f.querySelector('button[type=submit]');
+ const phone=f.phone.value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'').replace(/^0(?=\d{10}$)/,'');
+ if(f.name.value.trim().length<2||!/^[6-9]\d{9}$/.test(phone)){
+  msg.className='form-msg err';msg.textContent=t('leadErr');return;}
+ btn.disabled=true;const old=btn.textContent;btn.textContent=t('sending');
+ try{const res=await postLead({p_name:f.name.value.trim(),p_phone:phone,
+   p_budget:f.budget?f.budget.value:'',p_area:f.area?f.area.value:'',
+   p_bhk:'',p_project_id:projectId||null,p_message:'',p_via:src});
+  msg.className='form-msg '+(res.ok?'ok':'err');
+  msg.textContent=res.ok?(res.duplicate?t('leadDup'):t('leadOk')):t('leadErr');
+  if(res.ok)f.reset();
+ }catch(_){msg.className='form-msg err';msg.textContent=t('leadErr');}
+ btn.disabled=false;btn.textContent=old;}
+function toggleCompare(id,ev){if(ev)ev.stopPropagation();
+ if(compareIds.includes(id))compareIds=compareIds.filter(x=>x!==id);
+ else{if(compareIds.length>=3){alert(lang==='hi'?'एक बार में 3 projects ही compare होंगे।':'You can compare up to 3 projects.');return;}
+  compareIds.push(id);}
+ updateTray();applyFilters(true);renderFeatured();}
+function clearCompare(){compareIds=[];updateTray();applyFilters(true);renderFeatured();}
+function updateTray(){const tr=$('tray');
+ tr.classList.toggle('show',compareIds.length>0);
+ $('trayText').textContent=compareIds.length+(lang==='hi'?' projects compare के लिए':' projects to compare');}
+function openCompare(){const ps=compareIds.map(id=>ALL.find(p=>p.id===id)).filter(Boolean);
+ if(ps.length<2){alert(lang==='hi'?'Compare के लिए कम से कम 2 projects चुनो।':'Pick at least 2 projects to compare.');return;}
+ const rows=[[lang==='hi'?'कीमत':'Price',p=>priceText(p)],[t('bhkL'),p=>bhkShort(p)],
+ [t('carpet'),p=>carpetShort(p)],[t('poss'),p=>possShort(p)],
+ [lang==='hi'?'एरिया':'Area',p=>locShort(p)],[lang==='hi'?'Developer':'Developer',p=>devNorm(p.developer)],
+ ['RERA',p=>p.rera_number||'—'],[lang==='hi'?'स्थिति':'Status',p=>statusHi(p.status)]];
+ openModal(`<div class="mbody"><h2>Compare</h2><div style="overflow:auto;margin-top:14px">
+ <table class="cmp"><tr><th></th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr>
+ ${rows.map(r=>`<tr><th>${esc(r[0])}</th>${ps.map(p=>`<td>${esc(r[1](p))}</td>`).join('')}</tr>`).join('')}
+ <tr><th></th>${ps.map(p=>`<td><button class="cta-btn" onclick="openLead(${p.id})">${t('ctaShort')}</button></td>`).join('')}</tr>
+ </table></div><div class="note">${t('confirmNote')}</div></div>`);}
+/* Yogi chatbot */
+let chatState={},chatStarted=false;
+function toggleChat(open){$('chat').classList.toggle('open',open);
+ if(open&&!chatStarted){chatStarted=true;botSay(t('chatHi'));renderQuick();}}
+function renderQuick(){$('chatQuick').innerHTML=t('quick').map(q=>`<button onclick="quickAsk('${esc(q)}')">${esc(q)}</button>`).join('');}
+function chatReset(){chatStarted=false;$('chatBody').innerHTML='';chatState={};renderQuick();}
+function addMsg(html,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;
+ $('chatBody').appendChild(d);$('chatBody').scrollTop=1e9;return d;}
+function botSay(text){addMsg(esc(text),'bot');}
+function quickAsk(q){toggleChat(true);addMsg(esc(q),'me');yogiReply(q);}
+function chatSend(e){e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;
+ $('chatInput').value='';addMsg(esc(v),'me');yogiReply(v);}
+const AREA_WORDS=[['thane',['thane','ठाणे','ठाणे में']],['navi',['navi mumbai','नवी मुंबई','kharghar','खारघर','ulwe','उलवे','airoli','ऐरोली','vashi','वाशी','taloja','तलोजा','ghansoli']],
+['western',['western','andheri','अंधेरी','malad','मलाड','borivali','बोरीवली','kandivali','कांदिवली','goregaon','गोरेगांव','bandra','बांद्रा','juhu','जुहू','mira road','मीरा रोड','vasai','वसई','virar','विरार','santacruz','vile parle']],
+['eastern',['powai','पवई','mulund','मुलुंड','bhandup','भांडुप','ghatkopar','घाटकोपर','chembur','चेंबूर','dadar','दादर','kurla','कुर्ला','vikhroli','kanjur','central','eastern']],
+['south',['south mumbai','दक्षिण मुंबई','worli','वर्ली','lower parel','parel','परेल','colaba','malabar','altamount','sobo']],
+['palava',['palava','पालवा','dombivli','डोंबिवली','kalyan','कल्याण','shilphata','ambernath','badlapur']],
+['panvel',['panvel','पनवेल','karanjade']],
+['karjat',['karjat','कर्जत','khopoli','खोपोली','lonavala','लोनावला','neral']],
+['commercial',['shop','दुकान','office','ऑफिस','commercial']]];
+function parseAsk(q){const s=q.toLowerCase();const out={};
+ for(const[id,words]of AREA_WORDS)if(words.some(w=>s.includes(w))){out.area=id;break;}
+ const bm=s.match(/([1-5])\s*(bhk|बीएचके)/)||s.match(/\b(one|two|three|four|five)\s*bhk/);
+ if(bm)out.bhk=+bm[1]||{one:1,two:2,three:3,four:4,five:5}[bm[1]];
+ if(/एक\s*(bhk|बीएचके)/.test(s))out.bhk=1;if(/दो\s*(bhk|बीएचके)/.test(s))out.bhk=2;
+ if(/तीन\s*(bhk|बीएचके)/.test(s))out.bhk=3;if(/चार\s*(bhk|बीएचके)/.test(s))out.bhk=4;
+ const cr=s.match(/([\d.]+)\s*(crore|cr|करोड़|करोड)/);const lk=s.match(/([\d.]+)\s*(lakh|lac|लाख)/);
+ if(cr)out.budget=+cr[1]*100;else if(lk)out.budget=+lk[1];
+ if(/plot|प्लॉट|जमीन/.test(s))out.type='plot';
+ if(/shop|दुकान/.test(s))out.type='shop';
+ if(/office|ऑफिस/.test(s))out.type='office';
+ if(/ready|तैयार|जल्दी मिले/.test(s))out.ready=true;
+ return out;}
+function yogiReply(q){
+ const a=parseAsk(q);chatState={...chatState,...a};
+ if(!chatState.area&&!chatState.budget&&!chatState.bhk&&!chatState.type){botSay(t('chatAsk'));return;}
+ let res=ALL.filter(p=>{
+  if(chatState.area&&areaOf(p)!==chatState.area)return false;
+  if(chatState.bhk&&!bhks(p).includes(chatState.bhk))return false;
+  if(chatState.type&&p.property_type!==chatState.type)return false;
+  if(chatState.ready&&p.status!=='Ready to move')return false;
+  if(chatState.budget&&p.price_min_lakh!=null&&+p.price_min_lakh>chatState.budget)return false;
+  return true;});
+ res.sort((x,y)=>((y.poster_url?1:0)-(x.poster_url?1:0))||((x.price_min_lakh??1e9)-(y.price_min_lakh??1e9)));
+ const top=res.slice(0,3);
+ if(!top.length){botSay(t('chatNone'));chatState={};return;}
+ addMsg(esc(t('chatFound'))+top.map(p=>`<button class="rec" onclick="openDetail(${p.id})"><b>${esc(p.name)}</b><br>${esc(locShort(p).slice(0,44))} · ${esc(bhkShort(p))}<br><span>${esc(priceText(p))}</span></button>`).join(''),'bot');
+ setTimeout(()=>{botSay(t('chatLead'));
+  addMsg(`<form class="chat-form" onsubmit="chatLead(event)">
+   <input name="name" required placeholder="${t('fName')}" maxlength="80">
+   <input name="phone" required placeholder="${t('fPhone')}" inputmode="tel" maxlength="13">
+   <button class="cta-btn" type="submit">${t('chatLeadBtn')}</button></form>`,'bot');},500);}
+async function chatLead(e){e.preventDefault();const f=e.target;
+ const phone=f.phone.value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'').replace(/^0(?=\d{10}$)/,'');
+ if(f.name.value.trim().length<2||!/^[6-9]\d{9}$/.test(phone)){botSay(t('leadErr'));return;}
+ try{const areaName=chatState.area?AREAS.find(a=>a.id===chatState.area)[lang]:'';
+  const res=await postLead({p_name:f.name.value.trim(),p_phone:phone,
+   p_budget:chatState.budget?('₹'+chatState.budget+' lakh tak'):'',p_area:areaName,
+   p_bhk:chatState.bhk?chatState.bhk+' BHK':'',p_project_id:null,p_message:'',p_via:'yogi-chat'});
+  botSay(res.ok?(res.duplicate?t('leadDup'):t('chatThanks')):t('leadErr'));
+  if(res.ok)f.remove();
+ }catch(_){botSay(t('leadErr'));}}
+async function load(){
+ try{
+  const r=await fetch(SB_URL+'/rest/v1/public_website_projects?select=*&order=id.asc&limit=1000',
+   {headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  if(!r.ok)throw new Error(r.status);
+  ALL=await r.json();
+  $('stProjects').textContent=ALL.length+'+';
+ }catch(_){$('featGrid').innerHTML=`<div class="empty">${t('loadFail')}</div>`;}
+ renderStatic();}
+renderStatic();load();
+
+</script>
+</body>
+</html>
