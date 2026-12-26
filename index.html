@@ -206,27 +206,126 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  .tray{bottom:74px}
 }
 @media(max-width:560px){.hbar .cta-btn{display:none}.hbar img.logo{height:32px}.lead-card{padding:19px}}
+
+:root{--accent:#0a7372;--accent-soft:#e8f7f6;--hero-tint:rgba(10,115,114,.45)}
+body{transition:background .6s}
+.cta-btn{background:var(--accent);transition:background .6s}
+.cta-btn:hover{background:var(--navy)}
+.langbtn{border-color:var(--accent);color:var(--accent)}
+.chip:hover,.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sec-head h2{border-left:6px solid var(--accent);padding-left:14px;transition:border-color .6s}
+nav.navrow{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.navrow::-webkit-scrollbar{display:none}
+nav.navrow a{white-space:nowrap;font-weight:700;font-size:14px;color:var(--navy);padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+nav.navrow a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+nav.navrow a.hot{background:var(--navy);color:#ffd98a;border-color:var(--navy)}
+.hero{background:#082238}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s ease;transform:scale(1.04)}
+.slide-bg.on{opacity:1;animation:kenburns 7s ease forwards}
+@keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,34,56,.94) 0%,rgba(11,58,92,.82) 46%,var(--hero-tint) 100%);transition:background .8s}
+.hero-grid{z-index:2}
+.hero h1 .hl{color:#ffd98a}
+.slide-cta{margin-top:18px;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:12px 22px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.slide-dots{display:flex;gap:8px;margin-top:22px;align-items:center}
+.slide-dots button{width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;opacity:.75}
+.slide-dots button.on{background:#ffd98a;opacity:1;transform:scale(1.25)}
+.slide-arrow{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;margin-left:8px}
+.searchwrap{position:relative;flex:2 1 220px;display:flex}
+.searchwrap input{flex:1}
+.suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 22px 50px rgba(6,26,42,.3);overflow:hidden;display:none;z-index:30;text-align:left}
+.suggest.show{display:block}
+.suggest button{display:flex;width:100%;gap:10px;align-items:center;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;font-size:14.5px}
+.suggest button:hover{background:var(--accent-soft)}
+.suggest small{margin-left:auto;color:var(--mut);font-weight:700;white-space:nowrap}
+.suggest .tag{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin-top:34px}
+.trust .tb{background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;padding:18px;transition:border-color .6s}
+.trust b{font-size:26px;color:var(--navy);display:block}
+.trust span{color:var(--mut);font-size:14px;line-height:1.5;display:block;margin-top:4px}
+.rowscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(300px,86vw),340px);gap:18px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.rowscroll .pcard{scroll-snap-align:start}
+.darkband{background:linear-gradient(150deg,#17102b,#2b1547 55%,#4a2358);border-radius:26px;padding:34px 26px 18px;margin-top:52px;color:#fff}
+.darkband .sec-head h2{color:#fff;border-left-color:#c9a24b}
+.darkband .sec-head p{color:#e6dcf5}
+.darkband .chip{background:transparent;color:#ffd98a;border-color:#c9a24b}
+.calc-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.calc-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-weight:800;color:var(--navy)}
+.calc-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.calc-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 26px rgba(11,42,74,.07)}
+.calc-panel.on{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+.calc-panel label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin:14px 0 6px}
+.calc-panel input[type=range]{width:100%;accent-color:var(--accent);height:34px}
+.calc-panel input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
+.calc-out{background:var(--accent-soft);border-radius:16px;padding:20px;align-self:start;transition:background .6s}
+.calc-out .big{font-size:clamp(26px,3.4vw,38px);font-weight:800;color:var(--navy);line-height:1.15}
+.calc-out p{color:#3d5566;line-height:1.6;font-size:14.5px;margin-top:8px}
+.calc-out .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #c4d8d5;font-size:15px}
+.calc-out .row b{color:var(--navy)}
+.calc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.calc-btns .cta-btn{flex:1;min-width:200px;padding:14px}
+.calc-btns .ghost{border:1.5px solid var(--accent);color:var(--accent);background:#fff;border-radius:999px;padding:13px 20px;font-weight:800}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.guide .soon{display:inline-block;background:#fff3d6;color:#7a5b00;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.guide h3{color:var(--navy);margin-bottom:8px;font-size:19px}
+.guide p{color:var(--mut);line-height:1.6;font-size:14.5px}
+.guide button{margin-top:14px;border:1.5px solid var(--accent);color:var(--accent);background:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.faq p{color:#3d5566;line-height:1.65;margin-top:10px;font-size:15px}
+.active-note{display:none;background:#fff3d6;border:1px solid #f0dcae;color:#6b5518;border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:700;font-size:14.5px}
+.active-note.show{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.active-note button{border:0;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;color:#8c2430}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;margin-bottom:12px;font-size:16px}
+footer a{display:block;padding:4px 0;color:#bcd4e0}
+footer a:hover{color:#ffd98a}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:30px;padding-top:18px;font-size:13px}
+@media(max-width:900px){
+ .calc-panel.on{grid-template-columns:1fr}
+ .foot-grid{grid-template-columns:1fr 1fr}
+ .darkband{padding:26px 16px 10px;border-radius:20px}
+}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}.calc-panel{padding:18px}}
+section[id],.darkband,.guide{scroll-margin-top:145px}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+
 </style>
 </head>
 <body>
 <header><div class="wrap hbar">
  <a href="#top" aria-label="Prop Uptake"><img class="logo" src="logo.png" alt="Prop Uptake"></a>
- <nav class="main">
-  <a href="#areas" data-i="navArea">Where do you want a home?</a><a href="#budget" data-i="navBudget">What budget?</a>
-  <a href="#projects" data-i="navProjects">See all homes</a><a href="#developers" data-i="navDev">Favourite builder</a>
-  <a href="#budget" onclick="setBand('b4');return false" data-i="navLuxury">Luxury collection</a><a href="#why" data-i="navWhy">Why us?</a>
- </nav>
+
  <button class="langbtn" id="langBtn" onclick="toggleLang()">हिंदी</button>
  <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">My tailor-made shortlist</button>
-</div></header>
+</div>
+<div class="wrap"><nav class="navrow" aria-label="Sections">
+ <a class="hot" href="#private" data-i="navPrivate">Private Collection</a>
+ <a href="#newlaunches" data-i="navNew">New Launches</a>
+ <a href="#ready" data-i="navReady">Ready to Move</a>
+ <a href="#areas" data-i="navAreas">Areas</a>
+ <a href="#budget" data-i="navBudget2">By Budget</a>
+ <a href="#developers" data-i="navDev2">By Builder</a>
+ <a href="#calculators" data-i="navCalc">Calculators</a>
+ <a href="#projects" data-i="navProjects">See all homes</a>
+ <a href="#nri" data-i="navNri">NRI</a>
+ <a href="#areaguide" data-i="navGuide">Area Guide</a>
+ <a href="#infra" data-i="navInfra">Infrastructure</a>
+ <a href="#blogs" data-i="navBlogs">Blogs</a>
+ <a href="#why" data-i="navWhy">Why us?</a>
+</nav></div></header>
 
-<div class="hero" id="top"><div class="wrap hero-grid">
+<div class="hero" id="top">
+ <div id="slideBgs"></div><div class="hero-shade"></div>
+ <div class="wrap hero-grid">
  <div>
-  <div class="eyebrow" data-i="eyebrow">Mumbai · Thane · Navi Mumbai · Palava · Panvel</div>
+  <div class="eyebrow" id="slideEyebrow">Mumbai · Thane · Navi Mumbai · Palava · Panvel</div>
   <h1 id="heroH1"></h1>
-  <p class="sub" data-i="heroSub"></p>
+  <p class="sub" id="heroSub"></p>
+  <button class="slide-cta" id="slideCta" onclick="slideAction()"></button>
   <form class="searchbar" onsubmit="heroSearch(event)">
-   <input id="hsText" data-ph="searchPh" placeholder="">
+   <div class="searchwrap"><input id="hsText" data-ph="searchPh" placeholder="" autocomplete="off" oninput="suggestSearch(this.value)" onfocus="suggestSearch(this.value)"><div class="suggest" id="suggestBox"></div></div>
    <select id="hsArea"></select>
    <select id="hsBhk"><option value="">BHK</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
    <select id="hsBudget"></select>
@@ -238,6 +337,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
    <div><b id="stAreas">9</b><span data-i="stAreas">areas</span></div>
    <div><b>₹0</b><span data-i="stFree">shortlist is free</span></div>
   </div>
+  <div class="slide-dots" id="slideDots"></div>
  </div>
  <div class="lead-card" id="shortlist">
   <h2 data-i="formTitle">A shortlist picked only for you</h2>
@@ -255,9 +355,34 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 </div></div>
 
 <main class="wrap">
+ <div class="trust" id="trustStrip"></div>
+
+ <section class="blk" id="how">
+  <div class="sec-head"><div><h2 data-i="howTitle">How it works</h2><p data-i="howSub"></p></div></div>
+  <div class="steps" id="stepsGrid"></div>
+ </section>
+
  <section class="blk" id="areas">
   <div class="sec-head"><div><h2 data-i="areaTitle">Where do you want a home?</h2><p data-i="areaSub"></p></div></div>
   <div class="area-grid" id="areaGrid"></div>
+ </section>
+
+ <section class="darkband" id="private">
+  <div class="sec-head"><div><h2 data-i="privateTitle">Private Collection</h2><p data-i="privateSub"></p></div>
+  <button class="chip" onclick="setCollection('private')" data-i="seeAllPrivate">See the full collection →</button></div>
+  <div class="rowscroll" id="privateRow"><div class="loading">Loading…</div></div>
+ </section>
+
+ <section class="blk" id="newlaunches">
+  <div class="sec-head"><div><h2 data-i="newTitle">New Launches</h2><p data-i="newSub"></p></div>
+  <button class="chip" onclick="setCollection('new')" data-i="seeAllNew">See all new launches →</button></div>
+  <div class="rowscroll" id="newRow"><div class="loading">Loading…</div></div>
+ </section>
+
+ <section class="blk" id="ready">
+  <div class="sec-head"><div><h2 data-i="readyTitle">Ready to Move</h2><p data-i="readySub"></p></div>
+  <button class="chip" onclick="setCollection('ready')" data-i="seeAllReady">See all ready homes →</button></div>
+  <div class="rowscroll" id="readyRow"><div class="loading">Loading…</div></div>
  </section>
 
  <section class="blk" id="types">
@@ -270,6 +395,107 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
   <div class="band-grid" id="bandGrid"></div>
   <div style="height:22px"></div>
   <div class="chips" id="bhkChips"></div>
+ </section>
+
+
+ <section class="blk" id="calculators">
+  <div class="sec-head"><div><h2 data-i="calcTitle">Calculators</h2><p data-i="calcSub"></p></div></div>
+  <div class="calc-tabs" id="calcTabs">
+   <button class="on" onclick="showCalc('emi',this)" data-i="calcEmiTab">EMI — how much home can I buy?</button>
+   <button onclick="showCalc('allin',this)" data-i="calcAllinTab">All-in cost</button>
+   <button onclick="showCalc('area',this)" data-i="calcAreaTab">Carpet area</button>
+   <button onclick="showCalc('yield',this)" data-i="calcYieldTab">Rental yield</button>
+  </div>
+
+  <div class="calc-panel on" id="calc-emi">
+   <div>
+    <label><span data-i="emiMonthly">EMI I can pay every month</span>: <b id="emiMonthlyVal"></b></label>
+    <input type="range" id="emiMonthly" min="10000" max="300000" step="5000" value="50000" oninput="calcAll('emi')">
+    <label><span data-i="emiDown">Savings for down payment</span>: <b id="emiDownVal"></b></label>
+    <input type="range" id="emiDown" min="0" max="200" step="5" value="20" oninput="calcAll('emi')">
+    <label data-i="emiRate">Home loan interest rate (% per year)</label>
+    <input type="number" id="emiRate" value="8.5" step="0.1" min="1" max="20" oninput="calcAll('emi')">
+    <label data-i="emiYears">Loan period (years)</label>
+    <input type="number" id="emiYears" value="20" step="1" min="1" max="35" oninput="calcAll('emi')">
+   </div>
+   <div class="calc-out">
+    <div data-i="emiBudgetLabel" style="font-weight:800;color:var(--navy)">Home budget you can plan for</div>
+    <div class="big" id="emiBudgetOut">—</div>
+    <div class="row"><span data-i="emiLoanLabel">Loan you may get</span><b id="emiLoanOut">—</b></div>
+    <div class="row"><span data-i="emiDownLabel">Your down payment</span><b id="emiDownOut">—</b></div>
+    <p id="emiHomesNote"></p>
+    <div class="calc-btns">
+     <button class="cta-btn" onclick="viewBudgetHomes()" data-i="calcSeeHomes">See homes in this budget →</button>
+     <button class="ghost" onclick="shortlistForBudget()" data-i="calcShortlist">Send my shortlist</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="calc-panel" id="calc-allin">
+   <div>
+    <label data-i="allinPrice">Home price (₹ lakh)</label>
+    <input type="number" id="allinPrice" value="100" step="5" min="5" oninput="calcAll('allin')">
+    <label data-i="allinStamp">Stamp duty (% — as applicable in your area)</label>
+    <input type="number" id="allinStamp" value="6" step="0.5" min="0" max="12" oninput="calcAll('allin')">
+    <label data-i="allinReg">Registration charges (₹)</label>
+    <input type="number" id="allinReg" value="30000" step="5000" min="0" oninput="calcAll('allin')">
+    <label data-i="allinOther">Other charges — club, maintenance deposit etc. (₹ lakh)</label>
+    <input type="number" id="allinOther" value="2" step="0.5" min="0" oninput="calcAll('allin')">
+   </div>
+   <div class="calc-out">
+    <div data-i="allinTotalLabel" style="font-weight:800;color:var(--navy)">Total you should plan for</div>
+    <div class="big" id="allinTotalOut">—</div>
+    <div class="row"><span data-i="allinStampLabel">Stamp duty</span><b id="allinStampOut">—</b></div>
+    <div class="row"><span data-i="allinBookingLabel">Booking amount (about 5%)</span><b id="allinBookingOut">—</b></div>
+    <p data-i="allinNote"></p>
+    <div class="calc-btns">
+     <button class="cta-btn" onclick="viewPriceHomes()" data-i="calcSeeHomes2">See homes around this price →</button>
+     <button class="ghost" onclick="scrollToId('shortlist')" data-i="calcShortlist2">Send my shortlist</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="calc-panel" id="calc-area">
+   <div>
+    <label data-i="areaCarpet">Carpet area you will actually use (sq.ft.)</label>
+    <input type="range" id="areaCarpet" min="250" max="3000" step="25" value="700" oninput="calcAll('area')">
+    <label><span data-i="areaLoading">Extra loading builders add</span>: <b id="areaLoadingVal"></b></label>
+    <input type="range" id="areaLoading" min="10" max="60" step="5" value="30" oninput="calcAll('area')">
+    <p style="color:var(--mut);line-height:1.6;margin-top:14px" data-i="areaNote"></p>
+   </div>
+   <div class="calc-out">
+    <div data-i="areaBuiltLabel" style="font-weight:800;color:var(--navy)">Built-up area builder may quote</div>
+    <div class="big" id="areaBuiltOut">—</div>
+    <div class="row"><span data-i="areaCarpetLabel">Your carpet area</span><b id="areaCarpetOut">—</b></div>
+    <div class="row"><span data-i="areaEffLabel">Of every 100 sq.ft. quoted, you use</span><b id="areaEffOut">—</b></div>
+    <div class="calc-btns">
+     <button class="cta-btn" onclick="viewCarpetHomes()" data-i="calcSeeCarpet">See homes with this carpet →</button>
+     <button class="ghost" onclick="scrollToId('shortlist')" data-i="calcShortlist3">Send my shortlist</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="calc-panel" id="calc-yield">
+   <div>
+    <label data-i="yieldPrice">Home price (₹ lakh)</label>
+    <input type="number" id="yieldPrice" value="100" step="5" min="5" oninput="calcAll('yield')">
+    <label data-i="yieldRent">Expected monthly rent (₹)</label>
+    <input type="number" id="yieldRent" value="35000" step="1000" min="0" oninput="calcAll('yield')">
+    <label data-i="yieldMaint">Monthly maintenance &amp; other costs (₹)</label>
+    <input type="number" id="yieldMaint" value="5000" step="500" min="0" oninput="calcAll('yield')">
+   </div>
+   <div class="calc-out">
+    <div data-i="yieldNetLabel" style="font-weight:800;color:var(--navy)">Net rental yield per year</div>
+    <div class="big" id="yieldNetOut">—</div>
+    <div class="row"><span data-i="yieldGrossLabel">Gross yield (before costs)</span><b id="yieldGrossOut">—</b></div>
+    <div class="row"><span data-i="yieldAnnualLabel">Rent you keep in a year</span><b id="yieldAnnualOut">—</b></div>
+    <p data-i="yieldNote"></p>
+    <div class="calc-btns">
+     <button class="cta-btn" onclick="viewYieldHomes()" data-i="calcSeeHomes3">See homes around this price →</button>
+     <button class="ghost" onclick="scrollToId('shortlist')" data-i="calcShortlist4">Send my shortlist</button>
+    </div>
+   </div>
+  </div>
  </section>
 
  <section class="blk" id="featured">
@@ -287,9 +513,11 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
    <select id="fBhk" onchange="applyFilters()"><option value="">BHK</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
    <select id="fType" onchange="applyFilters()"></select>
    <select id="fDev" onchange="applyFilters()"></select>
+   <select id="fColl" onchange="applyFilters()"></select>
    <select id="fSort" onchange="applyFilters()"></select>
    <button class="clear" onclick="clearFilters()" data-i="clearBtn">Clear</button>
   </div>
+  <div class="active-note" id="activeNote"></div>
   <div class="res-count" id="resCount"></div>
   <div class="grid" id="projGrid"></div>
   <button class="cta-btn loadmore" id="loadMore" onclick="showMore()" data-i="moreBtn">Show more projects</button>
@@ -303,8 +531,21 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  <section class="blk" id="why">
   <div class="sec-head"><div><h2 data-i="whyTitle">Why Prop Uptake?</h2></div></div>
   <div class="why" id="whyGrid"></div>
-  <div style="height:26px"></div>
-  <div class="steps" id="stepsGrid"></div>
+ </section>
+
+ <section class="blk" id="guides">
+  <div class="sec-head"><div><h2 data-i="guidesTitle">Guides we are preparing for you</h2><p data-i="guidesSub"></p></div></div>
+  <div class="guide-grid" id="guideGrid"></div>
+ </section>
+
+ <section class="blk" id="faq">
+  <div class="sec-head"><div><h2 data-i="faqTitle">Questions every home buyer asks</h2></div></div>
+  <div class="faq" id="faqBox"></div>
+ </section>
+
+ <section class="blk" id="popular">
+  <div class="sec-head"><div><h2 data-i="popTitle">Popular searches</h2><p data-i="popSub"></p></div></div>
+  <div class="chips" id="popChips"></div>
  </section>
 
  <div class="bottom-cta">
@@ -324,9 +565,33 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 </main>
 
 <footer><div class="wrap">
- <img src="logo.png" alt="Prop Uptake">
- <p style="margin-top:14px" data-i="footText"></p>
- <p data-i="footNote"></p>
+ <div class="foot-grid">
+  <div>
+   <img src="logo.png" alt="Prop Uptake">
+   <p style="margin-top:14px" data-i="footText"></p>
+   <p data-i="footAsk"></p>
+  </div>
+  <div><h4 data-i="footCollections">Collections</h4>
+   <a href="#private" data-i="navPrivate">Private Collection</a>
+   <a href="#newlaunches" data-i="navNew">New Launches</a>
+   <a href="#ready" data-i="navReady">Ready to Move</a>
+   <a href="#projects" data-i="navProjects">See all homes</a>
+   <a href="#developers" data-i="navDev2">By Builder</a>
+  </div>
+  <div><h4 data-i="footAreas">Areas</h4><div id="footAreas"></div></div>
+  <div><h4 data-i="footHelp">Help &amp; tools</h4>
+   <a href="#calculators" data-i="navCalc">Calculators</a>
+   <a href="#how" data-i="howTitle">How it works</a>
+   <a href="#faq" data-i="faqTitle2">Common questions</a>
+   <a href="#guides" data-i="navGuide">Area Guide</a>
+   <a href="#shortlist" data-i="navCta">My tailor-made shortlist</a>
+   <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener" data-i="footRera">Verify on MahaRERA ↗</a>
+  </div>
+ </div>
+ <div class="foot-bottom">
+  <p data-i="footNote"></p>
+  <p data-i="footPhotoNote"></p>
+ </div>
 </div></footer>
 
 <div class="tray" id="tray"><span id="trayText"></span><button onclick="openCompare()" data-i="compareBtn">Compare</button><button class="x" onclick="clearCompare()">✕</button></div>
@@ -378,7 +643,7 @@ formTitle:'सिर्फ़ आपके लिए चुनी हुई shor
 formSub:'30 second लगेगा। आपके budget, पसंदीदा एरिया और पसंद के हिसाब से tailor-made विकल्प चुनकर call/WhatsApp पर भेजेंगे — सबके लिए एक जैसी list नहीं।',
 fName:'आपका नाम',fPhone:'Mobile number (WhatsApp वाला)',fBudget:'Budget',fArea:'पसंदीदा एरिया',
 formBtn:'मेरी tailor-made shortlist भेजो →',formFine:'आपका number सिर्फ़ shortlist भेजने के लिए है, spam नहीं। सही विकल्प चुनने के लिए आपने website पर जो घर/एरिया देखे, उनकी पसंद हमारी team को जाएगी।',
-areaTitle:'कहाँ घर चाहिए?',areaSub:'जिस जगह घर चाहिए, उस photo पर click कीजिए — वहाँ के सारे घर कीमत के साथ सामने आ जाएँगे।',
+areaTitle:'कहाँ घर चाहिए?',areaSub:'जिस जगह घर चाहिए, उस photo पर click कीजिए — वहाँ के सारे घर कीमत के साथ सामने आ जाएँगे। कीमतें indicative हैं।',
 typeTitle:'क्या चाहिए आपको?',typeSub:'Flat, plot, दुकान या office — photo पर click कीजिए, वही projects सामने आएँगे।',budgetTitle:'कितने budget में घर चाहिए?',budgetSub:'कीमतें indicative हैं, final कीमत हम call पर confirm करके बताएँगे।',
 featTitle:'आज के खास घर',featSub:'Photo और layout वाले, सबसे ज़्यादा पूछे जाने वाले projects।',seeAll:'सारे projects देखो →',
 projTitle:'आपके लिए सारे घर',projSub:'जगह, budget, कितने कमरे (BHK) या पसंदीदा builder — जैसे चाहो वैसे छाँटो। पसंद आए तो shortlist या site visit के लिए एक click।',
@@ -427,7 +692,7 @@ formTitle:'A shortlist picked only for you',formTitle2:'A shortlist picked only 
 formSub:'Takes 30 seconds. We hand-pick tailor-made options for your budget, preferred area and taste — not the same list for everyone.',
 fName:'Your name',fPhone:'Mobile number (WhatsApp)',fBudget:'Budget',fArea:'Preferred area',
 formBtn:'Send my tailor-made shortlist →',formFine:'Your number is only for your shortlist, no spam. To pick the right homes, what you viewed on this site goes to our team with your request.',
-areaTitle:'Where do you want a home?',areaSub:'Tap the place you like — every home there appears with prices.',
+areaTitle:'Where do you want a home?',areaSub:'Tap the place you like — every home there appears with prices. Prices are indicative.',
 typeTitle:'What are you looking for?',typeSub:'Flat, plot, shop or office — tap a photo and matching projects appear.',budgetTitle:'What budget works for you?',budgetSub:'Prices are indicative; we confirm the final price on call.',
 featTitle:'Homes we love today',featSub:'Most-asked projects, with photos and layouts.',seeAll:'See all projects →',
 projTitle:'All homes for you',projSub:'Filter by place, budget, rooms (BHK) or favourite builder. Like one? One click for shortlist or site visit.',
@@ -529,7 +794,7 @@ function renderStatic(){
  $('langBtn').textContent=lang==='hi'?'English':'हिंदी';
  document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(typeof v==='string')el.textContent=v;});
  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
- $('heroH1').innerHTML=t('heroH1');
+ updateSlideText();
  const areaOpts=`<option value="">${t('allArea')}</option>`+AREAS.map(a=>`<option value="${a.id}">${a[lang]}</option>`).join('');
  const areaFormOpts=`<option value="">${t('anyArea')}</option>`+AREAS.map(a=>`<option value="${a[lang]}">${a[lang]}</option>`).join('');
  const bandOpts=`<option value="">${t('allBudget')}</option>`+BANDS.map(b=>`<option value="${b.id}">${b[lang]}</option>`).join('');
@@ -539,12 +804,15 @@ function renderStatic(){
  document.querySelectorAll('.budgetSel').forEach(s=>s.innerHTML=`<option value="">${t('allBudget')}</option>`+BANDS.map(b=>`<option value="${b[lang]}">${b[lang]}</option>`).join(''));
  $('fType').innerHTML=`<option value="">${t('typeAll')}</option>`+['flat','plot','shop','office'].map(x=>`<option value="${x}">${t(x)}</option>`).join('');
  $('fSort').innerHTML=`<option value="rel">${t('sortRel')}</option><option value="low">${t('sortLow')}</option><option value="high">${t('sortHigh')}</option>`;
+ const cv=$('fColl').value;
+ $('fColl').innerHTML=`<option value="">${t('collAll')}</option><option value="private">${t('navPrivate')}</option><option value="new">${t('navNew')}</option><option value="ready">${t('navReady')}</option>`;
+ $('fColl').value=cv;
  $('quickRow').innerHTML=t('quick').map(q=>`<button onclick="quickAsk('${esc(q)}')">${esc(q)}</button>`).join('');
  $('whyGrid').innerHTML=t('why').map((w,i)=>`<div class="w"><img src="assets/why-${i+1}.webp" alt="" loading="lazy"><div class="ic">${w[0]}</div><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></div>`).join('');
- $('stepsGrid').innerHTML=t('steps').map(s=>`<div class="step"><b class="num">${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+ $('stepsGrid').innerHTML=t('steps5').map(s=>`<div class="step"><b class="num">${s[0]}</b><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
  $('bhkChips').innerHTML=[1,2,3,4,5].map(n=>`<button class="chip" onclick="setBhk(${n})">${n} BHK</button>`).join('')
   +`<button class="chip" onclick="setType('plot')">${t('plot')}</button><button class="chip" onclick="setType('shop')">${t('shop')}</button><button class="chip" onclick="setType('office')">${t('office')}</button>`;
- renderAreas();renderTypes();renderBands();renderDevs();applyFilters(true);renderFeatured();updateTray();}
+ renderAreas();renderTypes();renderBands();renderDevs();renderCollections();renderTrust();renderFaq();renderGuides();renderPopular();renderFootAreas();calcAll();applyFilters(true);renderFeatured();updateTray();}
 function renderAreas(){
  $('areaGrid').innerHTML=AREAS.map(a=>{const n=ALL.filter(p=>areaOf(p)===a.id).length;
   return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${n} ${t('projects')} →</span></button>`;}).join('');}
@@ -577,6 +845,7 @@ function applyFilters(keep){
   if(band&&!bandMatch(p,BANDS.find(b=>b.id===band)))return false;
   if(bhk&&!bhks(p).includes(+bhk))return false;
   if(type&&p.property_type!==type)return false;
+  if(multiType&&!multiType.includes(p.property_type))return false;
   if(dev&&devNorm(p.developer)!==dev)return false;
   if(q){const hay=(p.name+' '+p.developer+' '+p.city+' '+p.location+' '+p.zone).toLowerCase();
    if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;}
@@ -779,6 +1048,345 @@ async function load(){
   $('stProjects').textContent=ALL.length+'+';
  }catch(_){$('featGrid').innerHTML=`<div class="empty">${t('loadFail')}</div>`;}
  renderStatic();}
+/* ===== Phase 1 additions: slides, collections, calculators, guides, FAQ ===== */
+Object.assign(I.hi,{
+navPrivate:'Private Collection',navNew:'New Launches',navReady:'Ready to Move',navAreas:'एरिया',navBudget2:'Budget के हिसाब से',navDev2:'Builder के हिसाब से',navCalc:'Calculators',navNri:'NRI',navGuide:'Area Guide',navInfra:'Infrastructure',navBlogs:'Blogs',
+howTitle:'कैसे काम करता है',howSub:'कोई भाग-दौड़ नहीं, कोई ज़बरदस्ती नहीं — बस पाँच आसान कदम।',
+privateTitle:'Private Collection — बड़े और खास घर',privateSub:'Villa, duplex, penthouse और बड़े luxury घर — जिनके लिए घर सिर्फ़ घर नहीं, पहचान है। कीमतें indicative हैं, final कीमत confirm करके देंगे।',
+seeAllPrivate:'पूरा collection देखो →',
+newTitle:'New Launches — सबसे नए projects',newSub:'अभी-अभी शुरू हुए projects, जहाँ शुरुआती कीमत और पसंद की मंज़िल मिलने की गुंजाइश सबसे ज़्यादा होती है।',
+seeAllNew:'सारे new launches देखो →',
+readyTitle:'Ready to Move — तुरंत रहने लायक घर',readySub:'Possession मिल चुका है, चाबी लेकर सीधे रहना शुरू करो। किराया और EMI दोनों साथ देने की चिंता नहीं।',
+seeAllReady:'सारे ready घर देखो →',
+collAll:'सारे collections',fromPrice:'से शुरू',homesWord:'घर',
+calcTitle:'Calculators — पहले हिसाब, फिर घर',calcSub:'EMI, कुल खर्च, carpet area और किराए का return — slider घुमाओ, नतीजा सामने। फिर उसी budget के घर भी देखो।',
+calcEmiTab:'EMI — कितना घर ले सकता हूँ?',calcAllinTab:'कुल खर्च (all-in cost)',calcAreaTab:'Carpet area',calcYieldTab:'Rental yield',
+emiMonthly:'हर महीने कितनी EMI दे सकते हैं',emiDown:'Down payment के लिए बचत',emiRate:'Home loan का ब्याज (% सालाना)',emiYears:'Loan की अवधि (साल)',
+emiBudgetLabel:'आप इतने budget का घर plan कर सकते हैं',emiLoanLabel:'Loan मिल सकता है करीब',emiDownLabel:'आपका down payment',
+emiHomesNote:n=>'इस budget में हमारे पास '+n+' projects हैं। नीचे button दबाओ, वही घर सामने आएँगे।',
+calcSeeHomes:'इस budget के घर देखो →',calcShortlist:'मेरी shortlist भेजो',
+allinPrice:'घर की कीमत (₹ लाख)',allinStamp:'Stamp duty (% — आपके एरिया में जितनी लागू हो)',allinReg:'Registration charges (₹)',allinOther:'बाकी charges — club, maintenance deposit आदि (₹ लाख)',
+allinTotalLabel:'कुल इतना plan करके चलो',allinStampLabel:'Stamp duty',allinBookingLabel:'Booking amount (करीब 5%)',
+allinNote:'ये अंदाज़ा है — stamp duty और charges एरिया और project के हिसाब से बदलते हैं। Booking से पहले हम पूरा खर्च लिखकर confirm करके देंगे।',
+calcSeeHomes2:'इस कीमत के आस-पास के घर देखो →',calcShortlist2:'मेरी shortlist भेजो',
+areaCarpet:'Carpet area — जितनी जगह सच में इस्तेमाल होगी (sq.ft.)',areaLoading:'Builder ऊपर से जो extra loading जोड़ता है',
+areaNote:'Builder अक्सर built-up/super built-up area बताता है, जिसमें lobby, lift और common जगह भी जुड़ी होती है। असली इस्तेमाल की जगह carpet area है — तुलना हमेशा carpet से करो।',
+areaBuiltLabel:'Builder करीब इतना built-up area बता सकता है',areaCarpetLabel:'आपका carpet area',areaEffLabel:'हर 100 sq.ft. बताए गए में आपका इस्तेमाल',
+calcSeeCarpet:'इतने carpet वाले घर देखो →',calcShortlist3:'मेरी shortlist भेजो',
+yieldPrice:'घर की कीमत (₹ लाख)',yieldRent:'उम्मीद का महीने का किराया (₹)',yieldMaint:'महीने का maintenance व बाकी खर्च (₹)',
+yieldNetLabel:'साल का net rental yield',yieldGrossLabel:'Gross yield (खर्च से पहले)',yieldAnnualLabel:'साल भर में आपके पास बचेगा',
+yieldNote:'किराया एरिया और घर की हालत पर निर्भर करता है, ये गारंटी नहीं है। निवेश से पहले हम उस एरिया का असली किराया check करके बताएँगे।',
+calcSeeHomes3:'इस कीमत के आस-पास के घर देखो →',calcShortlist4:'मेरी shortlist भेजो',
+guidesTitle:'आपके लिए तैयार हो रही guides',guidesSub:'हम ये जानकारी सही और जाँचकर लिख रहे हैं, इसलिए थोड़ा समय लगेगा। तब तक योगी से पूछो — वो तुरंत जवाब देगी।',
+soonTag:'जल्द आ रहा है',askYogiBtn:'योगी से पूछो',
+faqTitle:'हर घर-खरीदार के सवाल',faqTitle2:'आम सवाल',
+popTitle:'लोग सबसे ज़्यादा ये खोजते हैं',popSub:'एक click में वही घर सामने — जैसा आप खोज रहे थे।',
+footCollections:'Collections',footAreas:'एरिया',footHelp:'मदद और tools',
+footAsk:'सवाल है? नीचे दाईं ओर योगी बैठी है — Hindi में बात करो, वो सही projects दिखाएगी।',
+footRera:'MahaRERA पर जाँचो ↗',
+footPhotoNote:'एरिया और प्रकार वाली photos माहौल दिखाने के लिए हैं; किसी project की असली photo जहाँ उपलब्ध है, वहाँ वही लगी है। Layout माँगने पर WhatsApp पर भेज देंगे।',
+trustProjects:'RERA projects हमारे पास',trustAreas:'एरिया में घर',trustRera:'projects का MahaRERA number दिखाया गया',trustLang:'Hindi और English दोनों में बात',trustFree:'shortlist बिल्कुल free, कोई ज़बरदस्ती नहीं',
+activeCap:v=>'Budget ₹'+v+' लाख तक के घर दिख रहे हैं',activeCarpet:v=>'Carpet '+v+' sq.ft. या ज़्यादा वाले घर दिख रहे हैं',clearThis:'ये हटाओ',
+sugProject:'Project',sugBuilder:'Builder',sugArea:'एरिया',
+slides:[
+ ['Mumbai · Thane · Navi Mumbai · Palava · Panvel','सही घर, <span class="hl">सही एरिया</span>, सही दाम —<br>बिना भाग-दौड़ के।','बताइए आपका budget और पसंदीदा एरिया — हम RERA वाले projects में से आपके लिए सबसे सही 3–5 विकल्पों की shortlist बनाकर भेजेंगे। बिल्कुल free, कोई ज़बरदस्ती नहीं।','मेरी tailor-made shortlist'],
+ ['Private Collection','बड़े घर, <span class="hl">खास पहचान</span>।','Villa, duplex, penthouse और बड़े luxury घर — {n} खास विकल्प हमारे Private Collection में हैं।','Private Collection देखो'],
+ ['Ready to Move','चाबी लो, <span class="hl">रहना शुरू करो</span>।','{n} घर तैयार हैं — possession का इंतज़ार नहीं, किराया और EMI साथ-साथ नहीं।','Ready घर देखो'],
+ ['Palava · डोंबिवली · कल्याण','अपना पहला घर, <span class="hl">अपने budget में</span>।','Palava और आस-पास {n} projects — बड़े township की सुविधाएँ, शहर से जुड़ा एरिया।','Palava के घर देखो'],
+ ['Budget के हिसाब से','पहले EMI का हिसाब, <span class="hl">फिर घर</span>।','Slider घुमाकर जानो कितना घर ले सकते हो, फिर उसी budget के असली projects देखो।','EMI calculator खोलो']],
+steps5:[
+ ['1','बताइए क्या चाहिए','Budget, एरिया और BHK — form भरो या योगी से बात करो, बस 30 second।'],
+ ['2','Shortlist पाइए','हम 3–5 सबसे सही projects कीमत, layout और सही-गलत बातों के साथ भेजेंगे।'],
+ ['3','Call पर समझिए','हर project की कीमत, carpet, possession और खर्च साफ़ शब्दों में — कोई छुपी बात नहीं।'],
+ ['4','Site visit','पसंद आए तो visit fix करेंगे, वहाँ साथ रहेंगे और हर सवाल का जवाब देंगे।'],
+ ['5','Booking तक साथ','Booking, agreement और possession तक एक ही team आपके साथ रहेगी।']],
+faq:[
+ ['क्या shortlist सच में free है?','हाँ, shortlist बनाना और भेजना बिल्कुल free है। Brokerage की बात अगर कहीं लागू होती है तो वो शुरू में ही साफ़ बता दी जाएगी, बाद में कोई surprise नहीं होगा।'],
+ ['कीमतें final हैं क्या?','Website पर कीमतें indicative हैं क्योंकि tower और configuration के हिसाब से कीमत बदलती है। Booking से पहले हम final कीमत, सारे charges और payment plan लिखकर confirm करके देंगे।'],
+ ['Projects RERA registered हैं क्या?','हम MahaRERA number जहाँ उपलब्ध है वहाँ दिखाते हैं, ताकि आप खुद MahaRERA website पर जाँच सकें। जो जानकारी पक्की नहीं है, वो हम पक्की कहकर नहीं बताते।'],
+ ['Site visit कैसे fix होगी?','Shortlist में से जो project पसंद आए, उसके लिए नाम और mobile number दे दो। हमारी team call करके आपके समय के हिसाब से visit fix कर देगी।'],
+ ['मेरा number किसी को दिया जाएगा क्या?','नहीं। आपका number सिर्फ़ आपकी shortlist और visit के लिए है। Spam call नहीं आएँगे और number किसी तीसरे को नहीं बेचा जाएगा।'],
+ ['Layout और floor plan मिलेगा क्या?','जहाँ layout उपलब्ध है वहाँ project खोलते ही दिखेगा। जहाँ नहीं है, वहाँ माँगने पर WhatsApp पर भेज देंगे — 1 BHK का layout 1 BHK का ही होगा, गलत layout कभी नहीं भेजेंगे।'],
+ ['मैं बाहर (विदेश) रहता हूँ, घर ले सकता हूँ क्या?','हाँ, NRI के लिए हम अलग guide तैयार कर रहे हैं। तब तक योगी से बात करो या shortlist मँगाओ — video call पर projects दिखाकर, नियम सही तरीके से समझाकर आगे बढ़ेंगे।'],
+ ['EMI और कुल खर्च का अंदाज़ा कैसे लगाऊँ?','ऊपर calculators हैं — EMI से जानो कितना घर ले सकते हो, all-in cost से stamp duty समेत कुल खर्च। फिर उसी budget के घर भी वहीं से देख सकते हो।'],
+ ['Plot, दुकान या office भी मिलता है क्या?','हाँ, flat के साथ plot, दुकान और office भी हैं। ऊपर "क्या चाहिए आपको?" में photo पर click करो, वही projects सामने आएँगे।']],
+guides:[
+ ['areaguide','Area Guide','कौन-सा एरिया आपके budget, office की दूरी और परिवार के हिसाब से सही है — station, metro, school और दाम के अंदाज़े के साथ। Palava, कल्याण, डोंबिवली और ठाणे से शुरुआत होगी।'],
+ ['infra','Infrastructure','किस एरिया में metro, सड़क या station कब खुला, क्या बन रहा है और क्या सिर्फ़ योजना है — तारीख़ के साथ, सरकारी जानकारी जाँचकर।'],
+ ['nri','NRI Corner','विदेश से घर खरीदने के नियम, payment, tax और कागज़ात — सरल भाषा में, सही जानकारी जाँचकर। तब तक video call पर project देखना हो तो योगी से बोलो।'],
+ ['blogs','Blogs','घर खरीदने की समझदारी — RERA कैसे जाँचें, carpet area का सच, stamp duty का हिसाब और एरिया की बातें। हर हफ़्ते नई जानकारी।']],
+popLabels:['ठाणे में 2 BHK','₹50 लाख के नीचे Palava में घर','नवी मुंबई में ready घर','पश्चिमी उपनगर में 3 BHK','कर्जत-लोनावला में plot','Private Collection के बड़े घर','New launches','₹1 करोड़ के नीचे के घर','दुकान और office','दक्षिण मुंबई के luxury घर']
+});
+Object.assign(I.en,{
+navPrivate:'Private Collection',navNew:'New Launches',navReady:'Ready to Move',navAreas:'Areas',navBudget2:'By Budget',navDev2:'By Builder',navCalc:'Calculators',navNri:'NRI',navGuide:'Area Guide',navInfra:'Infrastructure',navBlogs:'Blogs',
+howTitle:'How it works',howSub:'No running around, no pressure — just five easy steps.',
+privateTitle:'Private Collection — grand homes',privateSub:'Villas, duplexes, penthouses and large luxury homes — for those whose home is also their identity. Prices are indicative; we confirm the final price.',
+seeAllPrivate:'See the full collection →',
+newTitle:'New Launches — the newest projects',newSub:'Just-launched projects, where starting prices and choice of floor are at their best.',
+seeAllNew:'See all new launches →',
+readyTitle:'Ready to Move — homes you can live in now',readySub:'Possession is done — take the keys and move in. No paying rent and EMI together.',
+seeAllReady:'See all ready homes →',
+collAll:'All collections',fromPrice:' onwards',homesWord:'homes',
+calcTitle:'Calculators — first the maths, then the home',calcSub:'EMI, total cost, carpet area and rental return — move the slider, see the answer, then see homes in that budget.',
+calcEmiTab:'EMI — how much home can I buy?',calcAllinTab:'All-in cost',calcAreaTab:'Carpet area',calcYieldTab:'Rental yield',
+emiMonthly:'EMI I can pay every month',emiDown:'Savings for down payment',emiRate:'Home loan interest rate (% per year)',emiYears:'Loan period (years)',
+emiBudgetLabel:'Home budget you can plan for',emiLoanLabel:'Loan you may get, about',emiDownLabel:'Your down payment',
+emiHomesNote:n=>'We have '+n+' projects in this budget. Tap the button below and those homes appear.',
+calcSeeHomes:'See homes in this budget →',calcShortlist:'Send my shortlist',
+allinPrice:'Home price (₹ lakh)',allinStamp:'Stamp duty (% — as applicable in your area)',allinReg:'Registration charges (₹)',allinOther:'Other charges — club, maintenance deposit etc. (₹ lakh)',
+allinTotalLabel:'Total you should plan for',allinStampLabel:'Stamp duty',allinBookingLabel:'Booking amount (about 5%)',
+allinNote:'This is an estimate — stamp duty and charges vary by area and project. Before booking we confirm the full cost in writing.',
+calcSeeHomes2:'See homes around this price →',calcShortlist2:'Send my shortlist',
+areaCarpet:'Carpet area you will actually use (sq.ft.)',areaLoading:'Extra loading builders add',
+areaNote:'Builders often quote built-up/super built-up area, which includes lobby, lift and common areas. The space you actually use is carpet area — always compare carpet.',
+areaBuiltLabel:'Builder may quote built-up area of about',areaCarpetLabel:'Your carpet area',areaEffLabel:'Of every 100 sq.ft. quoted, you use',
+calcSeeCarpet:'See homes with this carpet →',calcShortlist3:'Send my shortlist',
+yieldPrice:'Home price (₹ lakh)',yieldRent:'Expected monthly rent (₹)',yieldMaint:'Monthly maintenance & other costs (₹)',
+yieldNetLabel:'Net rental yield per year',yieldGrossLabel:'Gross yield (before costs)',yieldAnnualLabel:'Rent you keep in a year',
+yieldNote:'Rent depends on area and the home condition; this is not a guarantee. Before investing, we will check the real rent in that area for you.',
+calcSeeHomes3:'See homes around this price →',calcShortlist4:'Send my shortlist',
+guidesTitle:'Guides we are preparing for you',guidesSub:'We are writing these carefully with checked information, so they need a little time. Till then, ask Yogi — she answers right away.',
+soonTag:'Coming soon',askYogiBtn:'Ask Yogi',
+faqTitle:'Questions every home buyer asks',faqTitle2:'Common questions',
+popTitle:'Popular searches',popSub:'One click and those homes appear — just as you searched.',
+footCollections:'Collections',footAreas:'Areas',footHelp:'Help & tools',
+footAsk:'Have a question? Yogi is at the bottom right — chat in Hindi or English, she will show the right projects.',
+footRera:'Verify on MahaRERA ↗',
+footPhotoNote:'Area and property-type photos show the mood of a place; where a project own photo is available, that is what you see. Ask us and we send layouts on WhatsApp.',
+trustProjects:'RERA projects with us',trustAreas:'areas covered',trustRera:'projects with MahaRERA number shown',trustLang:'talk in Hindi or English',trustFree:'shortlist is free, no pressure',
+activeCap:v=>'Showing homes up to ₹'+v+' lakh',activeCarpet:v=>'Showing homes with carpet '+v+' sq.ft. or more',clearThis:'Remove this',
+sugProject:'Project',sugBuilder:'Builder',sugArea:'Area',
+slides:[
+ ['Mumbai · Thane · Navi Mumbai · Palava · Panvel','The right home, <span class="hl">right area</span>, right price —<br>without the running around.','Tell us your budget and preferred area — we will send a shortlist of the 3–5 best RERA projects for you. Completely free, no pressure.','My tailor-made shortlist'],
+ ['Private Collection','Grand homes, <span class="hl">a class apart</span>.','Villas, duplexes, penthouses and large luxury homes — {n} special options in our Private Collection.','See the Private Collection'],
+ ['Ready to Move','Take the keys, <span class="hl">start living</span>.','{n} homes are ready — no waiting for possession, no rent and EMI together.','See ready homes'],
+ ['Palava · Dombivli · Kalyan','Your first home, <span class="hl">within your budget</span>.','{n} projects in and around Palava — township facilities, well connected to the city.','See Palava homes'],
+ ['By Budget','First the EMI maths, <span class="hl">then the home</span>.','Move the slider to know how much home you can buy, then see real projects in that budget.','Open the EMI calculator']],
+steps5:[
+ ['1','Tell us what you need','Budget, area and BHK — fill the form or chat with Yogi. Just 30 seconds.'],
+ ['2','Get your shortlist','We send 3–5 best projects with prices, layouts and honest pros and cons.'],
+ ['3','Understand on call','Price, carpet, possession and costs in clear words — nothing hidden.'],
+ ['4','Site visit','Like one? We fix the visit, stay with you there and answer every question.'],
+ ['5','Till booking','One team stays with you through booking, agreement and possession.']],
+faq:[
+ ['Is the shortlist really free?','Yes, making and sending your shortlist is completely free. If brokerage applies anywhere, it is told clearly at the start — no surprises later.'],
+ ['Are the prices final?','Prices on the website are indicative because they change by tower and configuration. Before booking we confirm the final price, all charges and payment plan in writing.'],
+ ['Are projects RERA registered?','We show the MahaRERA number where available so you can verify it yourself on the MahaRERA website. What is not confirmed, we never claim as confirmed.'],
+ ['How is a site visit fixed?','Pick a project from your shortlist and share your name and mobile number. Our team calls and fixes the visit at your time.'],
+ ['Will my number be shared with anyone?','No. Your number is only for your shortlist and visit. No spam calls, and it is never sold to anyone.'],
+ ['Will I get layouts and floor plans?','Where a layout is available it shows when you open the project. Where it is not, ask us and we send it on WhatsApp — a 1 BHK layout will be of a 1 BHK only, never a wrong one.'],
+ ['I live abroad — can I still buy?','Yes. We are preparing a separate NRI guide. Till then, chat with Yogi or ask for a shortlist — we show projects on video call and explain the rules correctly.'],
+ ['How do I estimate EMI and total cost?','Use the calculators above — EMI tells you how much home you can buy, all-in cost adds stamp duty and charges. Then see homes in that budget right there.'],
+ ['Do you also have plots, shops and offices?','Yes, along with flats we have plots, shops and offices. Tap a photo under "What are you looking for?" and matching projects appear.']],
+guides:[
+ ['areaguide','Area Guide','Which area fits your budget, office distance and family — station, metro, schools and price sense. Starting with Palava, Kalyan, Dombivli and Thane.'],
+ ['infra','Infrastructure','Which metro, road or station has opened, what is being built and what is only planned — with dates, checked from official information.'],
+ ['nri','NRI Corner','Rules, payment, tax and paperwork for buying from abroad — in simple words, with checked information. Till then, ask Yogi for a video-call project tour.'],
+ ['blogs','Blogs','Home-buying wisdom — how to check RERA, the truth about carpet area, stamp duty maths and area stories. New reading every week.']],
+popLabels:['2 BHK in Thane','Homes under ₹50 lakh in Palava','Ready homes in Navi Mumbai','3 BHK in Western Suburbs','Plots in Karjat-Lonavala','Private Collection grand homes','New launches','Homes under ₹1 crore','Shops and offices','Luxury homes in South Mumbai']
+});
+
+let budgetCap=null,carpetMin=null,multiType=null;
+function isPrivate(p){return (+p.price_min_lakh>=300)||/villa|duplex|penthouse/i.test((p.name||'')+' '+(p.configurations||'')+' '+(p.bhk||''));}
+function collList(c){if(c==='private')return ALL.filter(isPrivate);
+ if(c==='new')return ALL.filter(p=>p.status==='New launch');
+ if(c==='ready')return ALL.filter(p=>p.status==='Ready to move');return ALL;}
+function renderCollections(){
+ if(!ALL.length)return;
+ const priv=collList('private').sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((b.price_min_lakh||0)-(a.price_min_lakh||0))).slice(0,8);
+ const nw=collList('new').sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9))).slice(0,8);
+ const rd=collList('ready').sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9))).slice(0,8);
+ $('privateRow').innerHTML=priv.map(card).join('');
+ $('newRow').innerHTML=nw.map(card).join('');
+ $('readyRow').innerHTML=rd.map(card).join('');}
+function setCollection(c){hist('Collection: '+c);clearFilters();$('fColl').value=c;applyFilters();scrollToId('projects');
+ contextPop('coll-'+c,lang==='hi'?'ये collection देख रहे हैं? एरिया और budget बताइए, मैं इसमें से सबसे सही options दिखाती हूँ।':'Browsing this collection? Tell me the area and budget, I will show the best options from it.',lang==='hi'?['₹1 करोड़ के नीचे','Site visit fix करो','मेरी shortlist भेजो']:['Under ₹1 crore','Fix a site visit','Send my shortlist']);}
+function renderTrust(){
+ const rera=ALL.filter(p=>p.rera_number).length;
+ $('trustStrip').innerHTML=
+  `<div class="tb"><b>${ALL.length?ALL.length+'+':'—'}</b><span>${t('trustProjects')}</span></div>
+   <div class="tb"><b>9</b><span>${t('trustAreas')}</span></div>
+   <div class="tb"><b>${ALL.length?rera:'—'}</b><span>${t('trustRera')}</span></div>
+   <div class="tb"><b>${lang==='hi'?'हिंदी · English':'Hindi · English'}</b><span>${t('trustLang')}</span></div>
+   <div class="tb"><b>₹0</b><span>${t('trustFree')}</span></div>`;}
+function renderAreas(){
+ $('areaGrid').innerHTML=AREAS.map(a=>{const ps=ALL.filter(p=>areaOf(p)===a.id);
+  const prices=ps.map(p=>+p.price_min_lakh).filter(x=>x>0);
+  const from=prices.length?fmtLakh(Math.min(...prices))+t('fromPrice'):'';
+  return `<button class="area-card" style="background:${a.g}" onclick="setArea('${a.id}')"><img src="assets/area-${a.id}.webp" alt="${a[lang]}" loading="lazy"><h3>${a[lang]}</h3><span>${ps.length} ${t('projects')}${from?' · '+from:''} →</span></button>`;}).join('');}
+function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev','fColl'].forEach(id=>$(id).value='');budgetCap=null;carpetMin=null;multiType=null;applyFilters();}
+function applyFilters(keep){
+ const q=($('fText').value||'').toLowerCase().trim(),area=$('fArea').value,band=$('fBudget').value,
+ bhk=$('fBhk').value,type=$('fType').value,dev=$('fDev').value,sort=$('fSort').value,coll=$('fColl').value;
+ FILTERED=ALL.filter(p=>{
+  if(coll&&!collList(coll).includes(p))return false;
+  if(budgetCap!=null&&!(p.price_min_lakh!=null&&+p.price_min_lakh<=budgetCap))return false;
+  if(carpetMin!=null){const nums=(cleanTxt(p.carpet_sqft).match(/\d[\d,]*/g)||[]).map(x=>+x.replace(/,/g,'')).filter(x=>x>50);
+   if(!nums.length||Math.max(...nums)<carpetMin)return false;}
+  if(area&&areaOf(p)!==area)return false;
+  if(band&&!bandMatch(p,BANDS.find(b=>b.id===band)))return false;
+  if(bhk&&!bhks(p).includes(+bhk))return false;
+  if(type&&p.property_type!==type)return false;
+  if(dev&&devNorm(p.developer)!==dev)return false;
+  if(q){const hay=(p.name+' '+p.developer+' '+p.city+' '+p.location+' '+p.zone).toLowerCase();
+   if(!q.split(/\s+/).every(w=>hay.includes(w)))return false;}
+  return true;});
+ if(sort==='low')FILTERED.sort((a,b)=>(a.price_min_lakh??1e9)-(b.price_min_lakh??1e9));
+ else if(sort==='high')FILTERED.sort((a,b)=>(b.price_min_lakh??0)-(a.price_min_lakh??0));
+ else FILTERED.sort((a,b)=>((b.poster_url?1:0)-(a.poster_url?1:0))||((a.price_min_lakh??1e9)-(b.price_min_lakh??1e9)));
+ if(!keep)shown=24;
+ const note=$('activeNote');
+ if(budgetCap!=null||carpetMin!=null){note.className='active-note show';
+  note.innerHTML='<span>'+esc(budgetCap!=null?t('activeCap')(Math.round(budgetCap)):t('activeCarpet')(carpetMin))+'</span><button onclick="clearFilters()">'+t('clearThis')+' ✕</button>';}
+ else{note.className='active-note';note.innerHTML='';}
+ $('resCount').textContent=ALL.length?t('results')(FILTERED.length):'';
+ $('projGrid').innerHTML=FILTERED.length?FILTERED.slice(0,shown).map(card).join(''):`<div class="empty">${t('noRes')}</div>`;
+ $('loadMore').style.display=FILTERED.length>shown?'block':'none';}
+/* Hero slides: slide badle to page ka accent rang bhi naram tareeke se badalta hai */
+const SLIDES=[
+ {img:'assets/hero.webp',accent:'#0a7372',tint:'rgba(10,115,114,.45)',act:'shortlist'},
+ {img:'assets/area-south.webp',accent:'#8e2a4a',tint:'rgba(142,42,74,.45)',act:'private'},
+ {img:'assets/area-thane.webp',accent:'#1d7a4f',tint:'rgba(29,122,79,.45)',act:'ready'},
+ {img:'assets/area-palava.webp',accent:'#3155a4',tint:'rgba(49,85,164,.45)',act:'palava'},
+ {img:'assets/area-western.webp',accent:'#6d3b8a',tint:'rgba(109,59,138,.45)',act:'calc'}];
+let slideIdx=0,slideTimer=null;
+function slideCount(i){if(!ALL.length)return'';
+ if(i===1)return collList('private').length;
+ if(i===2)return collList('ready').length;
+ if(i===3)return ALL.filter(p=>areaOf(p)==='palava').length;return'';}
+function updateSlideText(){
+ const tx=t('slides')[slideIdx];if(!tx)return;
+ $('slideEyebrow').textContent=tx[0];
+ $('heroH1').innerHTML=tx[1];
+ $('heroSub').textContent=tx[2].replace('{n}',slideCount(slideIdx));
+ $('slideCta').textContent=tx[3]+' →';
+ document.querySelectorAll('#slideDots button.dot').forEach((d,i)=>d.classList.toggle('on',i===slideIdx));}
+function goSlide(i){
+ slideIdx=(i+SLIDES.length)%SLIDES.length;
+ const sl=SLIDES[slideIdx];
+ document.documentElement.style.setProperty('--accent',sl.accent);
+ document.documentElement.style.setProperty('--hero-tint',sl.tint);
+ document.querySelectorAll('.slide-bg').forEach((d,j)=>d.classList.toggle('on',j===slideIdx));
+ updateSlideText();}
+function slideAction(){const a=SLIDES[slideIdx].act;hist('Slide: '+a);
+ if(a==='shortlist')scrollToId('shortlist');
+ else if(a==='private')scrollToId('private');
+ else if(a==='ready')scrollToId('ready');
+ else if(a==='palava')setArea('palava');
+ else if(a==='calc')scrollToId('calculators');}
+function startSlides(){
+ $('slideBgs').innerHTML=SLIDES.map(sl=>`<div class="slide-bg" style="background-image:url('${sl.img}')"></div>`).join('');
+ $('slideDots').innerHTML=SLIDES.map((_,i)=>`<button class="dot" aria-label="Slide ${i+1}" onclick="goSlide(${i});resetSlideTimer()"></button>`).join('')
+  +`<button class="slide-arrow" aria-label="Previous" onclick="goSlide(slideIdx-1);resetSlideTimer()">‹</button><button class="slide-arrow" aria-label="Next" onclick="goSlide(slideIdx+1);resetSlideTimer()">›</button>`;
+ goSlide(0);resetSlideTimer();
+ const hero=document.querySelector('.hero');
+ hero.addEventListener('mouseenter',()=>clearInterval(slideTimer));
+ hero.addEventListener('mouseleave',resetSlideTimer);}
+function resetSlideTimer(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(slideIdx+1),6000);}
+/* Search sujhav */
+let SUGG=[];
+function suggestSearch(v){
+ const box=$('suggestBox');const q=(v||'').toLowerCase().trim();
+ if(q.length<2||!ALL.length){box.className='suggest';box.innerHTML='';return;}
+ SUGG=[];
+ AREAS.forEach(a=>{if(a.en.toLowerCase().includes(q)||a.hi.includes(v.trim()))SUGG.push({kind:'area',label:a[lang],id:a.id});});
+ const devs={};ALL.forEach(p=>{const d=devNorm(p.developer);if(d)devs[d]=(devs[d]||0)+1;});
+ Object.keys(devs).filter(d=>d.toLowerCase().includes(q)).slice(0,3).forEach(d=>SUGG.push({kind:'dev',label:d,n:devs[d]}));
+ ALL.filter(p=>(p.name+' '+p.location+' '+p.city).toLowerCase().includes(q)).slice(0,6)
+  .forEach(p=>SUGG.push({kind:'proj',label:p.name,id:p.id,sub:locShort(p).slice(0,34)+' · '+priceText(p)}));
+ SUGG=SUGG.slice(0,9);
+ if(!SUGG.length){box.className='suggest';box.innerHTML='';return;}
+ box.innerHTML=SUGG.map((x,i)=>`<button type="button" onclick="pickSuggest(${i})"><span class="tag">${x.kind==='proj'?t('sugProject'):x.kind==='dev'?t('sugBuilder'):t('sugArea')}</span><span>${esc(x.label)}</span><small>${esc(x.sub||(x.n?x.n+' '+t('projects'):''))}</small></button>`).join('');
+ box.className='suggest show';}
+function pickSuggest(i){const x=SUGG[i];if(!x)return;
+ $('suggestBox').className='suggest';hist('Search sujhav: '+x.label);
+ if(x.kind==='proj')openDetail(x.id);
+ else if(x.kind==='dev')setDev(x.label);
+ else setArea(x.id);}
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('suggestBox').className='suggest';});
+/* Calculators: sirf number aur nateeja */
+const calcHistDone={};
+function fmtRs(v){return '₹'+Math.round(v).toLocaleString('en-IN');}
+function showCalc(name,btn){
+ document.querySelectorAll('.calc-panel').forEach(x=>x.classList.remove('on'));
+ $('calc-'+name).classList.add('on');
+ document.querySelectorAll('#calcTabs button').forEach(x=>x.classList.remove('on'));
+ btn.classList.add('on');hist('Calculator khola: '+name);
+ contextPop('calc-'+name,lang==='hi'?'Calculator से budget समझ आया? मैं उसी budget के सबसे सही projects दिखाऊँ?':'Got your budget from the calculator? Shall I show the best projects in it?',lang==='hi'?['हाँ, projects दिखाओ','मेरी shortlist भेजो']:['Yes, show projects','Send my shortlist']);}
+function calcAll(which){
+ if(which&&!calcHistDone[which]){calcHistDone[which]=1;hist('Calculator use kiya: '+which);}
+ const emi=+$('emiMonthly').value,down=+$('emiDown').value,rate=+$('emiRate').value||8.5,years=+$('emiYears').value||20;
+ const r=rate/1200,n=years*12;
+ const loan=r>0?emi*(1-Math.pow(1+r,-n))/r:emi*n;
+ const budget=loan/100000+down;
+ $('emiMonthlyVal').textContent=fmtRs(emi);
+ $('emiDownVal').textContent=fmtLakh(down);
+ $('emiBudgetOut').textContent=fmtLakh(Math.round(budget));
+ $('emiLoanOut').textContent=fmtLakh(Math.round(loan/100000));
+ $('emiDownOut').textContent=fmtLakh(down);
+ const homes=ALL.filter(p=>p.price_min_lakh!=null&&+p.price_min_lakh<=budget).length;
+ $('emiHomesNote').textContent=ALL.length?t('emiHomesNote')(homes):'';
+ const price=+$('allinPrice').value||0,stamp=+$('allinStamp').value||0,reg=+$('allinReg').value||0,other=+$('allinOther').value||0;
+ const stampAmt=price*stamp/100,total=price+stampAmt+reg/100000+other;
+ $('allinTotalOut').textContent=fmtLakh(Math.round(total*10)/10);
+ $('allinStampOut').textContent=fmtLakh(Math.round(stampAmt*10)/10);
+ $('allinBookingOut').textContent=fmtLakh(Math.round(price*0.05*10)/10);
+ const carpet=+$('areaCarpet').value,loading=+$('areaLoading').value;
+ $('areaLoadingVal').textContent=loading+'%';
+ $('areaBuiltOut').textContent=Math.round(carpet*(1+loading/100)).toLocaleString('en-IN')+' sq.ft.';
+ $('areaCarpetOut').textContent=carpet.toLocaleString('en-IN')+' sq.ft.';
+ $('areaEffOut').textContent=Math.round(100/(1+loading/100))+' sq.ft.';
+ const yp=+$('yieldPrice').value||0,rent=+$('yieldRent').value||0,maint=+$('yieldMaint').value||0;
+ const gross=yp>0?rent*12/(yp*100000)*100:0,net=yp>0?(rent-maint)*12/(yp*100000)*100:0;
+ $('yieldNetOut').textContent=net.toFixed(2)+'%';
+ $('yieldGrossOut').textContent=gross.toFixed(2)+'%';
+ $('yieldAnnualOut').textContent=fmtRs((rent-maint)*12);
+ return {budget,price,carpet,yp};}
+function viewBudgetHomes(){const c=calcAll();hist('Calculator budget ke ghar: '+Math.round(c.budget)+' lakh');
+ clearFilters();budgetCap=c.budget;applyFilters();scrollToId('projects');}
+function viewPriceHomes(){const c=calcAll();hist('All-in price ke ghar: '+c.price+' lakh');
+ clearFilters();budgetCap=c.price;applyFilters();scrollToId('projects');}
+function viewYieldHomes(){const c=calcAll();hist('Yield price ke ghar: '+c.yp+' lakh');
+ clearFilters();budgetCap=c.yp;applyFilters();scrollToId('projects');}
+function viewCarpetHomes(){const c=calcAll();hist('Carpet ke ghar: '+c.carpet+' sqft');
+ clearFilters();carpetMin=c.carpet;applyFilters();scrollToId('projects');}
+function shortlistForBudget(){const c=calcAll();scrollToId('shortlist');
+ const band=c.budget<50?'b1':c.budget<80?'b2':c.budget<=100?'b3':'b4';
+ const label=(BANDS.find(b=>b.id===band)||{})[lang];
+ document.querySelectorAll('.budgetSel').forEach(sel=>{sel.value=label;});}
+/* Guides, FAQ, popular, footer */
+function renderGuides(){
+ $('guideGrid').innerHTML=t('guides').map(g=>`<div class="guide" id="${g[0]}"><span class="soon">${t('soonTag')}</span><h3>${esc(g[1])}</h3><p>${esc(g[2])}</p><button onclick="guideAsk('${g[0]}','${esc(g[1])}')">${t('askYogiBtn')}</button></div>`).join('');}
+function guideAsk(id,label){hist('Guide: '+label);toggleChat(true);addMsg(esc(label),'me');
+ botSay(lang==='hi'?'ये guide हम सही जानकारी जाँचकर तैयार कर रहे हैं, जल्द आएगी। तब तक बताइए — किस एरिया में, कितने BHK का घर चाहिए और budget कितना है? मैं सही projects दिखाती हूँ।':'We are preparing this guide with checked information; it is coming soon. Till then, tell me — which area, how many BHK, and what budget? I will show the right projects.');}
+function renderFaq(){
+ $('faqBox').innerHTML=t('faq').map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');}
+function renderPopular(){
+ $('popChips').innerHTML=t('popLabels').map((x,i)=>`<button class="chip" onclick="popSearch(${i})">${esc(x)}</button>`).join('');}
+function popSearch(i){hist('Popular search: '+t('popLabels')[i]);clearFilters();
+ if(i===0){$('fArea').value='thane';$('fBhk').value='2';}
+ else if(i===1){$('fArea').value='palava';$('fBudget').value='b1';}
+ else if(i===2){$('fArea').value='navi';$('fColl').value='ready';}
+ else if(i===3){$('fArea').value='western';$('fBhk').value='3';}
+ else if(i===4){$('fArea').value='karjat';$('fType').value='plot';}
+ else if(i===5){$('fColl').value='private';}
+ else if(i===6){$('fColl').value='new';}
+ else if(i===7){budgetCap=100;}
+ else if(i===8){multiType=['shop','office'];}
+ else if(i===9){$('fArea').value='south';$('fColl').value='private';}
+ applyFilters();scrollToId('projects');}
+function renderFootAreas(){
+ $('footAreas').innerHTML=AREAS.map(a=>`<a href="#projects" onclick="setArea('${a.id}');return false">${a[lang]}</a>`).join('');}
+/* Section dekhne par Yogi ka context popup */
+if('IntersectionObserver' in window){
+ const seenSec={};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting||seenSec[e.target.id])return;seenSec[e.target.id]=1;
+  if(e.target.id==='private')contextPop('sec-private',lang==='hi'?'Private Collection के बड़े घर देख रहे हैं? मैं सबसे खास विकल्प दिखाऊँ या site visit fix करूँ?':'Looking at Private Collection grand homes? Shall I show the finest options or fix a site visit?',lang==='hi'?['खास विकल्प दिखाओ','Site visit fix करो']:['Show finest options','Fix a site visit']);
+  if(e.target.id==='calculators')contextPop('sec-calc',lang==='hi'?'EMI या कुल खर्च का हिसाब चाहिए? Calculator के बाद मैं उसी budget के घर भी दिखाती हूँ।':'Want EMI or total-cost maths? After the calculator I can show homes in that budget too.',lang==='hi'?['ठाणे में 2 BHK','₹1 करोड़ के नीचे']:['2 BHK in Thane','Under ₹1 crore']);
+ });},{threshold:.25});
+ ['private','calculators'].forEach(id=>{const el=$(id);if(el)io.observe(el);});}
+startSlides();
+
 renderStatic();load();
 
 </script>
