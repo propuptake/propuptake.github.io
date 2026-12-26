@@ -1195,7 +1195,7 @@ function parseAsk(q){const s=q.toLowerCase();const out={};
  return out;}
 function yogiReply(q){
  if(/lucento|लुसेंटो|लुसेन्टो/i.test(q)){const p=lucentoP();popProject=p?p.id:null;
-  botSay(lang==='hi'?'Lucento, Palava — Lodha का नया launch है। Deck वाले 2–3 BHK, carpet 750–1,028 sq.ft., indicative ₹1.05–1.35 करोड़, 75% खुली जगह और grand clubhouse। School 1 minute, metro और Jupiter Hospital 2 minute। MahaRERA PR1330002602977, RERA completion Dec 2032 — possession हम confirm करके बताएँगे।':'Lucento, Palava is Lodha\'s new launch — 2–3 BHK deck residences, carpet 750–1,028 sq.ft., indicative ₹1.05–1.35 crore, 75% open spaces and a grand clubhouse. School 1 min, metro and Jupiter Hospital 2 min. MahaRERA PR1330002602977, RERA completion Dec 2032 — we will confirm possession for you.');
+  botSay(lang==='hi'?'Lucento, Palava — Lodha का नया launch है। Deck वाले 2–3 BHK, carpet 750–1,028 sq.ft., indicative ₹85 lakh–₹1.25 करोड़, 75% खुली जगह और grand clubhouse। School 1 minute, metro और Jupiter Hospital 2 minute। MahaRERA PR1330002602977, RERA completion Dec 2032 — possession हम confirm करके बताएँगे।':'Lucento, Palava is Lodha\'s new launch — 2–3 BHK deck residences, carpet 750–1,028 sq.ft., indicative ₹85 lakh–₹1.25 crore, 75% open spaces and a grand clubhouse. School 1 min, metro and Jupiter Hospital 2 min. MahaRERA PR1330002602977, RERA completion Dec 2032 — we will confirm possession for you.');
   if(p)addMsg(`<button class="rec" onclick="openDetail(${p.id})"><b>${esc(p.name)}</b><br>${esc(locShort(p).slice(0,44))} · ${esc(bhkShort(p))}<br><span>${esc(priceText(p))}</span></button>`,'bot');
   setTimeout(()=>leadFormInChat(),500);return;}
  const a=parseAsk(q);chatState={...chatState,...a};
@@ -1267,7 +1267,7 @@ trustProjects:'RERA projects हमारे पास',trustAreas:'एरिय
 activeCap:v=>'Budget ₹'+v+' लाख तक के घर दिख रहे हैं',activeCarpet:v=>'Carpet '+v+' sq.ft. या ज़्यादा वाले घर दिख रहे हैं',clearThis:'ये हटाओ',
 sugProject:'Project',sugBuilder:'Builder',sugArea:'एरिया',
 slides:[
- ['New Launch · Palava','Lodha <span class="hl">Lucento, Palava</span> — नया launch।','Deck वाले 2–3 BHK, 75% खुली जगह, grand clubhouse। Indicative ₹1.05 करोड़ से। MahaRERA PR1330002602977।','Lucento देखो'],
+ ['New Launch · Palava','Lodha <span class="hl">Lucento, Palava</span> — नया launch।','Deck वाले 2–3 BHK, 75% खुली जगह, grand clubhouse। Indicative ₹85 lakh से ₹1.25 करोड़। MahaRERA PR1330002602977।','Lucento देखो'],
  ['Mumbai · Thane · Navi Mumbai · Palava · Panvel','सही घर, <span class="hl">सही एरिया</span>, सही दाम —<br>बिना भाग-दौड़ के।','बताइए आपका budget और पसंदीदा एरिया — हम call करके आपके लिए सबसे सही 3–5 घर बताएँगे। बिल्कुल free, कोई ज़बरदस्ती नहीं।','📞 मुझे call करो'],
  ['Private Collection','बड़े घर, <span class="hl">खास पहचान</span>।','Villa, duplex, penthouse और बड़े luxury घर — {n} खास विकल्प हमारे Private Collection में हैं।','Private Collection देखो'],
  ['Ready to Move','चाबी लो, <span class="hl">रहना शुरू करो</span>।','{n} घर तैयार हैं — possession का इंतज़ार नहीं, किराया और EMI साथ-साथ नहीं।','Ready घर देखो'],
@@ -1326,7 +1326,7 @@ trustProjects:'RERA projects with us',trustAreas:'areas covered',trustRera:'proj
 activeCap:v=>'Showing homes up to ₹'+v+' lakh',activeCarpet:v=>'Showing homes with carpet '+v+' sq.ft. or more',clearThis:'Remove this',
 sugProject:'Project',sugBuilder:'Builder',sugArea:'Area',
 slides:[
- ['New Launch · Palava','Lodha <span class="hl">Lucento, Palava</span> — just launched.','2–3 BHK deck residences, 75% open spaces, grand clubhouse. Indicative from ₹1.05 crore. MahaRERA PR1330002602977.','See Lucento'],
+ ['New Launch · Palava','Lodha <span class="hl">Lucento, Palava</span> — just launched.','2–3 BHK deck residences, 75% open spaces, grand clubhouse. Indicative ₹85 lakh to ₹1.25 crore. MahaRERA PR1330002602977.','See Lucento'],
  ['Mumbai · Thane · Navi Mumbai · Palava · Panvel','The right home, <span class="hl">right area</span>, right price —<br>without the running around.','Tell us your budget and preferred area — we will call you and tell you the 3–5 best homes for you. Completely free, no pressure.','📞 Call me back'],
  ['Private Collection','Grand homes, <span class="hl">a class apart</span>.','Villas, duplexes, penthouses and large luxury homes — {n} special options in our Private Collection.','See the Private Collection'],
  ['Ready to Move','Take the keys, <span class="hl">start living</span>.','{n} homes are ready — no waiting for possession, no rent and EMI together.','See ready homes'],
