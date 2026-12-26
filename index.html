@@ -54,14 +54,14 @@ section.blk{padding:52px 0 8px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(24px,3.4vw,34px);color:var(--navy)}
 .sec-head p{color:var(--mut);margin-top:6px;max-width:620px;line-height:1.55}
-.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
 .area-card{border-radius:18px;padding:22px;color:#fff;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;border:0;text-align:left;width:100%}
 .area-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.35),transparent 45%)}
 .area-card h3{font-size:21px;position:relative}
 .area-card span{opacity:.92;font-size:14px;position:relative;margin-top:4px}
 .area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .area-card{transition:.18s}
-.band-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.band-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
 .band{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;text-align:left;width:100%}
 .band:hover{border-color:var(--teal);box-shadow:var(--shadow)}
 .band b{font-size:21px;color:var(--navy);display:block}
@@ -75,7 +75,7 @@ section.blk{padding:52px 0 8px}
 .filters input,.filters select{border:1.5px solid var(--line);border-radius:10px;padding:11px;font-size:15px;background:#fff;flex:1 1 150px;min-width:0}
 .filters .clear{background:#fff;border:1.5px solid var(--rose);color:var(--rose);border-radius:10px;padding:11px 16px;font-weight:700}
 .res-count{margin:18px 2px 12px;color:var(--mut);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
 .pcard{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.18s}
 .pcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
 .pimg{height:178px;position:relative;background:linear-gradient(135deg,#0b3a5c,#0e9594)}
@@ -173,6 +173,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  .yogi-fab{bottom:14px;right:12px;padding:13px 17px}
  .tray{bottom:74px}
 }
+@media(max-width:560px){.hbar .cta-btn{display:none}.hbar img.logo{height:32px}.lead-card{padding:19px}}
 </style>
 </head>
 <body>
