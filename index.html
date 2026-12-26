@@ -1273,7 +1273,7 @@ async function load(){
   const r=await fetch(SB_URL+'/rest/v1/public_website_projects?select=*&order=id.asc&limit=1000',
    {headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   if(!r.ok)throw new Error(r.status);
-  ALL=(await r.json()).filter(p=>p.id!==5); /* CASA Phase 2 generic entry, MahaRERA number nahi — public website par nahi dikhana */
+  ALL=(await r.json()).filter(p=>p.id!==5&&p.id!==374&&p.id!==138); /* CASA Phase 2 generic; Paradise Mall delivered/fresh inventory confirm nahi; Paradise The Oasis Paradise Group official project nahi — public website par nahi dikhana, CRM me note ke saath hai */
   $('stProjects').textContent=ALL.length+'+';
  }catch(_){$('featGrid').innerHTML=`<div class="empty">${t('loadFail')}</div>`;}
  renderStatic();}
