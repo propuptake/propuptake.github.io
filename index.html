@@ -360,7 +360,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 .yogi-fab{font-size:18px;padding:8px 22px 8px 8px}
 .yogi-fab small{font-size:12.5px}
 /* Private Collection luxury */
-.darkband{position:relative;background:linear-gradient(150deg,#0d0a1f,#1d1038 45%,#3a1c4d 78%,#14102b);border:1.5px solid rgba(201,162,75,.55);box-shadow:0 26px 60px rgba(13,10,31,.45);padding:42px 30px 24px;overflow:hidden}
+.darkband{position:relative;background:linear-gradient(100deg,rgba(13,10,31,.90) 0%,rgba(29,16,56,.82) 42%,rgba(58,28,77,.62) 72%,rgba(20,16,43,.78) 100%),url('assets/private-skyline.webp') 68% center/cover no-repeat;border:1.5px solid rgba(201,162,75,.55);box-shadow:0 26px 60px rgba(13,10,31,.45);padding:42px 30px 24px;overflow:hidden}
 .darkband:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,#c9a24b 25%,#ffe9b0 50%,#c9a24b 75%,transparent)}
 .darkband:after{content:"";position:absolute;inset:auto -120px -180px auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.28),transparent 65%);pointer-events:none}
 .darkband .sec-head{position:relative;z-index:1}
@@ -372,7 +372,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 .darkband .pprice{font-size:27px;color:#8a6d1f}
 .darkband .pname{font-size:19px}
 .darkband .pfoot .cta-btn{background:linear-gradient(120deg,#8a6d1f,#c9a24b);color:#fff;font-size:15.5px;padding:13px 8px}
-@media(max-width:640px){.darkband{padding:32px 16px 14px}.darkband .pimg{height:200px}}
+@media(max-width:640px){.darkband{padding:32px 16px 14px;background:linear-gradient(100deg,rgba(13,10,31,.92) 0%,rgba(29,16,56,.86) 55%,rgba(58,28,77,.72) 100%),url('assets/private-skyline-sm.webp') 68% center/cover no-repeat}.darkband .pimg{height:200px}}
 </style>
 </head>
 <body>
@@ -1134,7 +1134,7 @@ popTitle:'लोग सबसे ज़्यादा ये खोजते �
 footCollections:'Collections',footAreas:'एरिया',footHelp:'मदद और tools',
 footAsk:'सवाल है? नीचे दाईं ओर योगी बैठी है — Hindi में बात करो, वो सही projects दिखाएगी।',
 footRera:'MahaRERA पर जाँचो ↗',
-footPhotoNote:'एरिया और प्रकार वाली photos माहौल दिखाने के लिए हैं; किसी project की असली photo जहाँ उपलब्ध है, वहाँ वही लगी है। Layout माँगने पर WhatsApp पर भेज देंगे।',
+footPhotoNote:'एरिया, प्रकार और Private Collection वाली photos माहौल दिखाने के लिए हैं, किसी खास project की photo नहीं हैं; कुछ photos हमारी team की दी हुई हैं। किसी project की असली photo जहाँ उपलब्ध है, वहाँ वही लगी है। Layout माँगने पर WhatsApp पर भेज देंगे।',
 footLogoNote:'सारे developer के नाम और logo उनके मालिकों के हैं; यहाँ सिर्फ़ उनके projects की पहचान के लिए दिखाए गए हैं।',
 cbTitle:'समझ नहीं आ रहा? बस हमसे बात कर लो।',cbSub:'नाम और mobile number दे दो — हम call करके आपके budget और एरिया के हिसाब से सबसे सही घर बताएँगे। कोई ज़बरदस्ती नहीं।',
 trustProjects:'RERA projects हमारे पास',trustAreas:'एरिया में घर',trustRera:'projects का MahaRERA number दिखाया गया',trustLang:'Hindi और English दोनों में बात',trustFree:'मदद बिल्कुल free, कोई ज़बरदस्ती नहीं',
@@ -1193,7 +1193,7 @@ popTitle:'Popular searches',popSub:'One click and those homes appear — just as
 footCollections:'Collections',footAreas:'Areas',footHelp:'Help & tools',
 footAsk:'Have a question? Yogi is at the bottom right — chat in Hindi or English, she will show the right projects.',
 footRera:'Verify on MahaRERA ↗',
-footPhotoNote:'Area and property-type photos show the mood of a place; where a project own photo is available, that is what you see. Ask us and we send layouts on WhatsApp.',
+footPhotoNote:'Area, property-type and Private Collection photos show the mood of a place, not a specific project; some photos are shared by our team. Where a project own photo is available, that is what you see. Ask us and we send layouts on WhatsApp.',
 footLogoNote:'All developer names and logos belong to their respective owners and are shown here only to identify their projects.',
 cbTitle:'Confused? Just talk to us.',cbSub:'Give your name and mobile number — we will call and tell you the best homes for your budget and area. No pressure.',
 trustProjects:'RERA projects with us',trustAreas:'areas covered',trustRera:'projects with MahaRERA number shown',trustLang:'talk in Hindi or English',trustFree:'help is free, no pressure',
@@ -1321,7 +1321,7 @@ function applyFilters(keep){
 const SLIDES=[
  {img:'https://www.lodhagroup.com/sites/default/files/2026-12/Lucento_palava_banner_mobileUSP1_390X347.webp',accent:'#c9a24b',tint:'rgba(201,162,75,.45)',act:'lucento'},
  {img:'assets/hero.webp',accent:'#0a7372',tint:'rgba(10,115,114,.45)',act:'callback'},
- {img:'assets/area-south.webp',accent:'#8e2a4a',tint:'rgba(142,42,74,.45)',act:'private'},
+ {img:'assets/private-skyline.webp',accent:'#8e2a4a',tint:'rgba(142,42,74,.45)',act:'private'},
  {img:'assets/area-thane.webp',accent:'#1d7a4f',tint:'rgba(29,122,79,.45)',act:'ready'},
  {img:'assets/area-palava.webp',accent:'#3155a4',tint:'rgba(49,85,164,.45)',act:'palava'},
  {img:'assets/area-western.webp',accent:'#6d3b8a',tint:'rgba(109,59,138,.45)',act:'calc'}];
