@@ -316,7 +316,10 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 .devname.caps{text-transform:uppercase;letter-spacing:.14em}
 .devrule{width:44px;height:3px;border-radius:99px;background:var(--gold)}
 .devpill small{background:#e8f7f6;color:var(--teal-d);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
-@media(max-width:640px){.devpill{width:212px;height:108px;padding:12px 14px}.devname.s{font-size:30px}.devname.m{font-size:25px}.devname.l{font-size:20px}.devname.xl{font-size:17px}}
+.devlogo{max-width:230px;max-height:66px;width:auto;height:auto;object-fit:contain}
+.devpill.dark{background:#0b2a4a}
+.devpill.dark small{background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:640px){.devpill{width:212px;height:108px;padding:12px 14px}.devname.s{font-size:30px}.devname.m{font-size:25px}.devname.l{font-size:20px}.devname.xl{font-size:17px}.devlogo{max-width:182px;max-height:56px}}
 @media(prefers-reduced-motion:reduce){.devtrack{animation:none;flex-wrap:wrap;width:auto}}
 .steps{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
 
@@ -627,6 +630,7 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
  <div class="foot-bottom">
   <p data-i="footNote"></p>
   <p data-i="footPhotoNote"></p>
+  <p data-i="footLogoNote">All developer names and logos belong to their respective owners and are shown here only to identify their projects.</p>
  </div>
 </div></footer>
 
@@ -867,10 +871,13 @@ function renderDevs(){
  const top=sorted.slice(0,18);
  $('devChips').innerHTML=top.map(([d,n])=>`<button class="chip" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)">${esc(d)} <small>${n}</small></button>`).join('');
  const devColors=['#0b2a4a','#8a6d2f','#0a7372','#6d2a4a','#3155a4','#1d7a4f','#8c4a12','#5b2a86'];
+ const DEVLOGOS={'Lodha':'lodha','Godrej Properties':'godrej','Rustomjee':'rustomjee','Kalpataru':'kalpataru','Oberoi':'oberoi','Sunteck':'sunteck','Dosti':'dosti','L&T':'lnt','The Wadhwa':'wadhwa','Runwal':'runwal','Shapoorji Pallonji Real Estate':'shapoorji','Paradise':'paradise','Chandak':'chandak','Raymond':'raymond','Hiranandani Communities':'hiranandani','House of Hiranandani':'hiranandani','Adani':'adani','Marathon':'marathon','Regency':'regency','Arkade Developers':'arkade','Arkade':'arkade','K Raheja Corp':'kraheja','Ashar':'ashar','Arihant Superstructures':'arihant','Birla Estates':'birla','Mahindra Lifespaces':'mahindra','Prestige':'prestige','Piramal':'piramal','Sugee':'sugee','The House of Abhinandan Lodha':'hoabl','Puravankara':'puravankara','Puranik Builders':'puranik'};
  const pill=([d,n],dup)=>{const h=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);
   const sz=d.length<=9?'s':d.length<=16?'m':d.length<=24?'l':'xl';
   const style=(h%3===0?'serif ':'')+(d.length<=12?'caps':'');
-  return `<button class="devpill" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)"${dup?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(d)} — ${n} ${t('projects')}"><span class="devname ${sz} ${style}" style="color:${devColors[h%devColors.length]}">${esc(d)}</span><span class="devrule"></span><small>${n} ${t('projects')}</small></button>`;};
+  const logo=DEVLOGOS[d];
+  const inner=logo?`<img class="devlogo" src="assets/logos/${logo}.webp" alt="${esc(d)}" loading="lazy">`:`<span class="devname ${sz} ${style}" style="color:${devColors[h%devColors.length]}">${esc(d)}</span><span class="devrule"></span>`;
+  return `<button class="devpill${d==='Paradise'?' dark':''}" data-dev="${esc(d)}" onclick="setDev(this.dataset.dev)"${dup?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(d)} — ${n} ${t('projects')}">${inner}<small>${n} ${t('projects')}</small></button>`;};
  $('devTrack').innerHTML=sorted.length?sorted.map(x=>pill(x)).join('')+sorted.map(x=>pill(x,true)).join(''):'';
  $('devTrack').style.animationDuration=Math.max(60,sorted.length*3.2)+'s';
  const v=$('fDev').value;
@@ -1134,6 +1141,7 @@ footCollections:'Collections',footAreas:'एरिया',footHelp:'मदद �
 footAsk:'सवाल है? नीचे दाईं ओर योगी बैठी है — Hindi में बात करो, वो सही projects दिखाएगी।',
 footRera:'MahaRERA पर जाँचो ↗',
 footPhotoNote:'एरिया और प्रकार वाली photos माहौल दिखाने के लिए हैं; किसी project की असली photo जहाँ उपलब्ध है, वहाँ वही लगी है। Layout माँगने पर WhatsApp पर भेज देंगे।',
+footLogoNote:'सारे developer के नाम और logo उनके मालिकों के हैं; यहाँ सिर्फ़ उनके projects की पहचान के लिए दिखाए गए हैं।',
 trustProjects:'RERA projects हमारे पास',trustAreas:'एरिया में घर',trustRera:'projects का MahaRERA number दिखाया गया',trustLang:'Hindi और English दोनों में बात',trustFree:'shortlist बिल्कुल free, कोई ज़बरदस्ती नहीं',
 activeCap:v=>'Budget ₹'+v+' लाख तक के घर दिख रहे हैं',activeCarpet:v=>'Carpet '+v+' sq.ft. या ज़्यादा वाले घर दिख रहे हैं',clearThis:'ये हटाओ',
 sugProject:'Project',sugBuilder:'Builder',sugArea:'एरिया',
@@ -1204,6 +1212,7 @@ footCollections:'Collections',footAreas:'Areas',footHelp:'Help & tools',
 footAsk:'Have a question? Yogi is at the bottom right — chat in Hindi or English, she will show the right projects.',
 footRera:'Verify on MahaRERA ↗',
 footPhotoNote:'Area and property-type photos show the mood of a place; where a project own photo is available, that is what you see. Ask us and we send layouts on WhatsApp.',
+footLogoNote:'All developer names and logos belong to their respective owners and are shown here only to identify their projects.',
 trustProjects:'RERA projects with us',trustAreas:'areas covered',trustRera:'projects with MahaRERA number shown',trustLang:'talk in Hindi or English',trustFree:'shortlist is free, no pressure',
 activeCap:v=>'Showing homes up to ₹'+v+' lakh',activeCarpet:v=>'Showing homes with carpet '+v+' sq.ft. or more',clearThis:'Remove this',
 sugProject:'Project',sugBuilder:'Builder',sugArea:'Area',
