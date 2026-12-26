@@ -158,7 +158,21 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 .tray.show{display:flex}
 .tray button{background:var(--teal);border:0;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700}
 .tray .x{background:transparent;padding:6px;font-size:17px}
-.yogi-fab{position:fixed;right:16px;bottom:16px;z-index:90;background:linear-gradient(135deg,#0e9594,#0b3a5c);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:15.5px;box-shadow:0 14px 32px rgba(10,115,114,.45)}
+.yogi-fab{position:fixed;right:16px;bottom:16px;z-index:90;background:#fff;color:var(--navy);border:2px solid var(--teal);border-radius:999px;padding:7px 18px 7px 7px;font-weight:800;font-size:15.5px;box-shadow:0 14px 32px rgba(10,115,114,.45);display:flex;align-items:center;gap:10px;text-align:left}
+.yogi-fab img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #bfe8e4}
+.yogi-fab small{display:block;font-size:11.5px;color:var(--teal-d);font-weight:700}
+.yogi-fab .dot{position:absolute;left:44px;bottom:10px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.yogi-pop{position:fixed;right:16px;bottom:92px;z-index:91;width:min(330px,calc(100vw - 32px));background:#fff;border:2px solid #bfe8e4;border-radius:20px;box-shadow:0 22px 50px rgba(6,26,42,.3);padding:16px;display:none}
+.yogi-pop.show{display:block;animation:popin .35s ease}
+@keyframes popin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.yogi-pop .ph{display:flex;gap:11px;align-items:center}
+.yogi-pop img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.yogi-pop b{color:var(--navy)} .yogi-pop p{font-size:14.5px;line-height:1.55;color:#3d5566;margin-top:10px}
+.yogi-pop .opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.yogi-pop .opts button{border:1.5px solid var(--teal);color:var(--teal-d);background:#e8f7f6;border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px}
+.yogi-pop .x{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:17px;color:var(--mut);width:34px;height:34px}
+.chat-head img.av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.7)}
 .chat{position:fixed;right:14px;bottom:78px;z-index:95;width:min(390px,94vw);height:min(560px,78vh);background:#fff;border-radius:22px;box-shadow:0 26px 60px rgba(6,26,42,.35);display:none;flex-direction:column;overflow:hidden;border:2px solid #bfe8e4}
 .chat.open{display:flex}
 .chat-head{background:linear-gradient(135deg,#0b3a5c,#0e9594);color:#fff;padding:15px 18px;display:flex;align-items:center;gap:11px}
@@ -188,7 +202,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  .hero-grid{grid-template-columns:1fr;padding:36px 0 44px}
  .bottom-cta{grid-template-columns:1fr;padding:28px 20px}
  .hbar img.logo{height:36px}
- .yogi-fab{bottom:14px;right:12px;padding:13px 17px}
+ .yogi-fab{bottom:14px;right:12px}.yogi-pop{right:12px;bottom:88px}
  .tray{bottom:74px}
 }
 @media(max-width:560px){.hbar .cta-btn{display:none}.hbar img.logo{height:32px}.lead-card{padding:19px}}
@@ -316,10 +330,18 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 </div></footer>
 
 <div class="tray" id="tray"><span id="trayText"></span><button onclick="openCompare()" data-i="compareBtn">Compare करो</button><button class="x" onclick="clearCompare()">✕</button></div>
-<button class="yogi-fab" onclick="toggleChat(true)" data-i="yogiFab">योगी से पूछो</button>
+<div class="yogi-pop" id="yogiPop" role="dialog" aria-label="Yogi">
+ <button class="x" onclick="dismissPop()" aria-label="Close">✕</button>
+ <div class="ph"><img src="assets/yogi.webp" alt="Yogi"><div><b data-i="yogiName">योगी</b><div style="font-size:12.5px;color:var(--teal-d);font-weight:700" data-i="yogiSub">आपकी property assistant · online</div></div></div>
+ <p id="yogiPopText"></p><div class="opts" id="yogiPopOpts"></div>
+</div>
+<button class="yogi-fab" onclick="toggleChat(true)" aria-label="Chat with Yogi, your property assistant">
+ <img src="assets/yogi.webp" alt="Yogi"><span class="dot"></span>
+ <span><span data-i="yogiFab">योगी से पूछो</span><small data-i="yogiFabSub">Property assistant · Hindi में बात करो</small></span>
+</button>
 
 <div class="chat" id="chat">
- <div class="chat-head"><div class="av">यो</div><div><b data-i="yogiName">योगी</b><span data-i="yogiSub">आपकी property साथी · अभी online</span></div>
+ <div class="chat-head"><img class="av" src="assets/yogi.webp" alt="Yogi"><div><b data-i="yogiName">योगी</b><span data-i="yogiSub">आपकी property साथी · अभी online</span></div>
  <button onclick="toggleChat(false)">✕</button></div>
  <div class="chat-body" id="chatBody"></div>
  <div class="chat-quick" id="chatQuick"></div>
@@ -366,7 +388,7 @@ whyTitle:'Prop Uptake से क्यों लें?',
 bottomTitle:'घर ढूँढने में हफ़्ते मत लगाइए।',bottomSub:'आज ही अपनी free shortlist मँगाइए — सही एरिया, सही budget, सही घर। हमारी team site visit तक साथ रहेगी।',
 footText:'Prop Uptake — Mumbai, Thane, Navi Mumbai और आस-पास के एरिया में घर, plot, दुकान और office के लिए आपकी साथी।',
 footNote:'कीमतें indicative हैं और समय के साथ बदल सकती हैं; booking से पहले final कीमत, carpet area और possession हम confirm करके देंगे। हर project का MahaRERA number जहाँ उपलब्ध है, वहाँ दिखाया गया है — आप खुद भी जाँच सकते हैं।',
-compareBtn:'Compare करो',yogiFab:'योगी से पूछो',yogiName:'योगी',yogiSub:'आपकी property साथी · अभी online',
+compareBtn:'Compare करो',yogiFab:'योगी से पूछो',yogiFabSub:'Property assistant · Hindi में बात करो',yogiName:'योगी',yogiSub:'आपकी property assistant · online है',popHi:'नमस्ते! मैं योगी हूँ, आपकी property assistant। Budget और एरिया बताइए, मैं सही projects दिखाती हूँ।',popOpt1:'ठाणे में 2 BHK',popOpt2:'₹1 करोड़ के नीचे',popOpt3:'Shortlist भेजो',
 chatPh:'लिखो… जैसे: ठाणे में 2 BHK, 1 करोड़ तक',
 allArea:'सारे एरिया',allBudget:'कोई भी budget',anyArea:'कोई भी एरिया',projects:'projects',from:'से शुरू',
 indicative:'indicative कीमत',carpet:'Carpet',poss:'Possession',bhkL:'BHK',
@@ -415,7 +437,7 @@ whyTitle:'Why Prop Uptake?',
 bottomTitle:'Do not spend weeks house-hunting.',bottomSub:'Ask for your free shortlist today — right area, right budget, right home. Our team stays with you till the site visit.',
 footText:'Prop Uptake — your partner for homes, plots, shops and offices across Mumbai, Thane, Navi Mumbai and nearby areas.',
 footNote:'Prices are indicative and can change; before booking we confirm the final price, carpet area and possession in writing. MahaRERA numbers are shown where available so you can verify yourself.',
-compareBtn:'Compare',yogiFab:'Ask Yogi',yogiName:'Yogi',yogiSub:'Your property companion · online now',
+compareBtn:'Compare',yogiFab:'Ask Yogi',yogiFabSub:'Property assistant · chat in Hindi',yogiName:'Yogi',yogiSub:'Your property assistant · online',popHi:'Namaste! I am Yogi, your property assistant. Tell me your budget and area, I will show the right projects.',popOpt1:'2 BHK in Thane',popOpt2:'Under ₹1 crore',popOpt3:'Send my shortlist',
 chatPh:'Type… e.g. 2 BHK in Thane under 1 crore',
 allArea:'All areas',allBudget:'Any budget',anyArea:'Any area',projects:'projects',from:' onwards',
 indicative:'indicative price',carpet:'Carpet',poss:'Possession',bhkL:'BHK',
@@ -569,10 +591,10 @@ function applyFilters(keep){
 function showMore(){shown+=24;applyFilters(true);}
 function clearFilters(){['fText','fArea','fBudget','fBhk','fType','fDev'].forEach(id=>$(id).value='');applyFilters();}
 function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function setArea(id){clearFilters();$('fArea').value=id;applyFilters();scrollToId('projects');}
+function setArea(id){clearFilters();$('fArea').value=id;applyFilters();scrollToId('projects');const a=AREAS.find(x=>x.id===id);contextPop('area-'+id,lang==='hi'?a.hi+' के projects देख रहे हैं? मैं वहाँ के 3 सबसे सही options आपके budget में दिखाऊँ?':'Looking at '+a.en+' projects? Shall I show the 3 best options in your budget?',lang==='hi'?[a.hi+' में 2 BHK','₹1 करोड़ के नीचे','Site visit fix करो']:[ '2 BHK in '+a.en,'Under ₹1 crore','Fix a site visit']);}
 function setBand(id){clearFilters();$('fBudget').value=id;applyFilters();scrollToId('projects');}
-function setBhk(n){clearFilters();$('fBhk').value=n;applyFilters();scrollToId('projects');}
-function setType(x){clearFilters();$('fType').value=x;applyFilters();scrollToId('projects');}
+function setBhk(n){clearFilters();$('fBhk').value=n;applyFilters();scrollToId('projects');contextPop('bhk-'+n,lang==='hi'?n+' BHK देख रहे हैं? एरिया और budget बताइए, मैं सबसे सही '+n+' BHK options दिखाती हूँ।':'Looking for '+n+' BHK? Tell me the area and budget, I will show the best '+n+' BHK options.',lang==='hi'?['ठाणे में '+n+' BHK','₹1 करोड़ के नीचे','Shortlist भेजो']:[''+n+' BHK in Thane','Under ₹1 crore','Send my shortlist']);}
+function setType(x){clearFilters();$('fType').value=x;applyFilters();scrollToId('projects');contextPop('type-'+x,lang==='hi'?t(x)+' पसंद आया? इसी budget में और '+t(x)+' दिखाऊँ, या site visit fix करूँ?':'Liked a '+t(x)+'? Shall I show more in this budget, or fix a site visit?',lang==='hi'?['और दिखाओ','Site visit fix करो','Shortlist भेजो']:['Show more','Fix a site visit','Send my shortlist']);}
 function setDev(d){clearFilters();$('fDev').value=d;applyFilters();scrollToId('projects');}
 function heroSearch(e){e.preventDefault();clearFilters();
  $('fText').value=$('hsText').value;$('fArea').value=$('hsArea').value;
@@ -583,6 +605,7 @@ function openModal(html){$('modalBox').innerHTML=`<button class="mclose" onclick
  $('modalBg').classList.add('open');document.body.style.overflow='hidden';}
 function closeModal(){$('modalBg').classList.remove('open');document.body.style.overflow='';}
 function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;
+ contextPop('proj-'+p.id,lang==='hi'?p.name+' के बारे में क्या जानना है — कीमत, layout, या site visit?':'What would you like to know about '+p.name+' — price, layout, or a site visit?',lang==='hi'?['कीमत बताओ','Layout भेजो','Site visit fix करो']:['Tell me the price','Send the layout','Fix a site visit'],p.id);
  const cfg=cleanTxt(p.configurations).split('\n').filter(l=>!/sold out/i.test(l)).join('\n');
  const layouts=(p.layouts||[]).map(l=>`<figure><img src="${esc(l.image_url)}" alt="${esc(l.label||l.bhk)}" loading="lazy"><figcaption>${esc(l.label||l.bhk)}${l.carpet?' · '+esc(l.carpet):''}</figcaption></figure>`).join('');
  openModal(`<div class="mbody">
@@ -660,10 +683,24 @@ function openCompare(){const ps=compareIds.map(id=>ALL.find(p=>p.id===id)).filte
  <tr><th></th>${ps.map(p=>`<td><button class="cta-btn" onclick="openLead(${p.id})">${t('ctaShort')}</button></td>`).join('')}</tr>
  </table></div><div class="note">${t('confirmNote')}</div></div>`);}
 /* Yogi chatbot */
-let chatState={},chatStarted=false;
-function toggleChat(open){$('chat').classList.toggle('open',open);
+let chatState={},chatStarted=false,popTimer=null,popProject=null;
+function toggleChat(open){$('chat').classList.toggle('open',open);if(open)$('yogiPop').classList.remove('show');
  if(open&&!chatStarted){chatStarted=true;botSay(t('chatHi'));renderQuick();}}
-function renderQuick(){$('chatQuick').innerHTML=t('quick').map(q=>`<button onclick="quickAsk('${esc(q)}')">${esc(q)}</button>`).join('');}
+function showPop(text,opts,projectId){if(sessionStorage.getItem('pu_yogi_dismissed')||$('chat').classList.contains('open'))return;
+ popProject=projectId||null;$('yogiPopText').textContent=text;
+ $('yogiPopOpts').innerHTML=opts.map(o=>`<button onclick="popAsk(this.textContent)">${esc(o)}</button>`).join('');
+ $('yogiPop').classList.add('show');clearTimeout(popTimer);popTimer=setTimeout(()=>$('yogiPop').classList.remove('show'),16000);}
+function dismissPop(){$('yogiPop').classList.remove('show');sessionStorage.setItem('pu_yogi_dismissed','1');}
+function contextPop(key,text,opts,projectId){if(sessionStorage.getItem('pu_ctx_'+key))return;sessionStorage.setItem('pu_ctx_'+key,'1');
+ setTimeout(()=>showPop(text,opts,projectId),4000);}
+function popAsk(q){$('yogiPop').classList.remove('show');toggleChat(true);
+ if(/site visit|shortlist|layout|कीमत|price/i.test(q)){addMsg(esc(q),'me');leadFormInChat();return;}
+ quickAsk(q);}
+function leadFormInChat(){botSay(t('chatLead'));
+ addMsg(`<form class="chat-form" onsubmit="chatLead(event)"><input name="name" required placeholder="${t('fName')}" maxlength="80"><input name="phone" required placeholder="${t('fPhone')}" inputmode="tel" maxlength="13"><button class="cta-btn" type="submit">${t('chatLeadBtn')}</button></form>`,'bot');}
+setTimeout(()=>showPop(t('popHi'),[t('popOpt1'),t('popOpt2'),t('popOpt3')]),10000);
+function renderQuick(){const extra=lang==='hi'?['₹50 लाख के नीचे','₹80 लाख – ₹1 करोड़','Site visit fix करो']:['Under ₹50 lakh','₹80 lakh – ₹1 crore','Fix a site visit'];
+ $('chatQuick').innerHTML=t('quick').concat(extra).map(q=>`<button onclick="popAsk(this.textContent)">${esc(q)}</button>`).join('');}
 function chatReset(){chatStarted=false;$('chatBody').innerHTML='';chatState={};renderQuick();}
 function addMsg(html,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;
  $('chatBody').appendChild(d);$('chatBody').scrollTop=1e9;return d;}
@@ -687,6 +724,7 @@ function parseAsk(q){const s=q.toLowerCase();const out={};
  if(/तीन\s*(bhk|बीएचके)/.test(s))out.bhk=3;if(/चार\s*(bhk|बीएचके)/.test(s))out.bhk=4;
  const cr=s.match(/([\d.]+)\s*(crore|cr|करोड़|करोड)/);const lk=s.match(/([\d.]+)\s*(lakh|lac|लाख)/);
  if(cr)out.budget=+cr[1]*100;else if(lk)out.budget=+lk[1];
+ if(/villa|विला/.test(s))out.villa=true;
  if(/plot|प्लॉट|जमीन/.test(s))out.type='plot';
  if(/shop|दुकान/.test(s))out.type='shop';
  if(/office|ऑफिस/.test(s))out.type='office';
@@ -699,6 +737,7 @@ function yogiReply(q){
   if(chatState.area&&areaOf(p)!==chatState.area)return false;
   if(chatState.bhk&&!bhks(p).includes(chatState.bhk))return false;
   if(chatState.type&&p.property_type!==chatState.type)return false;
+  if(chatState.villa&&!/villa|विला/i.test(p.name+' '+p.configurations))return false;
   if(chatState.ready&&p.status!=='Ready to move')return false;
   if(chatState.budget&&p.price_min_lakh!=null&&+p.price_min_lakh>chatState.budget)return false;
   return true;});
@@ -717,7 +756,7 @@ async function chatLead(e){e.preventDefault();const f=e.target;
  try{const areaName=chatState.area?AREAS.find(a=>a.id===chatState.area)[lang]:'';
   const res=await postLead({p_name:f.name.value.trim(),p_phone:phone,
    p_budget:chatState.budget?('₹'+chatState.budget+' lakh tak'):'',p_area:areaName,
-   p_bhk:chatState.bhk?chatState.bhk+' BHK':'',p_project_id:null,p_message:'',p_via:'yogi-chat'});
+   p_bhk:chatState.bhk?chatState.bhk+' BHK':'',p_project_id:popProject,p_message:'',p_via:'yogi-chat'});
   botSay(res.ok?(res.duplicate?t('leadDup'):t('chatThanks')):t('leadErr'));
   if(res.ok)f.remove();
  }catch(_){botSay(t('leadErr'));}}
