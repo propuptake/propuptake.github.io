@@ -409,6 +409,18 @@ section[id],.darkband,.guide{scroll-margin-top:145px}
 .palava-fact p{margin:0;line-height:1.55}
 .palava-note{font-size:13px;color:#5b6b72;line-height:1.6}
 @media(max-width:760px){.palava-hero{grid-template-columns:1fr}.palava-hero img{min-height:200px}}
+
+/* Call me back button: pura ek baar me dikhe, aadha upar-neeche na kate (2026-12-27) */
+.cta-btn,.sticky-call{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;white-space:nowrap;vertical-align:middle;transform:none}
+.cta-btn:active,.cta-btn:focus,.sticky-call:active,.sticky-call:focus{transform:none}
+.hbar .cta-btn{min-width:196px;padding:13px 30px;font-size:16.5px;flex:none}
+.hero-grid{grid-template-columns:1.06fr .94fr}
+.lead-card{width:100%}
+.lead-card .cta-btn{min-height:58px}
+.callback-strip .cta-btn{min-width:248px;min-height:60px}
+#callback{scroll-margin-top:152px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.sticky-call{width:calc(100vw - 222px);min-width:152px}}
+@media(max-width:640px){.callback-strip .cta-btn{min-width:min(280px,100%);width:100%}}
 </style>
 </head>
 <body>
@@ -891,8 +903,8 @@ function pickTap(btn){const row=btn.parentElement,form=btn.closest('form'),field
  hidden.value=was?'':btn.textContent.trim();
  if(!was)btn.classList.add('on');}
 function goCallForm(){hist('Call me back button');
- const card=$('callback');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});
- setTimeout(()=>{const inp=document.querySelector('#callback input[name=name]');if(inp)inp.focus({preventScroll:true});},650);}
+ const card=$('callback');if(card){const hd=document.querySelector('header');const off=(hd&&getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0)+14;const y=card.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+ setTimeout(()=>{const inp=document.querySelector('#callback input[name=name]');if(inp)inp.focus({preventScroll:true});},700);}
 function renderStatic(){
  document.documentElement.lang=lang==='hi'?'hi':'en';
  $('langBtn').textContent=lang==='hi'?'English':'हिंदी';
