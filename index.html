@@ -275,6 +275,8 @@ nav.navrow a.hot{background:var(--navy);color:#ffd98a;border-color:var(--navy)}
 .trust span{color:var(--mut);font-size:14px;line-height:1.5;display:block;margin-top:4px}
 .cp-logo{width:260px;max-width:78vw;height:auto;display:block;margin:-26px 0 -6px -32px}
 .cp-logo-light{width:260px;max-width:78vw;height:auto;display:block;margin:-14px 0 2px -32px}
+.cp-detail img{width:260px;max-width:78vw;height:auto;display:block;margin:-18px 0 -14px -32px}
+.cp-disc{font-size:12.5px!important;color:#5b7183!important;line-height:1.55!important;margin:0 0 14px}
 .lucento-feat{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:linear-gradient(120deg,#0b2a4a,#123f63 55%,#0a7372);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 18px 40px rgba(8,34,56,.25)}
 .lucento-feat .lf-img{min-height:300px;background-size:cover;background-position:center;position:relative}
 .lucento-feat .lf-tag{position:absolute;top:16px;left:16px;background:#0e7c86;color:#0b2a4a;font-weight:800;padding:7px 14px;border-radius:999px;font-size:13px}
@@ -1093,11 +1095,13 @@ function connHtml(p){
  return '<ul class="conn-l">'+sorted.map(([rk,,x])=>{
   const icon=isRoad(x)&&!isRail(x)?'🛣️ ':isRail(x)?'🚆 ':'📍 ';
   return `<li class="${rk===0?'hl':''}">${icon}${esc(x)}</li>`;}).join('')+'</ul>';}
+function isLodha(p){return /^(lodha( developers| group)?|macrotech developers)$/i.test(devNorm(p&&p.developer));}
+function lodhaCpHtml(p){return isLodha(p)?`<div class="cp-detail"><img src="assets/lodha-preferred-partner.png" alt="Lodha Preferred Partner" width="260" height="87"><p class="cp-disc">This communication is from Prop Uptake, and Prop Uptake bears entire responsibility for the same. This communication is NOT sent by Lodha Developers Pvt. Ltd. / Macrotech Developers Limited or its affiliates.</p></div>`:'';}
 function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;histProject('Project khola: '+p.name);
  contextPop('proj-'+p.id,lang==='hi'?p.name+' के बारे में क्या जानना है — कीमत, layout, या site visit?':'What would you like to know about '+p.name+' — price, layout, or a site visit?',lang==='hi'?['कीमत बताओ','Layout भेजो','Site visit fix करो']:['Tell me the price','Send the layout','Fix a site visit'],p.id);
  const cfg=cfgHtml(p.configurations);
  const layouts=(p.layouts||[]).map(l=>`<figure><img src="${esc(l.image_url)}" alt="${esc(l.label||l.bhk)}" loading="lazy"><figcaption>${esc(l.label||l.bhk)}${l.carpet?' · '+esc(l.carpet):''}</figcaption></figure>`).join('');
- openModal(`<div class="mbody">
+ openModal(`<div class="mbody">${lodhaCpHtml(p)}
   <div class="mhero">${p.poster_url?`<img src="${esc(p.poster_url)}" alt="${esc(p.name)}">`:''}</div>
   <div class="pprice">${esc(priceText(p))} <small>${t('indicative')}</small></div>
   <h2>${esc(p.name)}</h2>
@@ -1117,7 +1121,7 @@ function openDetail(id){const p=ALL.find(x=>x.id===id);if(!p)return;histProject(
  </div>`);}
 function openLead(projectId){
  const p=ALL.find(x=>x.id===projectId);
- openModal(`<div class="mbody"><h2>${p?esc(p.name):t('formTitle')}</h2>
+ openModal(`<div class="mbody">${p?lodhaCpHtml(p):''}<h2>${p?esc(p.name):t('formTitle')}</h2>
  <p style="margin:8px 0 4px">${p?esc(priceText(p))+' · '+esc(locShort(p)):t('formSub')}</p>
  <div class="lead-card" style="box-shadow:none;padding:6px 0">
  <form onsubmit="submitLead(event,'modal',${projectId||'null'})">
