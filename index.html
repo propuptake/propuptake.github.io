@@ -212,12 +212,12 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 <header><div class="wrap hbar">
  <a href="#top" aria-label="Prop Uptake"><img class="logo" src="logo.png" alt="Prop Uptake"></a>
  <nav class="main">
-  <a href="#areas" data-i="navArea">एरिया</a><a href="#budget" data-i="navBudget">Budget</a>
-  <a href="#projects" data-i="navProjects">Projects</a><a href="#developers" data-i="navDev">Developers</a>
+  <a href="#areas" data-i="navArea">कहाँ घर चाहिए?</a><a href="#budget" data-i="navBudget">कितने budget में?</a>
+  <a href="#projects" data-i="navProjects">सारे घर देखो</a><a href="#developers" data-i="navDev">पसंदीदा builder</a>
   <a href="#budget" onclick="setBand('b4');return false" data-i="navLuxury">Luxury घर</a><a href="#why" data-i="navWhy">हमसे क्यों?</a>
  </nav>
  <button class="langbtn" id="langBtn" onclick="toggleLang()">English</button>
- <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">Free Shortlist</button>
+ <button class="cta-btn" onclick="scrollToId('shortlist')" data-i="navCta">मेरी tailor-made shortlist</button>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap hero-grid">
@@ -240,7 +240,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
   </div>
  </div>
  <div class="lead-card" id="shortlist">
-  <h2 data-i="formTitle">मुझे shortlist भेजो</h2>
+  <h2 data-i="formTitle">सिर्फ़ आपके लिए चुनी हुई shortlist</h2>
   <p data-i="formSub"></p>
   <form onsubmit="submitLead(event,'hero')">
    <label data-i="fName">आपका नाम</label><input name="name" required maxlength="80" autocomplete="name">
@@ -256,7 +256,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
 
 <main class="wrap">
  <section class="blk" id="areas">
-  <div class="sec-head"><div><h2 data-i="areaTitle">एरिया चुनिए, घर अपने आप सामने आएगा</h2><p data-i="areaSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="areaTitle">कहाँ घर चाहिए?</h2><p data-i="areaSub"></p></div></div>
   <div class="area-grid" id="areaGrid"></div>
  </section>
 
@@ -266,20 +266,20 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  </section>
 
  <section class="blk" id="budget">
-  <div class="sec-head"><div><h2 data-i="budgetTitle">Budget के हिसाब से देखिए</h2><p data-i="budgetSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="budgetTitle">कितने budget में घर चाहिए?</h2><p data-i="budgetSub"></p></div></div>
   <div class="band-grid" id="bandGrid"></div>
   <div style="height:22px"></div>
   <div class="chips" id="bhkChips"></div>
  </section>
 
  <section class="blk" id="featured">
-  <div class="sec-head"><div><h2 data-i="featTitle">आज के खास projects</h2><p data-i="featSub"></p></div>
+  <div class="sec-head"><div><h2 data-i="featTitle">आज के खास घर</h2><p data-i="featSub"></p></div>
   <button class="chip" onclick="scrollToId('projects')" data-i="seeAll">सारे projects देखो →</button></div>
   <div class="grid" id="featGrid"><div class="loading">लोड हो रहा है…</div></div>
  </section>
 
  <section class="blk" id="projects">
-  <div class="sec-head"><div><h2 data-i="projTitle">सारे projects</h2><p data-i="projSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="projTitle">आपके लिए सारे घर</h2><p data-i="projSub"></p></div></div>
   <div class="filters">
    <input id="fText" data-ph="searchPh" oninput="applyFilters()">
    <select id="fArea" onchange="applyFilters()"></select>
@@ -296,7 +296,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  </section>
 
  <section class="blk" id="developers">
-  <div class="sec-head"><div><h2 data-i="devTitle">Developer के हिसाब से</h2><p data-i="devSub"></p></div></div>
+  <div class="sec-head"><div><h2 data-i="devTitle">पसंदीदा builder के घर</h2><p data-i="devSub"></p></div></div>
   <div class="chips" id="devChips"></div>
  </section>
 
@@ -310,7 +310,7 @@ table.cmp th{background:#f2f7f6;color:var(--navy)}
  <div class="bottom-cta">
   <div><h2 data-i="bottomTitle"></h2><p data-i="bottomSub"></p></div>
   <div class="lead-card" style="box-shadow:none">
-   <h2 data-i="formTitle2">मुझे shortlist भेजो</h2>
+   <h2 data-i="formTitle2">सिर्फ़ आपके लिए चुनी हुई shortlist</h2>
    <form onsubmit="submitLead(event,'bottom')">
     <label data-i="fName">आपका नाम</label><input name="name" required maxlength="80">
     <label data-i="fPhone">Mobile number</label><input name="phone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX">
